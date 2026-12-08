@@ -110,11 +110,23 @@ abstract class AppLocalizations {
   /// **'Rent anything, anytime'**
   String get homeTagline;
 
-  /// Small line under the tagline on Home
+  /// Heading above the category list on Home
   ///
   /// In en, this message translates to:
-  /// **'Stay · Ride · Gear'**
-  String get homeSubtitle;
+  /// **'Categories'**
+  String get categoriesTitle;
+
+  /// First card in the category row: no filter
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get categoryAll;
+
+  /// Shown when the API returns no category
+  ///
+  /// In en, this message translates to:
+  /// **'No categories yet.'**
+  String get categoriesEmpty;
 
   /// Log in button and Login screen title
   ///

@@ -3,16 +3,33 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:julnow_mobile/app.dart';
 import 'package:julnow_mobile/core/l10n/locale_provider.dart';
+import 'package:julnow_mobile/core/network/api_client.dart';
+import 'package:julnow_mobile/features/category/data/category_repository.dart';
+import 'package:julnow_mobile/features/category/presentation/category_card.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'helpers/fake_adapter.dart';
+
 void main() {
-  testWidgets('Home shows the app name and changes to Khmer', (tester) async {
+  testWidgets('Home shows the category row and changes to Khmer', (tester) async {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
+    // The app's Dio (with Accept-Language) and a fake network, so the test never calls the API
+    final adapter = FakeAdapter(
+      body: '[{"code": "RENTAL", "name": "Rental", "imageUrl": null, "subcategories": []},'
+          '{"code": "STAY", "name": "Stay", "imageUrl": null, "subcategories": []},'
+          '{"code": "TRAVEL", "name": "Travel", "imageUrl": null, "subcategories": []}]',
+    );
 
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [prefsProvider.overrideWithValue(prefs)],
+        overrides: [
+          prefsProvider.overrideWithValue(prefs),
+          categoryRepositoryProvider.overrideWith((ref) {
+            final dio = ref.watch(dioProvider)..httpClientAdapter = adapter;
+            return CategoryRepository(dio);
+          }),
+        ],
         retry: (retryCount, error) => null,
         child: const JulNowApp(),
       ),
@@ -21,6 +38,17 @@ void main() {
 
     expect(find.text('JulNow'), findsOneWidget);
     expect(find.text('Rent anything, anytime'), findsOneWidget);
+    expect(find.text('Categories'), findsOneWidget);
+    expect(find.widgetWithText(AllCategoriesCard, 'All'), findsOneWidget);
+    for (final name in ['Rental', 'Stay', 'Travel']) {
+      expect(find.widgetWithText(CategoryCard, name), findsOneWidget);
+    }
+    expect(tester.widget<AllCategoriesCard>(find.byType(AllCategoriesCard)).selected, isTrue);
+
+    await tester.tap(find.text('Stay'));
+    await tester.pump();
+    expect(tester.widget<CategoryCard>(find.widgetWithText(CategoryCard, 'Stay')).selected, isTrue);
+    expect(tester.widget<AllCategoriesCard>(find.byType(AllCategoriesCard)).selected, isFalse);
 
     await tester.tap(find.byIcon(Icons.translate));
     await tester.pumpAndSettle();
@@ -29,6 +57,10 @@ void main() {
 
     expect(find.text('ជួលអ្វីក៏បាន គ្រប់ពេល'), findsOneWidget);
     expect(find.text('ចូលគណនី'), findsOneWidget);
+    expect(find.text('ទាំងអស់'), findsOneWidget);
     expect(prefs.getString('language'), 'km');
+    // The categories load again after the language change
+    expect(adapter.requests, hasLength(2));
+    expect(adapter.requests.last.headers['Accept-Language'], 'km');
   });
 }
