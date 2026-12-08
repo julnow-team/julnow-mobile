@@ -1,0 +1,56 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Khmer Central Khmer (`km`).
+class AppLocalizationsKm extends AppLocalizations {
+  AppLocalizationsKm([String locale = 'km']) : super(locale);
+
+  @override
+  String get appTitle => 'JulNow';
+
+  @override
+  String get homeTagline => 'ជួលអ្វីក៏បាន គ្រប់ពេល';
+
+  @override
+  String get homeSubtitle => 'ស្នាក់នៅ · ជិះ · ឧបករណ៍';
+
+  @override
+  String get logIn => 'ចូលគណនី';
+
+  @override
+  String get email => 'អ៊ីមែល';
+
+  @override
+  String get password => 'ពាក្យសម្ងាត់';
+
+  @override
+  String get language => 'ភាសា';
+
+  @override
+  String get tryAgain => 'ព្យាយាមម្តងទៀត';
+
+  @override
+  String get emptyList => 'មិនទាន់មានទិន្នន័យនៅឡើយទេ។';
+
+  @override
+  String get errorNetwork =>
+      'ភ្ជាប់មិនបានទេ។ សូមពិនិត្យអ៊ីនធឺណិត ហើយព្យាយាមម្តងទៀត។';
+
+  @override
+  String get errorUnauthorized => 'សូមចូលគណនីម្តងទៀត។';
+
+  @override
+  String get errorForbidden => 'អ្នកមិនមានសិទ្ធិធ្វើការនេះទេ។';
+
+  @override
+  String get errorNotFound => 'រកមិនឃើញទេ។';
+
+  @override
+  String get errorServer => 'មានបញ្ហាបន្តិច។ សូមព្យាយាមម្តងទៀតពេលក្រោយ។';
+
+  @override
+  String get errorUnknown => 'មានបញ្ហាបន្តិច។ សូមព្យាយាមម្តងទៀត។';
+}

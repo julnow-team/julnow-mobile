@@ -1,6 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../l10n/locale_provider.dart';
+import 'language_interceptor.dart';
+
 // Android emulator reaches the computer at 10.0.2.2, not localhost.
 // Change it at run time: flutter run --dart-define=API_URL=http://192.168.1.10:8090
 const _baseUrl = String.fromEnvironment(
@@ -9,7 +12,7 @@ const _baseUrl = String.fromEnvironment(
 );
 
 final dioProvider = Provider<Dio>((ref) {
-  return Dio(
+  final dio = Dio(
     BaseOptions(
       baseUrl: _baseUrl,
       connectTimeout: const Duration(seconds: 10),
@@ -17,4 +20,8 @@ final dioProvider = Provider<Dio>((ref) {
       headers: {'Content-Type': 'application/json'},
     ),
   );
+  dio.interceptors.add(
+    LanguageInterceptor(() => ref.read(localeProvider).languageCode),
+  );
+  return dio;
 });

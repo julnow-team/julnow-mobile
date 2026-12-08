@@ -1,0 +1,56 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appTitle => 'JulNow';
+
+  @override
+  String get homeTagline => 'Rent anything, anytime';
+
+  @override
+  String get homeSubtitle => 'Stay · Ride · Gear';
+
+  @override
+  String get logIn => 'Log in';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get tryAgain => 'Try again';
+
+  @override
+  String get emptyList => 'Nothing here yet.';
+
+  @override
+  String get errorNetwork =>
+      'Can\'t connect. Check your internet and try again.';
+
+  @override
+  String get errorUnauthorized => 'Please log in again.';
+
+  @override
+  String get errorForbidden => 'You are not allowed to do this.';
+
+  @override
+  String get errorNotFound => 'Not found.';
+
+  @override
+  String get errorServer => 'Something went wrong. Please try again later.';
+
+  @override
+  String get errorUnknown => 'Something went wrong. Please try again.';
+}

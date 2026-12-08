@@ -1,0 +1,48 @@
+{
+  "@@locale": "en",
+
+  "appTitle": "JulNow",
+  "@appTitle": { "description": "App name, same in every language" },
+
+  "homeTagline": "Rent anything, anytime",
+  "@homeTagline": { "description": "Main line on the Home screen" },
+
+  "homeSubtitle": "Stay · Ride · Gear",
+  "@homeSubtitle": { "description": "Small line under the tagline on Home" },
+
+  "logIn": "Log in",
+  "@logIn": { "description": "Log in button and Login screen title" },
+
+  "email": "Email",
+  "@email": { "description": "Email field label" },
+
+  "password": "Password",
+  "@password": { "description": "Password field label" },
+
+  "language": "Language",
+  "@language": { "description": "Tooltip of the language button" },
+
+  "tryAgain": "Try again",
+  "@tryAgain": { "description": "Retry button on an error" },
+
+  "emptyList": "Nothing here yet.",
+  "@emptyList": { "description": "Shown when a list has no items" },
+
+  "errorNetwork": "Can't connect. Check your internet and try again.",
+  "@errorNetwork": { "description": "No network, or the server can't be reached" },
+
+  "errorUnauthorized": "Please log in again.",
+  "@errorUnauthorized": { "description": "API code UNAUTHORIZED (401)" },
+
+  "errorForbidden": "You are not allowed to do this.",
+  "@errorForbidden": { "description": "API code FORBIDDEN (403)" },
+
+  "errorNotFound": "Not found.",
+  "@errorNotFound": { "description": "API code NOT_FOUND (404)" },
+
+  "errorServer": "Something went wrong. Please try again later.",
+  "@errorServer": { "description": "API code INTERNAL_ERROR or SERVICE_UNAVAILABLE (5xx)" },
+
+  "errorUnknown": "Something went wrong. Please try again.",
+  "@errorUnknown": { "description": "Any other error" }
+}
