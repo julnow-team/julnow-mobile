@@ -15,7 +15,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeTagline => 'Rent anything, anytime';
 
   @override
-  String get homeSubtitle => 'Stay · Ride · Gear';
+  String get categoriesTitle => 'Categories';
+
+  @override
+  String get categoryAll => 'All';
+
+  @override
+  String get categoriesEmpty => 'No categories yet.';
 
   @override
   String get logIn => 'Log in';

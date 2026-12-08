@@ -7,8 +7,14 @@
   "homeTagline": "Rent anything, anytime",
   "@homeTagline": { "description": "Main line on the Home screen" },
 
-  "homeSubtitle": "Stay · Ride · Gear",
-  "@homeSubtitle": { "description": "Small line under the tagline on Home" },
+  "categoriesTitle": "Categories",
+  "@categoriesTitle": { "description": "Heading above the category list on Home" },
+
+  "categoryAll": "All",
+  "@categoryAll": { "description": "First card in the category row: no filter" },
+
+  "categoriesEmpty": "No categories yet.",
+  "@categoriesEmpty": { "description": "Shown when the API returns no category" },
 
   "logIn": "Log in",
   "@logIn": { "description": "Log in button and Login screen title" },

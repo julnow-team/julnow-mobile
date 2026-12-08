@@ -3,7 +3,9 @@
 
   "appTitle": "JulNow",
   "homeTagline": "ជួលអ្វីក៏បាន គ្រប់ពេល",
-  "homeSubtitle": "ស្នាក់នៅ · ជិះ · ឧបករណ៍",
+  "categoriesTitle": "ប្រភេទ",
+  "categoryAll": "ទាំងអស់",
+  "categoriesEmpty": "មិនទាន់មានប្រភេទនៅឡើយទេ។",
   "logIn": "ចូលគណនី",
   "email": "អ៊ីមែល",
   "password": "ពាក្យសម្ងាត់",

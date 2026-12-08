@@ -5,13 +5,36 @@ import '../l10n/gen/app_localizations.dart';
 import '../theme/app_colors.dart';
 
 class ErrorView extends StatelessWidget {
-  const ErrorView({super.key, required this.error, required this.onRetry});
+  const ErrorView({
+    super.key,
+    required this.error,
+    required this.onRetry,
+    this.compact = false,
+  });
 
   final Object error;
   final VoidCallback onRetry;
+  // One line for small places, for example a row of cards
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
+    final message = errorText(context, error);
+    final retry = AppLocalizations.of(context).tryAgain;
+
+    if (compact) {
+      return Row(
+        children: [
+          const Icon(Icons.error_outline, color: AppColors.danger),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(message, maxLines: 2, overflow: TextOverflow.ellipsis),
+          ),
+          TextButton(onPressed: onRetry, child: Text(retry)),
+        ],
+      );
+    }
+
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(24),
@@ -20,12 +43,9 @@ class ErrorView extends StatelessWidget {
           children: [
             const Icon(Icons.error_outline, size: 48, color: AppColors.danger),
             const SizedBox(height: 12),
-            Text(errorText(context, error), textAlign: TextAlign.center),
+            Text(message, textAlign: TextAlign.center),
             const SizedBox(height: 16),
-            OutlinedButton(
-              onPressed: onRetry,
-              child: Text(AppLocalizations.of(context).tryAgain),
-            ),
+            OutlinedButton(onPressed: onRetry, child: Text(retry)),
           ],
         ),
       ),

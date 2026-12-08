@@ -15,7 +15,13 @@ class AppLocalizationsKm extends AppLocalizations {
   String get homeTagline => 'ជួលអ្វីក៏បាន គ្រប់ពេល';
 
   @override
-  String get homeSubtitle => 'ស្នាក់នៅ · ជិះ · ឧបករណ៍';
+  String get categoriesTitle => 'ប្រភេទ';
+
+  @override
+  String get categoryAll => 'ទាំងអស់';
+
+  @override
+  String get categoriesEmpty => 'មិនទាន់មានប្រភេទនៅឡើយទេ។';
 
   @override
   String get logIn => 'ចូលគណនី';
