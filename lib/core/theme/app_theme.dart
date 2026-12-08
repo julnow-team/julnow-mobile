@@ -19,8 +19,8 @@ class AppTheme {
 
     return ThemeData(
       useMaterial3: true,
-      // Battambang has Khmer and Latin letters
-      fontFamily: 'Battambang',
+      // Kantumruy Pro has Khmer and Latin letters
+      fontFamily: 'Kantumruy Pro',
       colorScheme: scheme,
       scaffoldBackgroundColor: AppColors.background,
       appBarTheme: const AppBarTheme(
