@@ -22,7 +22,8 @@ const contractExample = '''
 ''';
 
 CategoryRepository repositoryWith(FakeAdapter adapter) {
-  final dio = Dio(BaseOptions(baseUrl: 'http://test'))..httpClientAdapter = adapter;
+  final dio = Dio(BaseOptions(baseUrl: 'http://test'))
+    ..httpClientAdapter = adapter;
   return CategoryRepository(dio);
 }
 
@@ -38,22 +39,31 @@ void main() {
     expect(rental.code, 'RENTAL');
     expect(rental.name, 'ជួល');
     expect(rental.imageUrl, isNull);
-    expect(rental.subcategories.map((s) => s.code), ['ROOM', 'CONDO', 'APARTMENT']);
+    expect(rental.subcategories.map((s) => s.code), [
+      'ROOM',
+      'CONDO',
+      'APARTMENT',
+    ]);
     expect(rental.subcategories.first.name, 'បន្ទប់');
     expect(rental.subcategories.first.defaultPriceUnit, 'MONTH');
   });
 
   test('reads imageUrl when there is one', () async {
-    const body = '[{"code": "STAY", "name": "Stay", "imageUrl": "https://img/stay.jpg", "subcategories": []}]';
+    const body =
+        '[{"code": "STAY", "name": "Stay", "imageUrl": "https://img/stay.jpg", "subcategories": []}]';
 
-    final categories = await repositoryWith(FakeAdapter(body: body)).getCategories();
+    final categories = await repositoryWith(
+      FakeAdapter(body: body),
+    ).getCategories();
 
     expect(categories.single.imageUrl, 'https://img/stay.jpg');
     expect(categories.single.subcategories, isEmpty);
   });
 
   test('empty list', () async {
-    final categories = await repositoryWith(FakeAdapter(body: '[]')).getCategories();
+    final categories = await repositoryWith(
+      FakeAdapter(body: '[]'),
+    ).getCategories();
 
     expect(categories, isEmpty);
   });
@@ -73,7 +83,13 @@ void main() {
   test('no network -> ApiException NETWORK_ERROR', () async {
     await expectLater(
       repositoryWith(FakeAdapter.offline()).getCategories(),
-      throwsA(isA<ApiException>().having((e) => e.code, 'code', ApiException.networkError)),
+      throwsA(
+        isA<ApiException>().having(
+          (e) => e.code,
+          'code',
+          ApiException.networkError,
+        ),
+      ),
     );
   });
 }

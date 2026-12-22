@@ -34,17 +34,22 @@ class CategoryCard extends StatelessWidget {
       selected: selected,
       onTap: onTap,
       background: category.imageUrl == null
-          ? const DecoratedBox(decoration: BoxDecoration(gradient: _noImageGradient))
+          ? const DecoratedBox(
+              decoration: BoxDecoration(gradient: _noImageGradient),
+            )
           : Stack(
               fit: StackFit.expand,
               children: [
-                const DecoratedBox(decoration: BoxDecoration(gradient: _noImageGradient)),
+                const DecoratedBox(
+                  decoration: BoxDecoration(gradient: _noImageGradient),
+                ),
                 // Dim the photo so the white text stays readable
                 Image.network(
                   category.imageUrl!,
                   fit: BoxFit.cover,
                   opacity: const AlwaysStoppedAnimation(0.4),
-                  errorBuilder: (context, error, stack) => const SizedBox.shrink(),
+                  errorBuilder: (context, error, stack) =>
+                      const SizedBox.shrink(),
                 ),
               ],
             ),
@@ -86,7 +91,11 @@ class CategoryCard extends StatelessWidget {
 
 // First card in the row: no filter
 class AllCategoriesCard extends StatelessWidget {
-  const AllCategoriesCard({super.key, required this.selected, required this.onTap});
+  const AllCategoriesCard({
+    super.key,
+    required this.selected,
+    required this.onTap,
+  });
 
   final bool selected;
   final VoidCallback onTap;
@@ -159,7 +168,9 @@ class _CardFrame extends StatelessWidget {
                       decoration: BoxDecoration(
                         borderRadius: _radius,
                         border: Border.all(
-                          color: selected ? AppColors.primaryLight : AppColors.cardBorder,
+                          color: selected
+                              ? AppColors.primaryLight
+                              : AppColors.cardBorder,
                           width: selected ? 3 : 1,
                         ),
                       ),
