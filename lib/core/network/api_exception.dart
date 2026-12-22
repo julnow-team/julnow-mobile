@@ -18,8 +18,7 @@ class ApiException implements Exception {
       DioExceptionType.connectionError ||
       DioExceptionType.connectionTimeout ||
       DioExceptionType.sendTimeout ||
-      DioExceptionType.receiveTimeout =>
-        const ApiException(code: networkError),
+      DioExceptionType.receiveTimeout => const ApiException(code: networkError),
       DioExceptionType.badResponse => _fromResponse(e.response),
       _ => const ApiException(code: unknownError),
     };

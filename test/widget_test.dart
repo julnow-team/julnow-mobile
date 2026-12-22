@@ -11,12 +11,15 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'helpers/fake_adapter.dart';
 
 void main() {
-  testWidgets('Home shows the category row and changes to Khmer', (tester) async {
+  testWidgets('Home shows the category row and changes to Khmer', (
+    tester,
+  ) async {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
     // The app's Dio (with Accept-Language) and a fake network, so the test never calls the API
     final adapter = FakeAdapter(
-      body: '[{"code": "RENTAL", "name": "Rental", "imageUrl": null, "subcategories": []},'
+      body:
+          '[{"code": "RENTAL", "name": "Rental", "imageUrl": null, "subcategories": []},'
           '{"code": "STAY", "name": "Stay", "imageUrl": null, "subcategories": []},'
           '{"code": "TRAVEL", "name": "Travel", "imageUrl": null, "subcategories": []}]',
     );
@@ -43,16 +46,29 @@ void main() {
     for (final name in ['Rental', 'Stay', 'Travel']) {
       expect(find.widgetWithText(CategoryCard, name), findsOneWidget);
     }
-    expect(tester.widget<AllCategoriesCard>(find.byType(AllCategoriesCard)).selected, isTrue);
+    expect(
+      tester.widget<AllCategoriesCard>(find.byType(AllCategoriesCard)).selected,
+      isTrue,
+    );
 
     await tester.tap(find.text('Stay'));
     await tester.pump();
-    expect(tester.widget<CategoryCard>(find.widgetWithText(CategoryCard, 'Stay')).selected, isTrue);
-    expect(tester.widget<AllCategoriesCard>(find.byType(AllCategoriesCard)).selected, isFalse);
+    expect(
+      tester
+          .widget<CategoryCard>(find.widgetWithText(CategoryCard, 'Stay'))
+          .selected,
+      isTrue,
+    );
+    expect(
+      tester.widget<AllCategoriesCard>(find.byType(AllCategoriesCard)).selected,
+      isFalse,
+    );
 
     await tester.tap(find.byIcon(Icons.translate));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(CheckedPopupMenuItem<String>, 'ខ្មែរ'));
+    await tester.tap(
+      find.widgetWithText(CheckedPopupMenuItem<String>, 'ខ្មែរ'),
+    );
     await tester.pumpAndSettle();
 
     expect(find.text('ជួលអ្វីក៏បាន គ្រប់ពេល'), findsOneWidget);

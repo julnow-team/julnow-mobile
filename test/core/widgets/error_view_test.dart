@@ -14,7 +14,9 @@ Widget wrap(Widget child, {String language = 'en'}) {
 }
 
 void main() {
-  testWidgets('shows the text for the code, not the server detail', (tester) async {
+  testWidgets('shows the text for the code, not the server detail', (
+    tester,
+  ) async {
     const error = ApiException(
       code: 'SERVICE_UNAVAILABLE',
       statusCode: 503,
@@ -22,13 +24,17 @@ void main() {
     );
     await tester.pumpWidget(wrap(ErrorView(error: error, onRetry: () {})));
 
-    expect(find.text('Something went wrong. Please try again later.'), findsOneWidget);
+    expect(
+      find.text('Something went wrong. Please try again later.'),
+      findsOneWidget,
+    );
     expect(find.text('listing-service is not running'), findsNothing);
   });
 
   testWidgets('codes map to their text', (tester) async {
     final cases = {
-      ApiException.networkError: "Can't connect. Check your internet and try again.",
+      ApiException.networkError:
+          "Can't connect. Check your internet and try again.",
       'UNAUTHORIZED': 'Please log in again.',
       'FORBIDDEN': 'You are not allowed to do this.',
       'NOT_FOUND': 'Not found.',
@@ -37,16 +43,26 @@ void main() {
     };
     for (final entry in cases.entries) {
       await tester.pumpWidget(
-        wrap(ErrorView(error: ApiException(code: entry.key), onRetry: () {})),
+        wrap(
+          ErrorView(
+            error: ApiException(code: entry.key),
+            onRetry: () {},
+          ),
+        ),
       );
       expect(find.text(entry.value), findsOneWidget, reason: entry.key);
     }
   });
 
   testWidgets('a non-API error shows the general text', (tester) async {
-    await tester.pumpWidget(wrap(ErrorView(error: StateError('x'), onRetry: () {})));
+    await tester.pumpWidget(
+      wrap(ErrorView(error: StateError('x'), onRetry: () {})),
+    );
 
-    expect(find.text('Something went wrong. Please try again.'), findsOneWidget);
+    expect(
+      find.text('Something went wrong. Please try again.'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('Khmer text and Try again calls onRetry', (tester) async {
@@ -61,7 +77,10 @@ void main() {
       ),
     );
 
-    expect(find.text('ភ្ជាប់មិនបានទេ។ សូមពិនិត្យអ៊ីនធឺណិត ហើយព្យាយាមម្តងទៀត។'), findsOneWidget);
+    expect(
+      find.text('ភ្ជាប់មិនបានទេ។ សូមពិនិត្យអ៊ីនធឺណិត ហើយព្យាយាមម្តងទៀត។'),
+      findsOneWidget,
+    );
     await tester.tap(find.text('ព្យាយាមម្តងទៀត'));
     expect(retries, 1);
   });

@@ -18,7 +18,10 @@ DioException badResponse(int status, Object? body) {
 }
 
 DioException ofType(DioExceptionType type) {
-  return DioException(requestOptions: RequestOptions(path: '/api/test'), type: type);
+  return DioException(
+    requestOptions: RequestOptions(path: '/api/test'),
+    type: type,
+  );
 }
 
 void main() {
@@ -89,7 +92,10 @@ void main() {
     }
 
     test('cancel -> UNKNOWN_ERROR', () {
-      expect(ApiException.from(ofType(DioExceptionType.cancel)).code, 'UNKNOWN_ERROR');
+      expect(
+        ApiException.from(ofType(DioExceptionType.cancel)).code,
+        'UNKNOWN_ERROR',
+      );
     });
   });
 

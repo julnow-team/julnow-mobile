@@ -56,8 +56,15 @@ void main() {
     expect(find.byType(LoadingView), findsOneWidget);
   });
 
-  testWidgets('data: All first and selected, then the API cards', (tester) async {
-    await pumpList(tester, FakeCategoryRepository([() async => [rental, boat]]));
+  testWidgets('data: All first and selected, then the API cards', (
+    tester,
+  ) async {
+    await pumpList(
+      tester,
+      FakeCategoryRepository([
+        () async => [rental, boat],
+      ]),
+    );
     await tester.pumpAndSettle();
 
     expect(find.byType(AllCategoriesCard), findsOneWidget);
@@ -67,11 +74,21 @@ void main() {
     expect(find.text('Room · Condo'), findsOneWidget);
     // A code the app does not know still gets a card
     expect(find.text('Boat'), findsOneWidget);
-    expect(tester.widget<AllCategoriesCard>(find.byType(AllCategoriesCard)).selected, isTrue);
+    expect(
+      tester.widget<AllCategoriesCard>(find.byType(AllCategoriesCard)).selected,
+      isTrue,
+    );
   });
 
-  testWidgets('tap a card selects it, tap All selects All again', (tester) async {
-    await pumpList(tester, FakeCategoryRepository([() async => [rental, boat]]));
+  testWidgets('tap a card selects it, tap All selects All again', (
+    tester,
+  ) async {
+    await pumpList(
+      tester,
+      FakeCategoryRepository([
+        () async => [rental, boat],
+      ]),
+    );
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Rental'));
@@ -81,13 +98,19 @@ void main() {
         tester.widget<CategoryCard>(find.widgetWithText(CategoryCard, name));
     expect(card('Rental').selected, isTrue);
     expect(card('Boat').selected, isFalse);
-    expect(tester.widget<AllCategoriesCard>(find.byType(AllCategoriesCard)).selected, isFalse);
+    expect(
+      tester.widget<AllCategoriesCard>(find.byType(AllCategoriesCard)).selected,
+      isFalse,
+    );
 
     await tester.tap(find.text('All'));
     await tester.pump();
 
     expect(card('Rental').selected, isFalse);
-    expect(tester.widget<AllCategoriesCard>(find.byType(AllCategoriesCard)).selected, isTrue);
+    expect(
+      tester.widget<AllCategoriesCard>(find.byType(AllCategoriesCard)).selected,
+      isTrue,
+    );
   });
 
   testWidgets('empty', (tester) async {
@@ -107,7 +130,10 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(ErrorView), findsOneWidget);
-    expect(find.text("Can't connect. Check your internet and try again."), findsOneWidget);
+    expect(
+      find.text("Can't connect. Check your internet and try again."),
+      findsOneWidget,
+    );
 
     await tester.tap(find.text('Try again'));
     await tester.pumpAndSettle();
