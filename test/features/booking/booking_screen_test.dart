@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:julnow_mobile/features/auth/data/token_storage.dart';
 import 'package:julnow_mobile/core/network/api_exception.dart';
 import 'package:julnow_mobile/core/widgets/app_button.dart';
 import 'package:julnow_mobile/features/booking/data/booking.dart';
@@ -13,6 +14,7 @@ import 'package:julnow_mobile/features/booking/presentation/booking_screen.dart'
 import 'package:julnow_mobile/features/listing/data/listing_repository.dart';
 
 import '../../helpers/fake_adapter.dart';
+import '../../helpers/fake_token_storage.dart';
 import '../../helpers/listings.dart';
 import '../../helpers/test_app.dart';
 
@@ -82,6 +84,7 @@ Future<FakeBookingRepository> pumpBooking(
       listingRepositoryProvider.overrideWithValue(listings),
       bookingRepositoryProvider.overrideWithValue(bookings),
       todayProvider.overrideWithValue(DateTime.utc(2027, 1, 10)),
+      tokenStorageProvider.overrideWithValue(FakeTokenStorage('token')),
     ],
   );
   await tester.pumpAndSettle();
@@ -313,7 +316,11 @@ void main() {
     ({'priceUnit': 'HOUR'}, "Hourly listings can't be booked yet."),
   ]) {
     testWidgets('Book now is off: $reason', (tester) async {
-      await pumpTestApp(tester, BookNowBar(listing: sampleDetail(listing)));
+      await pumpTestApp(
+        tester,
+        BookNowBar(listing: sampleDetail(listing)),
+        overrides: [tokenStorageProvider.overrideWithValue(FakeTokenStorage())],
+      );
 
       expect(find.text(reason), findsOneWidget);
       expect(enabled(tester, 'Book now'), isFalse);

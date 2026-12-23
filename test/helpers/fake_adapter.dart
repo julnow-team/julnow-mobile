@@ -5,14 +5,23 @@ import 'package:dio/dio.dart';
 // Answers every request with one status and body, no real network.
 // Use it with: dio.httpClientAdapter = FakeAdapter(...)
 class FakeAdapter implements HttpClientAdapter {
-  FakeAdapter({this.statusCode = 200, this.body = '[]'}) : offline = false;
+  FakeAdapter({
+    this.statusCode = 200,
+    this.body = '[]',
+    this.headers = const {},
+  }) : offline = false;
 
   // Every request fails as if there is no network
-  FakeAdapter.offline() : statusCode = 0, body = '', offline = true;
+  FakeAdapter.offline()
+    : statusCode = 0,
+      body = '',
+      headers = const {},
+      offline = true;
 
   final int statusCode;
   final String body;
   final bool offline;
+  final Map<String, String> headers;
   final List<RequestOptions> requests = [];
 
   @override
@@ -33,6 +42,7 @@ class FakeAdapter implements HttpClientAdapter {
       statusCode,
       headers: {
         Headers.contentTypeHeader: [Headers.jsonContentType],
+        for (final entry in headers.entries) entry.key: [entry.value],
       },
     );
   }

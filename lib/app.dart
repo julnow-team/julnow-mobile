@@ -5,6 +5,7 @@ import 'core/l10n/gen/app_localizations.dart';
 import 'core/l10n/locale_provider.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
+import 'features/auth/presentation/session_provider.dart';
 
 class JulNowApp extends ConsumerWidget {
   const JulNowApp({super.key});
@@ -12,6 +13,8 @@ class JulNowApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(routerProvider);
+    // Kept alive so the token is added to API calls
+    ref.watch(sessionProvider);
 
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,

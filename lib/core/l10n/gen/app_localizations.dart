@@ -146,6 +146,12 @@ abstract class AppLocalizations {
   /// **'Nothing found.'**
   String get searchEmpty;
 
+  /// Log out button on Home
+  ///
+  /// In en, this message translates to:
+  /// **'Log out'**
+  String get logOut;
+
   /// Log in button and Login screen title
   ///
   /// In en, this message translates to:
@@ -446,6 +452,258 @@ abstract class AppLocalizations {
   /// **'Profile'**
   String get navProfile;
 
+  /// No description provided for @getStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Started'**
+  String get getStarted;
+
+  /// No description provided for @haveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'I already have an account'**
+  String get haveAccount;
+
+  /// No description provided for @loginWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back!'**
+  String get loginWelcome;
+
+  /// No description provided for @loginSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Login to your account!'**
+  String get loginSubtitle;
+
+  /// No description provided for @emailOrPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Email or phone number'**
+  String get emailOrPhone;
+
+  /// No description provided for @noAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t have an account?'**
+  String get noAccount;
+
+  /// No description provided for @register.
+  ///
+  /// In en, this message translates to:
+  /// **'Register'**
+  String get register;
+
+  /// No description provided for @registerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your account'**
+  String get registerTitle;
+
+  /// No description provided for @registerSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Join JulNow and start your journey'**
+  String get registerSubtitle;
+
+  /// No description provided for @fullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get fullName;
+
+  /// No description provided for @phoneOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number (optional)'**
+  String get phoneOptional;
+
+  /// No description provided for @confirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get confirmPassword;
+
+  /// No description provided for @otpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter OTP'**
+  String get otpTitle;
+
+  /// No description provided for @otpSentTo.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ve sent a 6-digit code to'**
+  String get otpSentTo;
+
+  /// No description provided for @otpEnterCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code below to continue'**
+  String get otpEnterCode;
+
+  /// No description provided for @otpCode.
+  ///
+  /// In en, this message translates to:
+  /// **'6-digit code'**
+  String get otpCode;
+
+  /// No description provided for @otpConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm OTP'**
+  String get otpConfirm;
+
+  /// No description provided for @otpResend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send code again'**
+  String get otpResend;
+
+  /// No description provided for @otpResendIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Send code again in {seconds}s'**
+  String otpResendIn(int seconds);
+
+  /// No description provided for @otpSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Code sent.'**
+  String get otpSent;
+
+  /// No description provided for @otpValidNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your OTP is secure and valid for 5 minutes'**
+  String get otpValidNote;
+
+  /// No description provided for @registerAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Register again'**
+  String get registerAgain;
+
+  /// No description provided for @errorRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get errorRequired;
+
+  /// No description provided for @errorNameLength.
+  ///
+  /// In en, this message translates to:
+  /// **'100 characters at most'**
+  String get errorNameLength;
+
+  /// No description provided for @errorEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email'**
+  String get errorEmail;
+
+  /// No description provided for @errorPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid phone number'**
+  String get errorPhone;
+
+  /// No description provided for @errorPasswordShort.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 8 characters'**
+  String get errorPasswordShort;
+
+  /// No description provided for @errorPasswordLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Password is too long'**
+  String get errorPasswordLong;
+
+  /// No description provided for @errorPasswordMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match'**
+  String get errorPasswordMatch;
+
+  /// No description provided for @errorCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6 digits'**
+  String get errorCode;
+
+  /// No description provided for @errorValidation.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your details.'**
+  String get errorValidation;
+
+  /// No description provided for @errorLoginInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong email, phone or password.'**
+  String get errorLoginInvalid;
+
+  /// No description provided for @errorEmailNotVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Your email is not verified yet.'**
+  String get errorEmailNotVerified;
+
+  /// No description provided for @errorAccountSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account is suspended.'**
+  String get errorAccountSuspended;
+
+  /// No description provided for @errorAccountExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account has expired.'**
+  String get errorAccountExpired;
+
+  /// No description provided for @errorEmailTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'This email is already used.'**
+  String get errorEmailTaken;
+
+  /// No description provided for @errorPhoneTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone number is already used.'**
+  String get errorPhoneTaken;
+
+  /// No description provided for @errorOtpInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong code. Tries left: {attempts}'**
+  String errorOtpInvalid(int attempts);
+
+  /// No description provided for @errorOtpLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many tries. Get a new code.'**
+  String get errorOtpLocked;
+
+  /// No description provided for @errorOtpExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'The code has expired. Get a new code.'**
+  String get errorOtpExpired;
+
+  /// No description provided for @errorPasswordChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Please register again.'**
+  String get errorPasswordChanged;
+
+  /// No description provided for @errorResendTooSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait {seconds} seconds and try again.'**
+  String errorResendTooSoon(int seconds);
+
   /// Button on the listing detail
   ///
   /// In en, this message translates to:
@@ -577,12 +835,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fill in the details for your booking.'**
   String get guestInfoHint;
-
-  /// Guest field
-  ///
-  /// In en, this message translates to:
-  /// **'Full name'**
-  String get fullName;
 
   /// Guest field
   ///

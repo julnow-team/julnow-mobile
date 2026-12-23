@@ -9,6 +9,7 @@ import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/empty_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../auth/presentation/session_provider.dart';
 import '../../listing/data/listing_detail.dart';
 import '../../listing/presentation/listings_provider.dart';
 import '../data/booking.dart';
@@ -119,6 +120,12 @@ class _BookingStepsState extends ConsumerState<_BookingSteps> {
 
   void _goTo(int step) => _change(() => _step = step);
 
+  // This screen can be opened as a guest, the next steps can not
+  Future<void> _leaveDates() async {
+    if (!ref.read(loggedInProvider) && !await askLogin(context)) return;
+    if (mounted) _goTo(1);
+  }
+
   void _setStart(DateTime date) {
     _change(() {
       _start = date;
@@ -176,9 +183,17 @@ class _BookingStepsState extends ConsumerState<_BookingSteps> {
     );
   }
 
+  bool _isExpired(Object? error) =>
+      error is ApiException && error.code == 'UNAUTHORIZED';
+
   Future<void> _confirm() async {
     // Set before the first await, so a double tap sends once
     if (_sending) return;
+    // The session ended. After login the user taps Confirm again.
+    if (!ref.read(loggedInProvider)) {
+      await askLogin(context);
+      return;
+    }
     _sending = true;
     setState(() => _error = null);
     try {
@@ -205,7 +220,9 @@ class _BookingStepsState extends ConsumerState<_BookingSteps> {
     final t = AppLocalizations.of(context);
     final booking = _booking;
     final done = booking != null;
-    final error = _error;
+    // "Please log in again" is old news once the user is back
+    final loggedIn = ref.watch(loggedInProvider);
+    final error = loggedIn && _isExpired(_error) ? null : _error;
     final errorBox = error == null
         ? null
         : Padding(
@@ -268,7 +285,7 @@ class _BookingStepsState extends ConsumerState<_BookingSteps> {
                       const SizedBox(height: 16),
                       AppButton(
                         label: t.next,
-                        onPressed: ready ? () => _goTo(1) : null,
+                        onPressed: ready ? _leaveDates : null,
                       ),
                     ],
                     1 => [
