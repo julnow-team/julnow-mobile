@@ -521,4 +521,40 @@ class AppLocalizationsKm extends AppLocalizations {
   @override
   String get bookingServiceDown =>
       'មិនអាចពិនិត្យការបង្ហោះបានទេ។ សូមព្យាយាមម្តងទៀត។';
+
+  @override
+  String get myBookings => 'ការកក់របស់ខ្ញុំ';
+
+  @override
+  String get bookingsEmpty => 'មិនទាន់មានការកក់ទេ។';
+
+  @override
+  String get viewDetail => 'មើលលម្អិត';
+
+  @override
+  String get listing => 'ការបង្ហោះ';
+
+  @override
+  String get bookingPending => 'កំពុងរង់ចាំ';
+
+  @override
+  String get bookingStatusConfirmed => 'បានបញ្ជាក់';
+
+  @override
+  String get bookingCheckedIn => 'បានចូល';
+
+  @override
+  String get bookingCompleted => 'បានបញ្ចប់';
+
+  @override
+  String get bookingCancelled => 'បានបោះបង់';
+
+  @override
+  String get bookingPast => 'ផុតកាលកំណត់';
+
+  @override
+  String get signInBookingTitle => 'ចូលគណនីដើម្បីមើលការកក់';
+
+  @override
+  String get signInBookingHint => 'ការកក់របស់អ្នកនឹងបង្ហាញនៅទីនេះ។';
 }

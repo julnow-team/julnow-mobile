@@ -19,6 +19,7 @@ import '../data/booking_repository.dart';
 import 'book_now_bar.dart';
 import 'booking_text.dart';
 import 'booking_widgets.dart';
+import 'bookings_provider.dart';
 import 'confirm_step.dart';
 import 'confirmed_view.dart';
 import 'date_step.dart';
@@ -183,6 +184,12 @@ class _BookingStepsState extends ConsumerState<_BookingSteps> {
     );
   }
 
+  // The list loads again, so a booking made just now is in it
+  void _openMyBookings() {
+    ref.invalidate(myBookingsProvider);
+    context.go('/bookings');
+  }
+
   bool _isExpired(Object? error) =>
       error is ApiException && error.code == 'UNAUTHORIZED';
 
@@ -200,9 +207,12 @@ class _BookingStepsState extends ConsumerState<_BookingSteps> {
       final booking = await ref
           .read(bookingRepositoryProvider)
           .create(_request());
-      if (mounted) setState(() => _booking = booking);
+      if (!mounted) return;
+      ref.invalidate(myBookingsProvider);
+      setState(() => _booking = booking);
     } catch (error) {
       if (!mounted) return;
+      ref.invalidate(myBookingsProvider);
       setState(() {
         _error = error;
         // The user picks other dates, the rest of the form stays
@@ -258,7 +268,7 @@ class _BookingStepsState extends ConsumerState<_BookingSteps> {
                 BookingProgress(current: done ? 4 : _step),
                 const SizedBox(height: 12),
                 if (done)
-                  ConfirmedView(booking: booking)
+                  ConfirmedView(booking: booking, onMyBookings: _openMyBookings)
                 else ...[
                   BookingListingCard(listing: widget.listing),
                   const SizedBox(height: 12),
@@ -315,6 +325,10 @@ class _BookingStepsState extends ConsumerState<_BookingSteps> {
                       ),
                       if (_noAnswer) ...[
                         const SizedBox(height: 8),
+                        TextButton(
+                          onPressed: _openMyBookings,
+                          child: Text(t.myBookings),
+                        ),
                         TextButton(
                           onPressed: () => context.go('/'),
                           child: Text(t.backToHome),

@@ -570,4 +570,40 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get bookingServiceDown =>
       'Could not check the listing. Please try again.';
+
+  @override
+  String get myBookings => 'My bookings';
+
+  @override
+  String get bookingsEmpty => 'No bookings yet.';
+
+  @override
+  String get viewDetail => 'View detail';
+
+  @override
+  String get listing => 'Listing';
+
+  @override
+  String get bookingPending => 'Pending';
+
+  @override
+  String get bookingStatusConfirmed => 'Confirmed';
+
+  @override
+  String get bookingCheckedIn => 'Checked in';
+
+  @override
+  String get bookingCompleted => 'Completed';
+
+  @override
+  String get bookingCancelled => 'Cancelled';
+
+  @override
+  String get bookingPast => 'Past';
+
+  @override
+  String get signInBookingTitle => 'Sign in to see your booking';
+
+  @override
+  String get signInBookingHint => 'Your bookings show here after you log in.';
 }

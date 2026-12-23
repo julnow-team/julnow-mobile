@@ -30,6 +30,30 @@ class BookingRepository {
     }
   }
 
+  // Own bookings, newest first
+  Future<BookingPage> getMine({int page = 0}) async {
+    try {
+      final response = await _dio.get<Map<String, dynamic>>(
+        '/api/bookings/me',
+        queryParameters: {'page': page},
+      );
+      return BookingPage.fromJson(response.data!);
+    } on DioException catch (e) {
+      throw ApiException.from(e);
+    }
+  }
+
+  Future<Booking> getById(int id) async {
+    try {
+      final response = await _dio.get<Map<String, dynamic>>(
+        '/api/bookings/$id',
+      );
+      return Booking.fromJson(response.data!);
+    } on DioException catch (e) {
+      throw ApiException.from(e);
+    }
+  }
+
   // A connection error or a connect timeout means nothing was sent
   bool _mayBeSaved(DioException e) {
     return switch (e.type) {

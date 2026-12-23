@@ -438,5 +438,41 @@
   "@bookingDatesTaken": { "description": "API code DATES_NOT_AVAILABLE" },
 
   "bookingServiceDown": "Could not check the listing. Please try again.",
-  "@bookingServiceDown": { "description": "API code LISTING_SERVICE_UNAVAILABLE" }
+  "@bookingServiceDown": { "description": "API code LISTING_SERVICE_UNAVAILABLE" },
+
+  "myBookings": "My bookings",
+  "@myBookings": { "description": "Button to the Bookings tab" },
+
+  "bookingsEmpty": "No bookings yet.",
+  "@bookingsEmpty": { "description": "Empty booking list" },
+
+  "viewDetail": "View detail",
+  "@viewDetail": { "description": "On a booking card" },
+
+  "listing": "Listing",
+  "@listing": { "description": "Label of the booked listing" },
+
+  "bookingPending": "Pending",
+  "@bookingPending": { "description": "Status PENDING" },
+
+  "bookingStatusConfirmed": "Confirmed",
+  "@bookingStatusConfirmed": { "description": "Status CONFIRMED" },
+
+  "bookingCheckedIn": "Checked in",
+  "@bookingCheckedIn": { "description": "Status CHECKED_IN" },
+
+  "bookingCompleted": "Completed",
+  "@bookingCompleted": { "description": "Status COMPLETED" },
+
+  "bookingCancelled": "Cancelled",
+  "@bookingCancelled": { "description": "Status CANCELLED" },
+
+  "bookingPast": "Past",
+  "@bookingPast": { "description": "CONFIRMED but the end date has passed" },
+
+  "signInBookingTitle": "Sign in to see your booking",
+  "@signInBookingTitle": { "description": "Bookings tab as a guest" },
+
+  "signInBookingHint": "Your bookings show here after you log in.",
+  "@signInBookingHint": { "description": "Under the title" }
 }
