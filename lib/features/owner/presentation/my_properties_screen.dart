@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/gen/app_localizations.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/empty_view.dart';
 import '../../../core/widgets/error_view.dart';
@@ -73,7 +73,7 @@ class _NotOwner extends ConsumerWidget {
                 context.go('/');
               },
               style: TextButton.styleFrom(
-                foregroundColor: AppColors.primaryLight,
+                foregroundColor: context.colors.accent,
               ),
               child: Text(t.backToHome),
             ),
@@ -242,7 +242,7 @@ class _StatusFilter extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         decoration: BoxDecoration(
-          color: AppColors.surface,
+          color: context.colors.surface,
           borderRadius: BorderRadius.circular(8),
         ),
         child: Row(

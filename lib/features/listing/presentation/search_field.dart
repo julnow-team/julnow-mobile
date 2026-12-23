@@ -5,7 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/gen/app_localizations.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import 'listings_provider.dart';
 
 // Search box from Figma (Home). Searches the title after a short pause.
@@ -67,15 +67,15 @@ class _SearchFieldState extends ConsumerState<SearchField> {
           minWidth: 36,
           minHeight: 36,
         ),
-        fillColor: AppColors.searchField,
+        fillColor: context.colors.searchField,
         hintText: t.searchHint,
-        hintStyle: const TextStyle(color: AppColors.textMuted, fontSize: 12),
+        hintStyle: TextStyle(color: context.colors.textMuted, fontSize: 12),
         border: border,
         enabledBorder: border,
-        prefixIcon: const Icon(
+        prefixIcon: Icon(
           Icons.search,
           size: 18,
-          color: AppColors.textMuted,
+          color: context.colors.textMuted,
         ),
         suffixIcon: _controller.text.isEmpty
             ? null

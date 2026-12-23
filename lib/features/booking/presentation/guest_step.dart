@@ -55,7 +55,7 @@ class GuestStep extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(t.guestInfo, style: headingStyle),
-          Text(t.guestInfoHint, style: mutedStyle),
+          Text(t.guestInfoHint, style: mutedStyle(context)),
           const SizedBox(height: 12),
           AppTextField(
             label: t.fullName,

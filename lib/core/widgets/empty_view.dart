@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../l10n/gen/app_localizations.dart';
-import '../theme/app_colors.dart';
+import '../theme/app_palette.dart';
 
 class EmptyView extends StatelessWidget {
   const EmptyView({super.key, this.message, this.compact = false});
@@ -18,13 +18,13 @@ class EmptyView extends StatelessWidget {
       textAlign: compact ? TextAlign.start : TextAlign.center,
       maxLines: compact ? 2 : null,
       overflow: compact ? TextOverflow.ellipsis : null,
-      style: const TextStyle(color: AppColors.textMuted),
+      style: TextStyle(color: context.colors.textMuted),
     );
 
     if (compact) {
       return Row(
         children: [
-          const Icon(Icons.inbox_outlined, color: AppColors.textMuted),
+          Icon(Icons.inbox_outlined, color: context.colors.textMuted),
           const SizedBox(width: 8),
           Expanded(child: text),
         ],
@@ -37,10 +37,10 @@ class EmptyView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(
+            Icon(
               Icons.inbox_outlined,
               size: 48,
-              color: AppColors.textMuted,
+              color: context.colors.textMuted,
             ),
             const SizedBox(height: 12),
             text,

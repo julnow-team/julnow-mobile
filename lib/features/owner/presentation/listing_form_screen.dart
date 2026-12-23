@@ -7,7 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/l10n/error_text.dart';
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/network/api_exception.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_text_field.dart';
 import '../../../core/widgets/empty_view.dart';
@@ -651,7 +651,7 @@ class _ListingFormState extends ConsumerState<_ListingForm> {
           if (reason != null) ...[
             BookingPanel(
               child: NoteBanner(
-                color: AppColors.warning,
+                color: context.colors.warning,
                 title: t.moderationReason(
                   showDate(phnomPenhToday(reason.createdAt)),
                 ),
@@ -707,7 +707,7 @@ class _ListingFormState extends ConsumerState<_ListingForm> {
                 if (_showErrors && subcategory == null && _subcategory == null)
                   Text(
                     t.chooseOne,
-                    style: const TextStyle(color: AppColors.danger),
+                    style: TextStyle(color: context.colors.danger),
                   ),
                 const SizedBox(height: 16),
                 Text(t.listingDetails, style: boldStyle),
@@ -746,9 +746,9 @@ class _ListingFormState extends ConsumerState<_ListingForm> {
                       child: SegmentedButton<String>(
                         showSelectedIcon: false,
                         style: SegmentedButton.styleFrom(
-                          selectedBackgroundColor: AppColors.deepPurple,
-                          selectedForegroundColor: AppColors.textPrimary,
-                          foregroundColor: AppColors.textPrimary,
+                          selectedBackgroundColor: context.colors.fill,
+                          selectedForegroundColor: context.colors.textPrimary,
+                          foregroundColor: context.colors.textPrimary,
                         ),
                         segments: const [
                           ButtonSegment(value: 'PERCENT', label: Text('%')),
@@ -796,7 +796,7 @@ class _ListingFormState extends ConsumerState<_ListingForm> {
             Text(
               wrong ? t.checkFields : _errorMessage(error!),
               textAlign: TextAlign.center,
-              style: const TextStyle(color: AppColors.danger),
+              style: TextStyle(color: context.colors.danger),
             ),
             const SizedBox(height: 8),
           ],
@@ -812,7 +812,11 @@ class _ListingFormState extends ConsumerState<_ListingForm> {
               child: Text(t.resubmit),
             ),
             if (_dirty)
-              Text(t.saveFirst, textAlign: TextAlign.center, style: mutedStyle),
+              Text(
+                t.saveFirst,
+                textAlign: TextAlign.center,
+                style: mutedStyle(context),
+              ),
           ],
         ],
       ),

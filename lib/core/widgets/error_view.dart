@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../l10n/error_text.dart';
 import '../l10n/gen/app_localizations.dart';
-import '../theme/app_colors.dart';
+import '../theme/app_palette.dart';
 
 class ErrorView extends StatelessWidget {
   const ErrorView({
@@ -25,7 +25,7 @@ class ErrorView extends StatelessWidget {
     if (compact) {
       return Row(
         children: [
-          const Icon(Icons.error_outline, color: AppColors.danger),
+          Icon(Icons.error_outline, color: context.colors.danger),
           const SizedBox(width: 8),
           Expanded(
             child: Text(message, maxLines: 2, overflow: TextOverflow.ellipsis),
@@ -41,7 +41,7 @@ class ErrorView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.error_outline, size: 48, color: AppColors.danger),
+            Icon(Icons.error_outline, size: 48, color: context.colors.danger),
             const SizedBox(height: 12),
             Text(message, textAlign: TextAlign.center),
             const SizedBox(height: 16),

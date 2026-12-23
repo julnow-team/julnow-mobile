@@ -5,7 +5,7 @@ import '../l10n/gen/app_localizations.dart';
 import '../l10n/locale_provider.dart';
 
 // Each language is shown in its own name, so these are not translated.
-const _languageNames = {'en': 'English', 'km': 'ខ្មែរ'};
+const languageNames = {'en': 'English', 'km': 'ខ្មែរ'};
 
 class LanguageButton extends ConsumerWidget {
   const LanguageButton({super.key});
@@ -24,7 +24,7 @@ class LanguageButton extends ConsumerWidget {
           CheckedPopupMenuItem(
             value: code,
             checked: code == current,
-            child: Text(_languageNames[code]!),
+            child: Text(languageNames[code]!),
           ),
       ],
     );

@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/gen/app_localizations.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../../core/widgets/language_button.dart';
 import '../../auth/presentation/session_provider.dart';
 import 'become_owner_dialog.dart';
@@ -35,7 +35,7 @@ class AccountDrawer extends ConsumerWidget {
     }
 
     return Drawer(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.colors.background,
       child: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(8),
@@ -44,9 +44,9 @@ class AccountDrawer extends ConsumerWidget {
               SegmentedButton<bool>(
                 showSelectedIcon: false,
                 style: SegmentedButton.styleFrom(
-                  selectedBackgroundColor: AppColors.deepPurple,
-                  selectedForegroundColor: AppColors.textPrimary,
-                  foregroundColor: AppColors.textPrimary,
+                  selectedBackgroundColor: context.colors.fill,
+                  selectedForegroundColor: context.colors.textPrimary,
+                  foregroundColor: context.colors.textPrimary,
                 ),
                 segments: [
                   ButtonSegment(value: false, label: Text(t.modeTenant)),
@@ -55,7 +55,7 @@ class AccountDrawer extends ConsumerWidget {
                 selected: {ownerMode},
                 onSelectionChanged: (value) => switchMode(value.first),
               ),
-            const Divider(color: AppColors.border),
+            Divider(color: context.colors.border),
             ListTile(
               leading: const Icon(Icons.language),
               title: Text(t.language),
@@ -72,12 +72,26 @@ class AccountDrawer extends ConsumerWidget {
                 },
               ),
             if (loggedIn) ...[
-              const Divider(color: AppColors.border),
               ListTile(
-                leading: const Icon(Icons.logout, color: AppColors.danger),
+                leading: const Icon(Icons.manage_accounts_outlined),
+                title: Text(t.settings),
+                onTap: () {
+                  final router = GoRouter.of(context);
+                  Scaffold.of(context).closeDrawer();
+                  // Owner mode has no tabs, so Settings opens on top
+                  if (ownerMode) {
+                    router.push('/owner-settings');
+                  } else {
+                    router.go('/settings');
+                  }
+                },
+              ),
+              Divider(color: context.colors.border),
+              ListTile(
+                leading: Icon(Icons.logout, color: context.colors.danger),
                 title: Text(
                   t.logOut,
-                  style: const TextStyle(color: AppColors.danger),
+                  style: TextStyle(color: context.colors.danger),
                 ),
                 onTap: () async {
                   final router = GoRouter.of(context);

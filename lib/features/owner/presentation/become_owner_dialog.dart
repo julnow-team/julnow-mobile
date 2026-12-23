@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/l10n/error_text.dart';
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/network/api_exception.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../auth/data/auth_repository.dart';
 import '../../auth/presentation/session_provider.dart';
 
@@ -65,7 +65,7 @@ class _BecomeOwnerDialogState extends ConsumerState<BecomeOwnerDialog> {
               const SizedBox(height: 12),
               Text(
                 _errorMessage(t, _error!),
-                style: const TextStyle(color: AppColors.danger),
+                style: TextStyle(color: context.colors.danger),
               ),
             ],
           ],
@@ -73,16 +73,12 @@ class _BecomeOwnerDialogState extends ConsumerState<BecomeOwnerDialog> {
         actions: [
           TextButton(
             onPressed: _sending ? null : () => Navigator.pop(context),
-            style: TextButton.styleFrom(
-              foregroundColor: AppColors.primaryLight,
-            ),
+            style: TextButton.styleFrom(foregroundColor: context.colors.accent),
             child: Text(t.cancel),
           ),
           TextButton(
             onPressed: _sending ? null : _upgrade,
-            style: TextButton.styleFrom(
-              foregroundColor: AppColors.primaryLight,
-            ),
+            style: TextButton.styleFrom(foregroundColor: context.colors.accent),
             child: _sending
                 ? SizedBox.square(
                     dimension: 20,

@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../listing/data/listing_detail.dart';
 import '../../listing/presentation/listing_cover.dart';
 import '../../listing/presentation/price_text.dart';
@@ -12,7 +13,8 @@ import 'booking_text.dart';
 
 const headingStyle = TextStyle(fontSize: 20, fontWeight: FontWeight.w700);
 const boldStyle = TextStyle(fontSize: 14, fontWeight: FontWeight.w700);
-const mutedStyle = TextStyle(fontSize: 12, color: AppColors.textSecondary);
+TextStyle mutedStyle(BuildContext context) =>
+    TextStyle(fontSize: 12, color: context.colors.textSecondary);
 
 // The dark box used on every booking step
 class BookingPanel extends StatelessWidget {
@@ -25,7 +27,7 @@ class BookingPanel extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: AppColors.listingCard,
+        color: context.colors.card,
         borderRadius: BorderRadius.circular(17),
       ),
       child: child,
@@ -47,7 +49,7 @@ class BookingCode extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(t.bookingId, style: mutedStyle),
+        Text(t.bookingId, style: mutedStyle(context)),
         Row(
           children: [
             Text(code, style: headingStyle),
@@ -90,7 +92,7 @@ class BookingProgress extends StatelessWidget {
         height: 6,
         color: !visible
             ? Colors.transparent
-            : (reached ? AppColors.primary : AppColors.textSecondary),
+            : (reached ? AppColors.primary : context.colors.textSecondary),
       ),
     );
 
@@ -114,12 +116,12 @@ class BookingProgress extends StatelessWidget {
                             radius: 12,
                             backgroundColor: index <= current
                                 ? AppColors.primary
-                                : AppColors.textSecondary,
+                                : context.colors.textSecondary,
                             child: index < current
                                 ? const Icon(
                                     Icons.check,
                                     size: 16,
-                                    color: AppColors.textPrimary,
+                                    color: Colors.white,
                                   )
                                 : null,
                           ),
@@ -130,9 +132,9 @@ class BookingProgress extends StatelessWidget {
                       Text(
                         label,
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 10,
-                          color: AppColors.primaryLight,
+                          color: context.colors.accent,
                         ),
                       ),
                     ],
@@ -192,20 +194,16 @@ class BookingListingCard extends StatelessWidget {
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                Text(place, style: mutedStyle),
-                if (facts.isNotEmpty) Text(facts, style: mutedStyle),
+                Text(place, style: mutedStyle(context)),
+                if (facts.isNotEmpty) Text(facts, style: mutedStyle(context)),
                 if (rating != null && listing.ratingCount > 0)
                   Row(
                     children: [
-                      const Icon(
-                        Icons.star,
-                        size: 14,
-                        color: AppColors.warning,
-                      ),
+                      Icon(Icons.star, size: 14, color: context.colors.warning),
                       const SizedBox(width: 4),
                       Text(
                         '${NumberFormat('0.0', 'en_US').format(rating)} (${listing.ratingCount})',
-                        style: mutedStyle,
+                        style: mutedStyle(context),
                       ),
                     ],
                   ),
@@ -213,7 +211,7 @@ class BookingListingCard extends StatelessWidget {
                   alignment: Alignment.centerRight,
                   child: Text(
                     '${moneyText(listing.price)} ${unit ?? ''}',
-                    style: boldStyle.copyWith(color: AppColors.price),
+                    style: boldStyle.copyWith(color: context.colors.price),
                   ),
                 ),
               ],
@@ -249,11 +247,11 @@ class BookingCounter extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: mutedStyle),
+        Text(label, style: mutedStyle(context)),
         const SizedBox(height: 4),
         DecoratedBox(
           decoration: BoxDecoration(
-            color: AppColors.background,
+            color: context.colors.background,
             borderRadius: BorderRadius.circular(12),
           ),
           child: Row(
@@ -319,7 +317,7 @@ class PriceBreakdown extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
-    final total = boldStyle.copyWith(fontSize: 24, color: AppColors.price);
+    final total = boldStyle.copyWith(fontSize: 24, color: context.colors.price);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -337,7 +335,7 @@ class PriceBreakdown extends StatelessWidget {
               ? '-${centsText(price.discount)}'
               : centsText(0),
         ),
-        const Divider(color: AppColors.border),
+        Divider(color: context.colors.border),
         BookingLine(
           label: t.total,
           value: centsText(price.total),

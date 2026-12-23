@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/l10n/gen/app_localizations.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../booking/data/booking_dates.dart';
 import '../../listing/presentation/listing_card.dart';
 import '../data/my_listing.dart';
@@ -22,7 +22,7 @@ class MyPropertyCard extends StatelessWidget {
     final latePayment = item.status == 'PAUSED' && reason == null;
 
     return Material(
-      color: AppColors.surface,
+      color: context.colors.surface,
       borderRadius: BorderRadius.circular(11),
       clipBehavior: Clip.antiAlias,
       child: Column(
@@ -35,15 +35,15 @@ class MyPropertyCard extends StatelessWidget {
           if (reason != null)
             NoteBanner(
               color: item.status == 'REJECTED'
-                  ? AppColors.danger
-                  : AppColors.warning,
+                  ? context.colors.danger
+                  : context.colors.warning,
               title: t.moderationReason(
                 showDate(phnomPenhToday(reason.createdAt)),
               ),
               text: reason.reason,
             ),
           if (latePayment)
-            NoteBanner(color: AppColors.warning, title: t.pausedCheckPlan),
+            NoteBanner(color: context.colors.warning, title: t.pausedCheckPlan),
           if (canEditListing(item.status))
             Align(
               alignment: Alignment.centerLeft,
@@ -81,7 +81,7 @@ class _StatusBadge extends StatelessWidget {
         child: Text(
           listingStatusText(AppLocalizations.of(context), status),
           style: const TextStyle(
-            color: AppColors.textPrimary,
+            color: Colors.white,
             fontSize: 12,
             fontWeight: FontWeight.w700,
           ),
@@ -127,9 +127,9 @@ class NoteBanner extends StatelessWidget {
                 if (text != null)
                   Text(
                     text!,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
-                      color: AppColors.textSecondary,
+                      color: context.colors.textSecondary,
                     ),
                   ),
               ],

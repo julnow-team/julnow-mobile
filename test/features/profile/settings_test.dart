@@ -1,0 +1,254 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:julnow_mobile/app.dart';
+import 'package:julnow_mobile/core/l10n/locale_provider.dart';
+import 'package:julnow_mobile/core/network/api_client.dart';
+import 'package:julnow_mobile/core/theme/app_colors.dart';
+import 'package:julnow_mobile/core/widgets/app_button.dart';
+import 'package:julnow_mobile/features/auth/data/token_storage.dart';
+import 'package:julnow_mobile/features/auth/presentation/session_provider.dart';
+import 'package:julnow_mobile/features/profile/presentation/settings_screen.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../helpers/fake_token_storage.dart';
+
+class FakeApi implements HttpClientAdapter {
+  Map<String, dynamic> profile = {
+    'fullName': 'Sok Dara',
+    'email': 'dara@example.com',
+    'phone': '+85512345678',
+    'avatarUrl': null,
+    'location': 'Phnom Penh',
+    'bio': null,
+  };
+  // Error answers of PUT and DELETE, null = it works
+  (int, String)? saveError;
+  (int, String)? deleteError;
+  final List<RequestOptions> requests = [];
+
+  @override
+  Future<ResponseBody> fetch(
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+    Future<void>? cancelFuture,
+  ) async {
+    var code = 200;
+    Object body = <dynamic>[];
+    if (options.path == '/api/listings') {
+      body = {'items': <dynamic>[], 'page': 0, 'totalPages': 0};
+    } else if (options.path == '/api/auth/me') {
+      requests.add(options);
+      final error = switch (options.method) {
+        'PUT' => saveError,
+        'DELETE' => deleteError,
+        _ => null,
+      };
+      if (error != null) {
+        code = error.$1;
+        body = {'code': error.$2};
+      } else if (options.method == 'DELETE') {
+        return ResponseBody.fromString('', 204);
+      } else {
+        if (options.method == 'PUT') {
+          profile = {...profile, ...options.data as Map<String, dynamic>};
+        }
+        body = profile;
+      }
+    }
+    return ResponseBody.fromString(
+      jsonEncode(body),
+      code,
+      headers: {
+        Headers.contentTypeHeader: [Headers.jsonContentType],
+      },
+    );
+  }
+
+  @override
+  void close({bool force = false}) {}
+}
+
+late ProviderContainer container;
+late FakeTokenStorage storage;
+
+// Starts the app and opens the Settings tab
+Future<void> pumpSettings(
+  WidgetTester tester,
+  FakeApi api, {
+  String? token = 'abc',
+  String language = 'en',
+}) async {
+  tester.view.physicalSize = const Size(440, 1600);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+
+  SharedPreferences.setMockInitialValues({
+    'startSeen': true,
+    'language': language,
+  });
+  final prefs = await SharedPreferences.getInstance();
+  storage = FakeTokenStorage(token);
+  container = ProviderContainer(
+    overrides: [
+      prefsProvider.overrideWithValue(prefs),
+      dioProvider.overrideWithValue(Dio()..httpClientAdapter = api),
+      tokenStorageProvider.overrideWithValue(storage),
+    ],
+    retry: (retryCount, error) => null,
+  );
+  addTearDown(container.dispose);
+
+  await tester.pumpWidget(
+    UncontrolledProviderScope(container: container, child: const JulNowApp()),
+  );
+  await tester.pumpAndSettle();
+  await tap(tester, find.byTooltip(language == 'en' ? 'Settings' : 'ការកំណត់'));
+}
+
+Future<void> tap(WidgetTester tester, Finder finder) async {
+  await tester.tap(finder);
+  await tester.pumpAndSettle();
+}
+
+Finder field(String label) => find.widgetWithText(TextField, label);
+
+Future<void> deleteWith(WidgetTester tester, String password) async {
+  await tap(tester, find.text('Delete account'));
+  await tester.enterText(field('Password'), password);
+  await tap(tester, find.widgetWithText(TextButton, 'Delete'));
+}
+
+void main() {
+  testWidgets('a guest sees Log in and the preferences only', (tester) async {
+    final api = FakeApi();
+    await pumpSettings(tester, api, token: null);
+
+    expect(find.text('Log in'), findsOneWidget);
+    expect(find.text('Dark mode'), findsOneWidget);
+    expect(find.text('USD'), findsOneWidget);
+    expect(find.text('Delete account'), findsNothing);
+    expect(api.requests, isEmpty);
+  });
+
+  testWidgets('dark mode off changes the theme and is saved', (tester) async {
+    await pumpSettings(tester, FakeApi());
+    Color background() => Theme.of(
+      tester.element(find.byType(SettingsScreen)),
+    ).scaffoldBackgroundColor;
+    expect(background(), AppColors.background);
+
+    await tap(tester, find.text('Dark mode'));
+
+    expect(background(), AppColors.lightBackground);
+    expect(container.read(prefsProvider).getBool('darkMode'), isFalse);
+  });
+
+  testWidgets('edit profile sends the four fields', (tester) async {
+    final api = FakeApi();
+    await pumpSettings(tester, api);
+    await tap(tester, find.text('Personal information'));
+
+    await tester.enterText(field('Full name'), ' Sok Dalin ');
+    await tester.enterText(field('Location'), '');
+    await tap(tester, find.byType(AppButton));
+
+    expect(api.requests.singleWhere((r) => r.method == 'PUT').data, {
+      'fullName': 'Sok Dalin',
+      'phone': '+85512345678',
+      'location': null,
+      'bio': null,
+    });
+    // Back on Settings with the new name
+    expect(find.text('Sok Dalin'), findsOneWidget);
+    expect(find.text('Saved'), findsOneWidget);
+  });
+
+  testWidgets('a wrong name is not sent', (tester) async {
+    final api = FakeApi();
+    await pumpSettings(tester, api);
+    await tap(tester, find.text('Personal information'));
+
+    await tester.enterText(field('Full name'), '  ');
+    await tap(tester, find.byType(AppButton));
+
+    expect(find.text('Required'), findsOneWidget);
+    expect(api.requests.where((r) => r.method == 'PUT'), isEmpty);
+  });
+
+  testWidgets('a taken phone stays on the form', (tester) async {
+    final api = FakeApi()..saveError = (409, 'PHONE_TAKEN');
+    await pumpSettings(tester, api);
+    await tap(tester, find.text('Personal information'));
+
+    await tap(tester, find.byType(AppButton));
+
+    expect(find.text('This phone number is already used.'), findsOneWidget);
+  });
+
+  testWidgets('delete clears the token and goes to the guest Home', (
+    tester,
+  ) async {
+    await pumpSettings(tester, FakeApi());
+
+    await deleteWith(tester, 'password1');
+
+    expect(await storage.read(), isNull);
+    expect(container.read(loggedInProvider), isFalse);
+    expect(find.text('Your account is deleted.'), findsOneWidget);
+    expect(find.text('Log in'), findsOneWidget);
+  });
+
+  for (final (code, status, text) in [
+    ('PASSWORD_INVALID', 400, 'Wrong password.'),
+    (
+      'OWNER_DELETE_NOT_ALLOWED',
+      409,
+      "Owners can't delete yet. Contact JulNow.",
+    ),
+  ]) {
+    testWidgets('delete: $code keeps the user logged in', (tester) async {
+      await pumpSettings(tester, FakeApi()..deleteError = (status, code));
+
+      await deleteWith(tester, 'password1');
+
+      expect(find.text(text), findsOneWidget);
+      expect(await storage.read(), 'abc');
+    });
+  }
+
+  testWidgets('delete needs the password, cancel sends nothing', (
+    tester,
+  ) async {
+    final api = FakeApi();
+    await pumpSettings(tester, api);
+
+    await deleteWith(tester, '');
+    expect(find.text('Required'), findsOneWidget);
+    await tap(tester, find.text('Cancel'));
+
+    expect(api.requests.where((r) => r.method == 'DELETE'), isEmpty);
+    expect(await storage.read(), 'abc');
+  });
+
+  testWidgets('log out', (tester) async {
+    await pumpSettings(tester, FakeApi());
+
+    await tap(tester, find.text('Log out'));
+
+    expect(await storage.read(), isNull);
+    expect(find.text('Log in'), findsOneWidget);
+  });
+
+  testWidgets('Khmer texts', (tester) async {
+    await pumpSettings(tester, FakeApi(), language: 'km');
+
+    expect(find.text('ផ្ទៃងងឹត'), findsOneWidget);
+    expect(find.text('លុប Account'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+}

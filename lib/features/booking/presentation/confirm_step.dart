@@ -107,7 +107,7 @@ class _Row extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(title, style: boldStyle),
-                  if (text.isNotEmpty) Text(text, style: mutedStyle),
+                  if (text.isNotEmpty) Text(text, style: mutedStyle(context)),
                 ],
               ),
             ),
