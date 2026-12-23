@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:julnow_mobile/app.dart';
 import 'package:julnow_mobile/core/l10n/locale_provider.dart';
 import 'package:julnow_mobile/core/network/api_client.dart';
+import 'package:julnow_mobile/features/auth/data/token_storage.dart';
 import 'package:julnow_mobile/features/auth/presentation/login_screen.dart';
 import 'package:julnow_mobile/features/auth/presentation/session_provider.dart';
 import 'package:julnow_mobile/features/auth/presentation/verify_screen.dart';
@@ -12,11 +13,16 @@ import 'package:julnow_mobile/features/home/presentation/home_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../helpers/fake_adapter.dart';
+import '../../helpers/fake_token_storage.dart';
 
 late Dio dio;
 late ProviderContainer container;
 
-Future<void> pumpApp(WidgetTester tester, {bool startSeen = true}) async {
+Future<void> pumpApp(
+  WidgetTester tester, {
+  bool startSeen = true,
+  String? savedToken,
+}) async {
   // Tall screen, so every form fits
   tester.view.physicalSize = const Size(440, 1400);
   tester.view.devicePixelRatio = 1;
@@ -29,6 +35,7 @@ Future<void> pumpApp(WidgetTester tester, {bool startSeen = true}) async {
     overrides: [
       prefsProvider.overrideWithValue(prefs),
       dioProvider.overrideWithValue(dio),
+      tokenStorageProvider.overrideWithValue(FakeTokenStorage(savedToken)),
     ],
     retry: (retryCount, error) => null,
   );
@@ -88,6 +95,16 @@ void main() {
     expect(rejected.requests.single.headers['Authorization'], 'Bearer abc');
     expect(container.read(loggedInProvider), isFalse);
     expect(find.byType(LoginScreen), findsOneWidget);
+  });
+
+  testWidgets('a saved token survives a restart, Home does not ask to log in', (
+    tester,
+  ) async {
+    await pumpApp(tester, savedToken: 'old');
+
+    expect(container.read(loggedInProvider), isTrue);
+    expect(find.byType(HomeScreen), findsOneWidget);
+    expect(find.byType(LoginScreen), findsNothing);
   });
 
   testWidgets('wrong login stays on the form', (tester) async {

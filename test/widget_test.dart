@@ -4,12 +4,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:julnow_mobile/app.dart';
 import 'package:julnow_mobile/core/l10n/locale_provider.dart';
 import 'package:julnow_mobile/core/network/api_client.dart';
+import 'package:julnow_mobile/features/auth/data/token_storage.dart';
 import 'package:julnow_mobile/features/category/data/category_repository.dart';
 import 'package:julnow_mobile/features/category/presentation/category_card.dart';
 import 'package:julnow_mobile/features/listing/data/listing_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'helpers/fake_adapter.dart';
+import 'helpers/fake_token_storage.dart';
 import 'helpers/listings.dart';
 
 void main() {
@@ -31,6 +33,7 @@ void main() {
       ProviderScope(
         overrides: [
           prefsProvider.overrideWithValue(prefs),
+          tokenStorageProvider.overrideWithValue(FakeTokenStorage()),
           categoryRepositoryProvider.overrideWith((ref) {
             final dio = ref.watch(dioProvider)..httpClientAdapter = adapter;
             return CategoryRepository(dio);

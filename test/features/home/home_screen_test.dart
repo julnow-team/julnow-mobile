@@ -12,6 +12,7 @@ import 'package:julnow_mobile/features/listing/data/listing.dart';
 import 'package:julnow_mobile/features/listing/data/listing_repository.dart';
 import 'package:julnow_mobile/features/listing/presentation/listing_card.dart';
 
+import '../../helpers/fake_token_storage.dart';
 import '../../helpers/listings.dart';
 import '../../helpers/test_app.dart';
 
@@ -57,7 +58,7 @@ Future<void> pumpHome(
     overrides: [
       categoryRepositoryProvider.overrideWithValue(FixedCategoryRepository()),
       listingRepositoryProvider.overrideWithValue(listings),
-      if (tokens != null) tokenStorageProvider.overrideWithValue(tokens),
+      tokenStorageProvider.overrideWithValue(tokens ?? FakeTokenStorage()),
     ],
   );
 }
@@ -78,8 +79,7 @@ void main() {
   });
 
   testWidgets('a logged in user can log out and stays on Home', (tester) async {
-    final tokens = TokenStorage();
-    await tokens.save('abc');
+    final tokens = FakeTokenStorage('abc');
     await pumpHome(
       tester,
       FakeListingRepository((call) async => pageOf([])),
