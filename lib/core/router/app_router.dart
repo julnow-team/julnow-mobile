@@ -13,6 +13,7 @@ import '../../features/home/presentation/home_screen.dart';
 import '../../features/listing/presentation/listing_detail_screen.dart';
 import '../../features/onboarding/presentation/start_screen.dart';
 import '../../features/owner/presentation/account_drawer.dart';
+import '../../features/owner/presentation/listing_form_screen.dart';
 import '../../features/owner/presentation/my_properties_screen.dart';
 import '../../features/owner/presentation/owner_mode_provider.dart';
 import '../l10n/locale_provider.dart';
@@ -70,6 +71,16 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/my-properties',
         builder: (context, state) => const MyPropertiesScreen(),
+      ),
+      GoRoute(
+        path: '/my-properties/new',
+        builder: (context, state) => const ListingFormScreen(),
+      ),
+      GoRoute(
+        path: '/my-properties/:id/edit',
+        builder: (context, state) => ListingFormScreen(
+          id: int.tryParse(state.pathParameters['id']!) ?? 0,
+        ),
       ),
       GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
       GoRoute(path: '/start', builder: (context, state) => const StartScreen()),

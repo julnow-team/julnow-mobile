@@ -610,4 +610,140 @@ class AppLocalizationsKm extends AppLocalizations {
   String moderationReason(String date) {
     return 'មូលហេតុ ($date)';
   }
+
+  @override
+  String get addListing => 'បន្ថែមការបង្ហោះ';
+
+  @override
+  String get addListingTitle => 'ការបង្ហោះថ្មី';
+
+  @override
+  String get editListingTitle => 'កែការបង្ហោះ';
+
+  @override
+  String get edit => 'កែ';
+
+  @override
+  String get propertyType => 'ប្រភេទ';
+
+  @override
+  String get listingDetails => 'ព័ត៌មានការបង្ហោះ';
+
+  @override
+  String get listingContact => 'ទំនាក់ទំនង';
+
+  @override
+  String get fieldTitle => 'ចំណងជើង';
+
+  @override
+  String get fieldDescription => 'ពិពណ៌នា';
+
+  @override
+  String get fieldPrice => 'តម្លៃ (USD)';
+
+  @override
+  String get fieldPriceUnit => 'គិតតម្លៃតាម';
+
+  @override
+  String get fieldDiscount => 'បញ្ចុះតម្លៃ';
+
+  @override
+  String get fieldSizeM2 => 'ទំហំ (m²)';
+
+  @override
+  String get fieldProvince => 'ខេត្ត/ក្រុង';
+
+  @override
+  String get fieldArea => 'តំបន់';
+
+  @override
+  String get fieldAddress => 'អាសយដ្ឋាន';
+
+  @override
+  String get fieldMake => 'ម៉ាក';
+
+  @override
+  String get fieldModel => 'ម៉ូដែល';
+
+  @override
+  String get fieldYear => 'ឆ្នាំផលិត';
+
+  @override
+  String get fieldName => 'ឈ្មោះ';
+
+  @override
+  String get fieldPhone => 'លេខទូរស័ព្ទ';
+
+  @override
+  String get fieldTelegram => 'Telegram';
+
+  @override
+  String get notSet => 'មិនបញ្ជាក់';
+
+  @override
+  String get submit => 'ដាក់ស្នើ';
+
+  @override
+  String get save => 'រក្សាទុក';
+
+  @override
+  String get resubmit => 'ផ្ញើពិនិត្យម្ដងទៀត';
+
+  @override
+  String get saveFirst => 'សូមរក្សាទុកជាមុន។';
+
+  @override
+  String get listingSent => 'បានផ្ញើ។ កំពុងរង់ចាំពិនិត្យ។';
+
+  @override
+  String get listingSaved => 'បានរក្សាទុក។';
+
+  @override
+  String get discardTitle => 'បោះបង់ការកែប្រែ?';
+
+  @override
+  String get discard => 'បោះបង់';
+
+  @override
+  String get sendAgainTitle => 'ផ្ញើម្ដងទៀត?';
+
+  @override
+  String get sendAgain => 'ផ្ញើម្ដងទៀត';
+
+  @override
+  String get listingNoAnswer =>
+      'Server មិនឆ្លើយតប។ ប្រហែលបានរក្សាទុកហើយ សូមពិនិត្យ «ការបង្ហោះរបស់ខ្ញុំ» មុនផ្ញើម្ដងទៀត។';
+
+  @override
+  String get listingInvalid =>
+      'Server មិនទទួលព័ត៌មាននេះទេ។ សូមពិនិត្យ ហើយសាកម្ដងទៀត។';
+
+  @override
+  String get listingNotFound => 'រកមិនឃើញការបង្ហោះនេះទេ។';
+
+  @override
+  String get listingStatusInvalid => 'មិនអាចកែការបង្ហោះនេះនៅពេលនេះទេ។';
+
+  @override
+  String get checkFields => 'សូមពិនិត្យចន្លោះដែលមានកំហុស។';
+
+  @override
+  String get fieldRequired => 'សូមបំពេញចន្លោះនេះ។';
+
+  @override
+  String get amountInvalid => 'សូមបញ្ចូលលេខ ដូចជា 12 ឬ 12.50។';
+
+  @override
+  String get percentTooHigh => 'មិនលើស 100%។';
+
+  @override
+  String get sizeTooSmall => 'ត្រូវតែធំជាង 0។';
+
+  @override
+  String get chooseOne => 'សូមជ្រើសរើស។';
+
+  @override
+  String numberRange(String min, String max) {
+    return 'សូមបញ្ចូលលេខពី $min ដល់ $max។';
+  }
 }

@@ -1225,6 +1225,270 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reason ({date})'**
   String moderationReason(String date);
+
+  /// Button on My Properties
+  ///
+  /// In en, this message translates to:
+  /// **'Add listing'**
+  String get addListing;
+
+  /// Title of the new listing form
+  ///
+  /// In en, this message translates to:
+  /// **'Add new listing'**
+  String get addListingTitle;
+
+  /// Title of the edit form
+  ///
+  /// In en, this message translates to:
+  /// **'Edit listing'**
+  String get editListingTitle;
+
+  /// Button on an own listing
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit;
+
+  /// Above the subcategory chips
+  ///
+  /// In en, this message translates to:
+  /// **'Property type'**
+  String get propertyType;
+
+  /// Heading of the form
+  ///
+  /// In en, this message translates to:
+  /// **'Listing details'**
+  String get listingDetails;
+
+  /// Heading of the contact fields
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get listingContact;
+
+  /// Form field
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get fieldTitle;
+
+  /// Form field
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get fieldDescription;
+
+  /// Form field
+  ///
+  /// In en, this message translates to:
+  /// **'Price (USD)'**
+  String get fieldPrice;
+
+  /// Form field
+  ///
+  /// In en, this message translates to:
+  /// **'Price per'**
+  String get fieldPriceUnit;
+
+  /// Form field
+  ///
+  /// In en, this message translates to:
+  /// **'Discount'**
+  String get fieldDiscount;
+
+  /// Form field
+  ///
+  /// In en, this message translates to:
+  /// **'Size (m²)'**
+  String get fieldSizeM2;
+
+  /// Form field
+  ///
+  /// In en, this message translates to:
+  /// **'Province'**
+  String get fieldProvince;
+
+  /// Form field
+  ///
+  /// In en, this message translates to:
+  /// **'Area'**
+  String get fieldArea;
+
+  /// Form field
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get fieldAddress;
+
+  /// Vehicle field
+  ///
+  /// In en, this message translates to:
+  /// **'Make'**
+  String get fieldMake;
+
+  /// Vehicle field
+  ///
+  /// In en, this message translates to:
+  /// **'Model'**
+  String get fieldModel;
+
+  /// Vehicle field
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get fieldYear;
+
+  /// Contact field
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get fieldName;
+
+  /// Contact field
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get fieldPhone;
+
+  /// Contact field
+  ///
+  /// In en, this message translates to:
+  /// **'Telegram'**
+  String get fieldTelegram;
+
+  /// Empty choice in a dropdown
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get notSet;
+
+  /// Sends a new listing
+  ///
+  /// In en, this message translates to:
+  /// **'Submit'**
+  String get submit;
+
+  /// Saves an edited listing
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// Sends a changed listing back to review
+  ///
+  /// In en, this message translates to:
+  /// **'Send for review'**
+  String get resubmit;
+
+  /// Under the resubmit button
+  ///
+  /// In en, this message translates to:
+  /// **'Save your changes first.'**
+  String get saveFirst;
+
+  /// After create or resubmit
+  ///
+  /// In en, this message translates to:
+  /// **'Sent. Waiting for review.'**
+  String get listingSent;
+
+  /// After saving
+  ///
+  /// In en, this message translates to:
+  /// **'Saved.'**
+  String get listingSaved;
+
+  /// Leaving with unsaved changes
+  ///
+  /// In en, this message translates to:
+  /// **'Discard changes?'**
+  String get discardTitle;
+
+  /// Confirm button
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get discard;
+
+  /// After a send with no answer
+  ///
+  /// In en, this message translates to:
+  /// **'Send again?'**
+  String get sendAgainTitle;
+
+  /// Confirm button
+  ///
+  /// In en, this message translates to:
+  /// **'Send again'**
+  String get sendAgain;
+
+  /// Timeout while creating
+  ///
+  /// In en, this message translates to:
+  /// **'No answer from the server. The listing may be saved, check My Properties before you send again.'**
+  String get listingNoAnswer;
+
+  /// API code VALIDATION_FAILED
+  ///
+  /// In en, this message translates to:
+  /// **'The server did not accept the details. Check them and try again.'**
+  String get listingInvalid;
+
+  /// API code LISTING_NOT_FOUND
+  ///
+  /// In en, this message translates to:
+  /// **'This listing was not found.'**
+  String get listingNotFound;
+
+  /// API code STATUS_INVALID
+  ///
+  /// In en, this message translates to:
+  /// **'This listing can\'t be changed now.'**
+  String get listingStatusInvalid;
+
+  /// Above the button when a field is wrong
+  ///
+  /// In en, this message translates to:
+  /// **'Check the marked fields.'**
+  String get checkFields;
+
+  /// Required field is empty
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in this field.'**
+  String get fieldRequired;
+
+  /// Wrong price, discount or size
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number like 12 or 12.50.'**
+  String get amountInvalid;
+
+  /// Percent discount over 100
+  ///
+  /// In en, this message translates to:
+  /// **'At most 100%.'**
+  String get percentTooHigh;
+
+  /// Size is 0
+  ///
+  /// In en, this message translates to:
+  /// **'Must be more than 0.'**
+  String get sizeTooSmall;
+
+  /// No type or price unit
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one.'**
+  String get chooseOne;
+
+  /// Whole number out of range
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number from {min} to {max}.'**
+  String numberRange(String min, String max);
 }
 
 class _AppLocalizationsDelegate

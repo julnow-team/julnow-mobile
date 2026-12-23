@@ -13,6 +13,7 @@ class AppTextField extends StatefulWidget {
     this.prefixIcon,
     this.isPassword = false,
     this.enabled = true,
+    this.maxLines = 1,
     this.keyboardType,
     this.textInputAction,
     this.onChanged,
@@ -26,6 +27,7 @@ class AppTextField extends StatefulWidget {
   final IconData? prefixIcon;
   final bool isPassword;
   final bool enabled;
+  final int maxLines; // more than 1 makes a text box
   final TextInputType? keyboardType;
   final TextInputAction? textInputAction;
   final ValueChanged<String>? onChanged;
@@ -45,6 +47,7 @@ class _AppTextFieldState extends State<AppTextField> {
     return TextField(
       controller: widget.controller,
       enabled: widget.enabled,
+      maxLines: widget.maxLines,
       obscureText: widget.isPassword && _hidden,
       autocorrect: !widget.isPassword,
       enableSuggestions: !widget.isPassword,
@@ -57,6 +60,7 @@ class _AppTextFieldState extends State<AppTextField> {
         hintText: widget.hint,
         errorText: widget.errorText,
         errorMaxLines: 2,
+        alignLabelWithHint: widget.maxLines > 1,
         prefixIcon: widget.prefixIcon == null ? null : Icon(widget.prefixIcon),
         suffixIcon: widget.isPassword
             ? IconButton(

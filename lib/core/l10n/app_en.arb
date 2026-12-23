@@ -528,5 +528,140 @@
   "@moderationReason": {
     "description": "Above the reason an admin wrote",
     "placeholders": { "date": { "type": "String" } }
+  },
+
+  "addListing": "Add listing",
+  "@addListing": { "description": "Button on My Properties" },
+
+  "addListingTitle": "Add new listing",
+  "@addListingTitle": { "description": "Title of the new listing form" },
+
+  "editListingTitle": "Edit listing",
+  "@editListingTitle": { "description": "Title of the edit form" },
+
+  "edit": "Edit",
+  "@edit": { "description": "Button on an own listing" },
+
+  "propertyType": "Property type",
+  "@propertyType": { "description": "Above the subcategory chips" },
+
+  "listingDetails": "Listing details",
+  "@listingDetails": { "description": "Heading of the form" },
+
+  "listingContact": "Contact",
+  "@listingContact": { "description": "Heading of the contact fields" },
+
+  "fieldTitle": "Title",
+  "@fieldTitle": { "description": "Form field" },
+
+  "fieldDescription": "Description",
+  "@fieldDescription": { "description": "Form field" },
+
+  "fieldPrice": "Price (USD)",
+  "@fieldPrice": { "description": "Form field" },
+
+  "fieldPriceUnit": "Price per",
+  "@fieldPriceUnit": { "description": "Form field" },
+
+  "fieldDiscount": "Discount",
+  "@fieldDiscount": { "description": "Form field" },
+
+  "fieldSizeM2": "Size (m²)",
+  "@fieldSizeM2": { "description": "Form field" },
+
+  "fieldProvince": "Province",
+  "@fieldProvince": { "description": "Form field" },
+
+  "fieldArea": "Area",
+  "@fieldArea": { "description": "Form field" },
+
+  "fieldAddress": "Address",
+  "@fieldAddress": { "description": "Form field" },
+
+  "fieldMake": "Make",
+  "@fieldMake": { "description": "Vehicle field" },
+
+  "fieldModel": "Model",
+  "@fieldModel": { "description": "Vehicle field" },
+
+  "fieldYear": "Year",
+  "@fieldYear": { "description": "Vehicle field" },
+
+  "fieldName": "Name",
+  "@fieldName": { "description": "Contact field" },
+
+  "fieldPhone": "Phone number",
+  "@fieldPhone": { "description": "Contact field" },
+
+  "fieldTelegram": "Telegram",
+  "@fieldTelegram": { "description": "Contact field" },
+
+  "notSet": "Not set",
+  "@notSet": { "description": "Empty choice in a dropdown" },
+
+  "submit": "Submit",
+  "@submit": { "description": "Sends a new listing" },
+
+  "save": "Save",
+  "@save": { "description": "Saves an edited listing" },
+
+  "resubmit": "Send for review",
+  "@resubmit": { "description": "Sends a changed listing back to review" },
+
+  "saveFirst": "Save your changes first.",
+  "@saveFirst": { "description": "Under the resubmit button" },
+
+  "listingSent": "Sent. Waiting for review.",
+  "@listingSent": { "description": "After create or resubmit" },
+
+  "listingSaved": "Saved.",
+  "@listingSaved": { "description": "After saving" },
+
+  "discardTitle": "Discard changes?",
+  "@discardTitle": { "description": "Leaving with unsaved changes" },
+
+  "discard": "Discard",
+  "@discard": { "description": "Confirm button" },
+
+  "sendAgainTitle": "Send again?",
+  "@sendAgainTitle": { "description": "After a send with no answer" },
+
+  "sendAgain": "Send again",
+  "@sendAgain": { "description": "Confirm button" },
+
+  "listingNoAnswer": "No answer from the server. The listing may be saved, check My Properties before you send again.",
+  "@listingNoAnswer": { "description": "Timeout while creating" },
+
+  "listingInvalid": "The server did not accept the details. Check them and try again.",
+  "@listingInvalid": { "description": "API code VALIDATION_FAILED" },
+
+  "listingNotFound": "This listing was not found.",
+  "@listingNotFound": { "description": "API code LISTING_NOT_FOUND" },
+
+  "listingStatusInvalid": "This listing can't be changed now.",
+  "@listingStatusInvalid": { "description": "API code STATUS_INVALID" },
+
+  "checkFields": "Check the marked fields.",
+  "@checkFields": { "description": "Above the button when a field is wrong" },
+
+  "fieldRequired": "Fill in this field.",
+  "@fieldRequired": { "description": "Required field is empty" },
+
+  "amountInvalid": "Enter a number like 12 or 12.50.",
+  "@amountInvalid": { "description": "Wrong price, discount or size" },
+
+  "percentTooHigh": "At most 100%.",
+  "@percentTooHigh": { "description": "Percent discount over 100" },
+
+  "sizeTooSmall": "Must be more than 0.",
+  "@sizeTooSmall": { "description": "Size is 0" },
+
+  "chooseOne": "Choose one.",
+  "@chooseOne": { "description": "No type or price unit" },
+
+  "numberRange": "Enter a number from {min} to {max}.",
+  "@numberRange": {
+    "description": "Whole number out of range",
+    "placeholders": { "min": { "type": "String" }, "max": { "type": "String" } }
   }
 }

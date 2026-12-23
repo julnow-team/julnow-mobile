@@ -660,4 +660,140 @@ class AppLocalizationsEn extends AppLocalizations {
   String moderationReason(String date) {
     return 'Reason ($date)';
   }
+
+  @override
+  String get addListing => 'Add listing';
+
+  @override
+  String get addListingTitle => 'Add new listing';
+
+  @override
+  String get editListingTitle => 'Edit listing';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get propertyType => 'Property type';
+
+  @override
+  String get listingDetails => 'Listing details';
+
+  @override
+  String get listingContact => 'Contact';
+
+  @override
+  String get fieldTitle => 'Title';
+
+  @override
+  String get fieldDescription => 'Description';
+
+  @override
+  String get fieldPrice => 'Price (USD)';
+
+  @override
+  String get fieldPriceUnit => 'Price per';
+
+  @override
+  String get fieldDiscount => 'Discount';
+
+  @override
+  String get fieldSizeM2 => 'Size (m²)';
+
+  @override
+  String get fieldProvince => 'Province';
+
+  @override
+  String get fieldArea => 'Area';
+
+  @override
+  String get fieldAddress => 'Address';
+
+  @override
+  String get fieldMake => 'Make';
+
+  @override
+  String get fieldModel => 'Model';
+
+  @override
+  String get fieldYear => 'Year';
+
+  @override
+  String get fieldName => 'Name';
+
+  @override
+  String get fieldPhone => 'Phone number';
+
+  @override
+  String get fieldTelegram => 'Telegram';
+
+  @override
+  String get notSet => 'Not set';
+
+  @override
+  String get submit => 'Submit';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get resubmit => 'Send for review';
+
+  @override
+  String get saveFirst => 'Save your changes first.';
+
+  @override
+  String get listingSent => 'Sent. Waiting for review.';
+
+  @override
+  String get listingSaved => 'Saved.';
+
+  @override
+  String get discardTitle => 'Discard changes?';
+
+  @override
+  String get discard => 'Discard';
+
+  @override
+  String get sendAgainTitle => 'Send again?';
+
+  @override
+  String get sendAgain => 'Send again';
+
+  @override
+  String get listingNoAnswer =>
+      'No answer from the server. The listing may be saved, check My Properties before you send again.';
+
+  @override
+  String get listingInvalid =>
+      'The server did not accept the details. Check them and try again.';
+
+  @override
+  String get listingNotFound => 'This listing was not found.';
+
+  @override
+  String get listingStatusInvalid => 'This listing can\'t be changed now.';
+
+  @override
+  String get checkFields => 'Check the marked fields.';
+
+  @override
+  String get fieldRequired => 'Fill in this field.';
+
+  @override
+  String get amountInvalid => 'Enter a number like 12 or 12.50.';
+
+  @override
+  String get percentTooHigh => 'At most 100%.';
+
+  @override
+  String get sizeTooSmall => 'Must be more than 0.';
+
+  @override
+  String get chooseOne => 'Choose one.';
+
+  @override
+  String numberRange(String min, String max) {
+    return 'Enter a number from $min to $max.';
+  }
 }

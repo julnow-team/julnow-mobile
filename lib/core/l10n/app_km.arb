@@ -192,5 +192,93 @@
   "listingRejected": "បានបដិសេធ",
   "listingPaused": "បានផ្អាក",
   "pausedCheckPlan": "បានផ្អាក។ សូមពិនិត្យ plan។",
-  "moderationReason": "មូលហេតុ ({date})"
+  "moderationReason": "មូលហេតុ ({date})",
+
+  "addListing": "បន្ថែមការបង្ហោះ",
+
+  "addListingTitle": "ការបង្ហោះថ្មី",
+
+  "editListingTitle": "កែការបង្ហោះ",
+
+  "edit": "កែ",
+
+  "propertyType": "ប្រភេទ",
+
+  "listingDetails": "ព័ត៌មានការបង្ហោះ",
+
+  "listingContact": "ទំនាក់ទំនង",
+
+  "fieldTitle": "ចំណងជើង",
+
+  "fieldDescription": "ពិពណ៌នា",
+
+  "fieldPrice": "តម្លៃ (USD)",
+
+  "fieldPriceUnit": "គិតតម្លៃតាម",
+
+  "fieldDiscount": "បញ្ចុះតម្លៃ",
+
+  "fieldSizeM2": "ទំហំ (m²)",
+
+  "fieldProvince": "ខេត្ត/ក្រុង",
+
+  "fieldArea": "តំបន់",
+
+  "fieldAddress": "អាសយដ្ឋាន",
+
+  "fieldMake": "ម៉ាក",
+
+  "fieldModel": "ម៉ូដែល",
+
+  "fieldYear": "ឆ្នាំផលិត",
+
+  "fieldName": "ឈ្មោះ",
+
+  "fieldPhone": "លេខទូរស័ព្ទ",
+
+  "fieldTelegram": "Telegram",
+
+  "notSet": "មិនបញ្ជាក់",
+
+  "submit": "ដាក់ស្នើ",
+
+  "save": "រក្សាទុក",
+
+  "resubmit": "ផ្ញើពិនិត្យម្ដងទៀត",
+
+  "saveFirst": "សូមរក្សាទុកជាមុន។",
+
+  "listingSent": "បានផ្ញើ។ កំពុងរង់ចាំពិនិត្យ។",
+
+  "listingSaved": "បានរក្សាទុក។",
+
+  "discardTitle": "បោះបង់ការកែប្រែ?",
+
+  "discard": "បោះបង់",
+
+  "sendAgainTitle": "ផ្ញើម្ដងទៀត?",
+
+  "sendAgain": "ផ្ញើម្ដងទៀត",
+
+  "listingNoAnswer": "Server មិនឆ្លើយតប។ ប្រហែលបានរក្សាទុកហើយ សូមពិនិត្យ «ការបង្ហោះរបស់ខ្ញុំ» មុនផ្ញើម្ដងទៀត។",
+
+  "listingInvalid": "Server មិនទទួលព័ត៌មាននេះទេ។ សូមពិនិត្យ ហើយសាកម្ដងទៀត។",
+
+  "listingNotFound": "រកមិនឃើញការបង្ហោះនេះទេ។",
+
+  "listingStatusInvalid": "មិនអាចកែការបង្ហោះនេះនៅពេលនេះទេ។",
+
+  "checkFields": "សូមពិនិត្យចន្លោះដែលមានកំហុស។",
+
+  "fieldRequired": "សូមបំពេញចន្លោះនេះ។",
+
+  "amountInvalid": "សូមបញ្ចូលលេខ ដូចជា 12 ឬ 12.50។",
+
+  "percentTooHigh": "មិនលើស 100%។",
+
+  "sizeTooSmall": "ត្រូវតែធំជាង 0។",
+
+  "chooseOne": "សូមជ្រើសរើស។",
+
+  "numberRange": "សូមបញ្ចូលលេខពី {min} ដល់ {max}។"
 }
