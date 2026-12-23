@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/my_listing.dart';
+import '../data/owner_listing.dart';
 import '../data/owner_listing_repository.dart';
 
 class MyListingsState {
@@ -20,6 +21,11 @@ class MyListingsState {
 
   bool get hasMore => page + 1 < totalPages;
 }
+
+// One own listing, loaded for the edit form
+final ownListingProvider = FutureProvider.autoDispose.family<OwnerListing, int>(
+  (ref, id) => ref.watch(ownerListingRepositoryProvider).getOne(id),
+);
 
 // Keyed by the access token, so another login never sees these listings
 typedef MyListingsKey = ({String session, String? status});

@@ -9,9 +9,10 @@ import 'listing_status_text.dart';
 
 // Own listing: the card with its status, and why it is not live
 class MyPropertyCard extends StatelessWidget {
-  const MyPropertyCard({super.key, required this.item});
+  const MyPropertyCard({super.key, required this.item, required this.onEdit});
 
   final MyListing item;
+  final VoidCallback onEdit;
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +33,7 @@ class MyPropertyCard extends StatelessWidget {
             badge: _StatusBadge(status: item.status),
           ),
           if (reason != null)
-            _Banner(
+            NoteBanner(
               color: item.status == 'REJECTED'
                   ? AppColors.danger
                   : AppColors.warning,
@@ -42,7 +43,21 @@ class MyPropertyCard extends StatelessWidget {
               text: reason.reason,
             ),
           if (latePayment)
-            _Banner(color: AppColors.warning, title: t.pausedCheckPlan),
+            NoteBanner(color: AppColors.warning, title: t.pausedCheckPlan),
+          if (canEditListing(item.status))
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
+                child: FilledButton(
+                  onPressed: onEdit,
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size(80, 40),
+                  ),
+                  child: Text(t.edit),
+                ),
+              ),
+            ),
         ],
       ),
     );
@@ -76,8 +91,14 @@ class _StatusBadge extends StatelessWidget {
   }
 }
 
-class _Banner extends StatelessWidget {
-  const _Banner({required this.color, required this.title, this.text});
+// Also shown above the edit form
+class NoteBanner extends StatelessWidget {
+  const NoteBanner({
+    super.key,
+    required this.color,
+    required this.title,
+    this.text,
+  });
 
   final Color color;
   final String title;

@@ -21,6 +21,10 @@ class Moderation {
   }
 }
 
+// PENDING_REVIEW, REJECTED and PAUSED listings can't be changed
+bool canEditListing(String status) =>
+    status == 'ACTIVE' || status == 'CHANGES_REQUESTED';
+
 // One item of GET /api/listings/mine: a list item with status and moderation
 class MyListing {
   const MyListing({

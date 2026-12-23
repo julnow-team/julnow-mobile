@@ -31,7 +31,7 @@ class SubcategoryChips extends ConsumerWidget {
           for (final chip in chips)
             Padding(
               padding: const EdgeInsets.only(right: 11),
-              child: _Chip(
+              child: SubcategoryChip(
                 label: chip.name,
                 selected: selected == chip.code,
                 onTap: () => select(chip.code),
@@ -43,8 +43,9 @@ class SubcategoryChips extends ConsumerWidget {
   }
 }
 
-class _Chip extends StatelessWidget {
-  const _Chip({
+class SubcategoryChip extends StatelessWidget {
+  const SubcategoryChip({
+    super.key,
     required this.label,
     required this.selected,
     required this.onTap,

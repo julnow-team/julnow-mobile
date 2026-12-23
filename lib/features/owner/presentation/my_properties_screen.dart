@@ -119,9 +119,21 @@ class _PropertyListState extends ConsumerState<_PropertyList> {
           alignment: Alignment.centerRight,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 6),
-            child: _StatusFilter(
-              selected: _status,
-              onSelected: (status) => setState(() => _status = status),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                FilledButton.icon(
+                  onPressed: () => context.push('/my-properties/new'),
+                  style: FilledButton.styleFrom(minimumSize: const Size(0, 40)),
+                  icon: const Icon(Icons.add),
+                  label: Text(t.addListing),
+                ),
+                const SizedBox(height: 8),
+                _StatusFilter(
+                  selected: _status,
+                  onSelected: (status) => setState(() => _status = status),
+                ),
+              ],
             ),
           ),
         ),
@@ -163,7 +175,12 @@ class _PropertyListState extends ConsumerState<_PropertyList> {
                             return Padding(
                               key: ValueKey(item.id),
                               padding: const EdgeInsets.only(bottom: 10),
-                              child: MyPropertyCard(item: item),
+                              child: MyPropertyCard(
+                                item: item,
+                                onEdit: () => context.push(
+                                  '/my-properties/${item.id}/edit',
+                                ),
+                              ),
                             );
                           }
                           if (data.moreError != null) {
