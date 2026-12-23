@@ -1388,6 +1388,84 @@ abstract class AppLocalizations {
   /// **'Save your changes first.'**
   String get saveFirst;
 
+  /// Box that opens the gallery
+  ///
+  /// In en, this message translates to:
+  /// **'Add photo'**
+  String get addPhoto;
+
+  /// Under Add photo
+  ///
+  /// In en, this message translates to:
+  /// **'Upload up to 10 photos'**
+  String get photoLimitHint;
+
+  /// Label on the first photo
+  ///
+  /// In en, this message translates to:
+  /// **'Cover'**
+  String get photoCover;
+
+  /// Button on a photo
+  ///
+  /// In en, this message translates to:
+  /// **'Use as cover'**
+  String get photoSetCover;
+
+  /// Button on a photo
+  ///
+  /// In en, this message translates to:
+  /// **'Delete photo'**
+  String get photoDelete;
+
+  /// Confirm dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this photo?'**
+  String get deletePhotoTitle;
+
+  /// API code PHOTO_TOO_LARGE
+  ///
+  /// In en, this message translates to:
+  /// **'Photo is too large. 10 MB at most.'**
+  String get photoTooLarge;
+
+  /// API code PHOTO_TYPE_INVALID
+  ///
+  /// In en, this message translates to:
+  /// **'Use a JPEG or PNG photo.'**
+  String get photoWrongType;
+
+  /// API code PHOTO_LIMIT
+  ///
+  /// In en, this message translates to:
+  /// **'At most 10 photos.'**
+  String get photoTooMany;
+
+  /// Broken image
+  ///
+  /// In en, this message translates to:
+  /// **'This photo can\'t be read.'**
+  String get photoBroken;
+
+  /// The gallery did not open
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t open your photos.'**
+  String get photoPickFailed;
+
+  /// After create, a photo failed
+  ///
+  /// In en, this message translates to:
+  /// **'Listing sent, but some photos did not upload. Try them again now.'**
+  String get photosNotUploaded;
+
+  /// Closes the screen
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
   /// After create or resubmit
   ///
   /// In en, this message translates to:

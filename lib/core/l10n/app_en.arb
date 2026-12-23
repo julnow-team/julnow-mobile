@@ -611,6 +611,45 @@
   "saveFirst": "Save your changes first.",
   "@saveFirst": { "description": "Under the resubmit button" },
 
+  "addPhoto": "Add photo",
+  "@addPhoto": { "description": "Box that opens the gallery" },
+
+  "photoLimitHint": "Upload up to 10 photos",
+  "@photoLimitHint": { "description": "Under Add photo" },
+
+  "photoCover": "Cover",
+  "@photoCover": { "description": "Label on the first photo" },
+
+  "photoSetCover": "Use as cover",
+  "@photoSetCover": { "description": "Button on a photo" },
+
+  "photoDelete": "Delete photo",
+  "@photoDelete": { "description": "Button on a photo" },
+
+  "deletePhotoTitle": "Delete this photo?",
+  "@deletePhotoTitle": { "description": "Confirm dialog" },
+
+  "photoTooLarge": "Photo is too large. 10 MB at most.",
+  "@photoTooLarge": { "description": "API code PHOTO_TOO_LARGE" },
+
+  "photoWrongType": "Use a JPEG or PNG photo.",
+  "@photoWrongType": { "description": "API code PHOTO_TYPE_INVALID" },
+
+  "photoTooMany": "At most 10 photos.",
+  "@photoTooMany": { "description": "API code PHOTO_LIMIT" },
+
+  "photoBroken": "This photo can't be read.",
+  "@photoBroken": { "description": "Broken image" },
+
+  "photoPickFailed": "Can't open your photos.",
+  "@photoPickFailed": { "description": "The gallery did not open" },
+
+  "photosNotUploaded": "Listing sent, but some photos did not upload. Try them again now.",
+  "@photosNotUploaded": { "description": "After create, a photo failed" },
+
+  "done": "Done",
+  "@done": { "description": "Closes the screen" },
+
   "listingSent": "Sent. Waiting for review.",
   "@listingSent": { "description": "After create or resubmit" },
 

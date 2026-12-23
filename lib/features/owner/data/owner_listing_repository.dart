@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -14,7 +16,7 @@ final ownerListingRepositoryProvider = Provider<OwnerListingRepository>((ref) {
 class OwnerListingRepository {
   OwnerListingRepository(this._dio);
 
-  // No answer after POST: the listing may or may not exist
+  // No answer after POST: the listing or photo may or may not be saved
   static const noAnswer = 'LISTING_NO_ANSWER';
 
   final Dio _dio;
@@ -56,6 +58,56 @@ class OwnerListingRepository {
   // Sends a CHANGES_REQUESTED listing back to review
   Future<OwnerListing> resubmit(int id) {
     return _send(() => _dio.post('/api/listings/$id/resubmit'));
+  }
+
+  // One photo per call, the answer of all three is the whole photo list
+  Future<List<ListingPhoto>> uploadPhoto(int id, Uint8List bytes) async {
+    try {
+      final response = await _dio.post<List<dynamic>>(
+        '/api/listings/$id/photos',
+        data: FormData.fromMap({
+          'file': MultipartFile.fromBytes(bytes, filename: 'photo.jpg'),
+        }),
+        // A photo takes longer than the other calls
+        options: Options(
+          sendTimeout: const Duration(seconds: 60),
+          receiveTimeout: const Duration(seconds: 30),
+        ),
+      );
+      return ListingPhoto.listFromJson(response.data!);
+    } on DioException catch (e) {
+      if (_mayBeSaved(e)) throw const ApiException(code: noAnswer);
+      // A proxy may answer 413 without our code
+      if (e.response?.statusCode == 413) {
+        throw const ApiException(code: 'PHOTO_TOO_LARGE', statusCode: 413);
+      }
+      throw ApiException.from(e);
+    }
+  }
+
+  Future<List<ListingPhoto>> deletePhoto(int id, int photoId) {
+    return _photos(() => _dio.delete('/api/listings/$id/photos/$photoId'));
+  }
+
+  // The first id becomes the cover
+  Future<List<ListingPhoto>> orderPhotos(int id, List<int> photoIds) {
+    return _photos(
+      () => _dio.put(
+        '/api/listings/$id/photos/order',
+        data: {'photoIds': photoIds},
+      ),
+    );
+  }
+
+  Future<List<ListingPhoto>> _photos(
+    Future<Response<List<dynamic>>> Function() call,
+  ) async {
+    try {
+      final response = await call();
+      return ListingPhoto.listFromJson(response.data!);
+    } on DioException catch (e) {
+      throw ApiException.from(e);
+    }
   }
 
   Future<OwnerListing> _send(

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/network/api_client.dart';
 import '../../../core/theme/app_colors.dart';
 
 // Listing photo with a placeholder while loading, broken or missing
@@ -20,7 +21,7 @@ class ListingCover extends StatelessWidget {
 
     return LayoutBuilder(
       builder: (context, constraints) => Image.network(
-        url!,
+        photoUrl(url!),
         width: constraints.maxWidth,
         height: constraints.maxHeight,
         fit: BoxFit.cover,

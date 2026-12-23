@@ -27,11 +27,13 @@ import '../data/listing_request.dart';
 import '../data/owner_listing.dart';
 import '../data/owner_listing_repository.dart';
 import 'listing_form_validators.dart';
+import 'listing_photo_controller.dart';
+import 'listing_photo_field.dart';
 import 'my_listings_provider.dart';
 import 'my_property_card.dart';
 
 // Add a listing, or edit an own one when there is an id.
-// No photos yet, they have their own upload endpoint.
+// Photos have their own endpoints: a new listing sends them after it is made.
 class ListingFormScreen extends ConsumerWidget {
   const ListingFormScreen({super.key, this.id});
 
@@ -128,6 +130,9 @@ class _ListingFormState extends ConsumerState<_ListingForm> {
     _spec,
   ];
 
+  late final ListingPhotoController _photos;
+  bool _sent = false; // the new listing is made, some photos are not up yet
+
   // To jump to a wrong field: its controller, 'type' or 'unit'
   final _focusNodes = <Object, FocusNode>{};
 
@@ -158,10 +163,17 @@ class _ListingFormState extends ConsumerState<_ListingForm> {
     final listing = widget.listing;
     if (listing != null) _fill(listing);
     _saved = _snapshot();
+    _photos = ListingPhotoController(
+      ref.read(ownerListingRepositoryProvider),
+      listingId: listing?.detail.id,
+      saved: listing?.photos ?? const [],
+      onServerChange: _reload,
+    )..addListener(() => setState(() {}));
   }
 
   @override
   void dispose() {
+    _photos.dispose();
     for (final controller in _controllers) {
       controller.dispose();
     }
@@ -469,9 +481,19 @@ class _ListingFormState extends ConsumerState<_ListingForm> {
 
     await _send(() async {
       if (_isNew) {
-        await repository.create(request);
+        final created = await repository.create(request);
         if (!mounted) return;
         _reload();
+        await _photos.uploadTo(created.detail.id);
+        if (!mounted) return;
+        // Stay, so the photos that failed can be sent again
+        if (_photos.waiting.isNotEmpty) {
+          setState(() {
+            _sent = true;
+            _saved = sent;
+          });
+          return;
+        }
         _message(t.listingSent);
         _leave();
         return;
@@ -481,7 +503,10 @@ class _ListingFormState extends ConsumerState<_ListingForm> {
       _reload();
       _message(t.listingSaved);
       // A changed listing stays here, to send it back to review
-      if (saved.status != 'CHANGES_REQUESTED') return _leave();
+      // Photos that failed keep the form open too
+      if (saved.status != 'CHANGES_REQUESTED' && _photos.waiting.isEmpty) {
+        return _leave();
+      }
       setState(() {
         _current = saved;
         _status = saved.status;
@@ -610,6 +635,27 @@ class _ListingFormState extends ConsumerState<_ListingForm> {
     ];
   }
 
+  // A listing in review can't be edited, only its photos are left to send
+  Widget _sentBody() {
+    final t = AppLocalizations.of(context);
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            _photos.waiting.isEmpty ? t.listingSent : t.photosNotUploaded,
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 12),
+          BookingPanel(child: ListingPhotoField(controller: _photos)),
+          const SizedBox(height: 16),
+          AppButton(label: t.done, onPressed: _photos.busy ? null : _leave),
+        ],
+      ),
+    );
+  }
+
   Widget _body(List<ListingCategory> categories) {
     final t = AppLocalizations.of(context);
     final category = _selectedCategory(categories);
@@ -710,6 +756,8 @@ class _ListingFormState extends ConsumerState<_ListingForm> {
                     style: const TextStyle(color: AppColors.danger),
                   ),
                 const SizedBox(height: 16),
+                ListingPhotoField(controller: _photos),
+                const SizedBox(height: 16),
                 Text(t.listingDetails, style: boldStyle),
                 const SizedBox(height: 8),
                 _field(t.fieldTitle, _title, errors),
@@ -803,12 +851,18 @@ class _ListingFormState extends ConsumerState<_ListingForm> {
           AppButton(
             label: _isNew ? t.submit : t.save,
             loading: _sending,
-            onPressed: () => _save(category, subcategory),
+            onPressed: _photos.busy ? null : () => _save(category, subcategory),
           ),
           if (_status == 'CHANGES_REQUESTED') ...[
             const SizedBox(height: 8),
             OutlinedButton(
-              onPressed: _sending || _dirty ? null : _resubmit,
+              onPressed:
+                  _sending ||
+                      _dirty ||
+                      _photos.busy ||
+                      _photos.waiting.isNotEmpty
+                  ? null
+                  : _resubmit,
               child: Text(t.resubmit),
             ),
             if (_dirty)
@@ -825,9 +879,9 @@ class _ListingFormState extends ConsumerState<_ListingForm> {
     final categories = ref.watch(categoriesProvider);
 
     return PopScope(
-      canPop: !_sending && !_dirty,
+      canPop: !_sending && !_dirty && !_photos.busy && _photos.waiting.isEmpty,
       onPopInvokedWithResult: (didPop, result) async {
-        if (didPop || _sending) return;
+        if (didPop || _sending || _photos.busy) return;
         if (await _confirm(t.discardTitle, t.discard) && mounted) _leave();
       },
       child: Scaffold(
@@ -844,8 +898,10 @@ class _ListingFormState extends ConsumerState<_ListingForm> {
               onRetry: () => ref.invalidate(categoriesProvider),
             ),
             // Nothing can be typed while a call is running
-            data: (items) =>
-                AbsorbPointer(absorbing: _sending, child: _body(items)),
+            data: (items) => AbsorbPointer(
+              absorbing: _sending,
+              child: _sent ? _sentBody() : _body(items),
+            ),
           ),
         ),
       ),

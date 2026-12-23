@@ -19,12 +19,33 @@ class ListingContact {
   }
 }
 
+// A photo of an own listing, the id is for delete and order
+class ListingPhoto {
+  const ListingPhoto({required this.id, required this.url});
+
+  final int id;
+  final String url;
+
+  // The one with sortOrder 0 comes first, it is the cover
+  static List<ListingPhoto> listFromJson(List<dynamic> json) {
+    final photos = json.cast<Map<String, dynamic>>().toList()
+      ..sort(
+        (a, b) => (a['sortOrder'] as int).compareTo(b['sortOrder'] as int),
+      );
+    return [
+      for (final photo in photos)
+        ListingPhoto(id: photo['id'] as int, url: photo['url'] as String),
+    ];
+  }
+}
+
 // Response of GET /api/listings/mine/{id}: the public detail and owner fields
 class OwnerListing {
   const OwnerListing({
     required this.detail,
     required this.status,
     required this.contact,
+    this.photos = const [],
     this.latitude,
     this.longitude,
     this.moderation,
@@ -33,6 +54,7 @@ class OwnerListing {
   final ListingDetail detail;
   final String status;
   final ListingContact contact;
+  final List<ListingPhoto> photos;
   final double? latitude;
   final double? longitude;
   final Moderation? moderation;
@@ -49,6 +71,7 @@ class OwnerListing {
       contact: contact == null
           ? const ListingContact()
           : ListingContact.fromJson(contact),
+      photos: ListingPhoto.listFromJson(json['photos'] as List),
       latitude: (json['latitude'] as num?)?.toDouble(),
       longitude: (json['longitude'] as num?)?.toDouble(),
       moderation: moderation == null ? null : Moderation.fromJson(moderation),
