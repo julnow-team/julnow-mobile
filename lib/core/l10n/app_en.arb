@@ -237,5 +237,206 @@
   "errorOtpExpired": "The code has expired. Get a new code.",
   "errorPasswordChanged": "Please register again.",
   "errorResendTooSoon": "Wait {seconds} seconds and try again.",
-  "@errorResendTooSoon": { "placeholders": { "seconds": { "type": "int" } } }
+  "@errorResendTooSoon": { "placeholders": { "seconds": { "type": "int" } } },
+
+  "bookNow": "Book now",
+  "@bookNow": { "description": "Button on the listing detail" },
+
+  "booking": "Booking",
+  "@booking": { "description": "Title of the booking screens" },
+
+  "bookingStatus": "Booking status",
+  "@bookingStatus": { "description": "Heading of the progress bar" },
+
+  "bookingStepDates": "Dates",
+  "@bookingStepDates": { "description": "Progress bar step" },
+
+  "bookingStepGuest": "Guest info",
+  "@bookingStepGuest": { "description": "Progress bar step" },
+
+  "bookingStepConfirm": "Confirm",
+  "@bookingStepConfirm": { "description": "Progress bar step" },
+
+  "bookingStepFinish": "Finish",
+  "@bookingStepFinish": { "description": "Progress bar step" },
+
+  "checkIn": "Check-in",
+  "@checkIn": { "description": "Start date of a nightly stay" },
+
+  "checkOut": "Check-out",
+  "@checkOut": { "description": "End date of a nightly stay" },
+
+  "startDate": "Start date",
+  "@startDate": { "description": "Start date of a day or month booking" },
+
+  "endDate": "End date",
+  "@endDate": { "description": "End date of a day or month booking" },
+
+  "dates": "Dates",
+  "@dates": { "description": "Row on the confirm step" },
+
+  "months": "Months",
+  "@months": { "description": "Counter of a monthly booking" },
+
+  "guests": "Guests",
+  "@guests": { "description": "Heading of the guest counters" },
+
+  "adults": "Adults",
+  "@adults": { "description": "Guest counter" },
+
+  "children": "Children",
+  "@children": { "description": "Guest counter" },
+
+  "maxGuestsNote": "Up to {count} guests",
+  "@maxGuestsNote": {
+    "description": "Limit of the listing",
+    "placeholders": { "count": { "type": "int" } }
+  },
+
+  "decrease": "Less: {label}",
+  "@decrease": {
+    "description": "Tooltip of the minus button",
+    "placeholders": { "label": { "type": "String" } }
+  },
+
+  "increase": "More: {label}",
+  "@increase": {
+    "description": "Tooltip of the plus button",
+    "placeholders": { "label": { "type": "String" } }
+  },
+
+  "next": "Next",
+  "@next": { "description": "Button to the next step" },
+
+  "guestInfo": "Guest information",
+  "@guestInfo": { "description": "Heading of the guest step" },
+
+  "guestInfoHint": "Fill in the details for your booking.",
+  "@guestInfoHint": { "description": "Under the heading" },
+
+  "guestEmail": "Email (optional)",
+  "@guestEmail": { "description": "Guest field" },
+
+  "guestPhone": "Phone (optional)",
+  "@guestPhone": { "description": "Guest field" },
+
+  "guestNameRequired": "Enter your name.",
+  "@guestNameRequired": { "description": "Name is empty" },
+
+  "guestEmailInvalid": "Enter a valid email.",
+  "@guestEmailInvalid": { "description": "Email is wrong" },
+
+  "guestTextInvalid": "There is a wrong character.",
+  "@guestTextInvalid": { "description": "Control character in a field" },
+
+  "guestTooLong": "At most {max} characters.",
+  "@guestTooLong": {
+    "description": "Field is too long",
+    "placeholders": { "max": { "type": "int" } }
+  },
+
+  "priceBreakdown": "Price breakdown",
+  "@priceBreakdown": { "description": "Heading of the price lines" },
+
+  "taxesFees": "Taxes & fees",
+  "@taxesFees": { "description": "Price line" },
+
+  "discount": "Discount",
+  "@discount": { "description": "Price line" },
+
+  "total": "Total",
+  "@total": { "description": "Price line" },
+
+  "paymentMethod": "Payment method",
+  "@paymentMethod": { "description": "Heading on the confirm step" },
+
+  "payAtProperty": "Pay at property",
+  "@payAtProperty": { "description": "Payment method PAY_AT_PROPERTY" },
+
+  "payAtPropertyHint": "You pay when you arrive.",
+  "@payAtPropertyHint": { "description": "Under the payment method" },
+
+  "confirmBooking": "Confirm booking",
+  "@confirmBooking": { "description": "Button that sends the booking" },
+
+  "bookingConfirmed": "Booking confirmed!",
+  "@bookingConfirmed": { "description": "Title after booking" },
+
+  "bookingConfirmedHint": "Great choice! Your booking is all set.",
+  "@bookingConfirmedHint": { "description": "Under the title" },
+
+  "bookingId": "Booking ID",
+  "@bookingId": { "description": "Label of the booking code" },
+
+  "copy": "Copy",
+  "@copy": { "description": "Tooltip of the copy button" },
+
+  "copied": "Copied",
+  "@copied": { "description": "After copying the code" },
+
+  "backToHome": "Back to Home",
+  "@backToHome": { "description": "Button after booking" },
+
+  "nightCount": "{count, plural, =1{1 night} other{{count} nights}}",
+  "@nightCount": {
+    "description": "Length of a stay",
+    "placeholders": { "count": { "type": "int" } }
+  },
+
+  "dayCount": "{count, plural, =1{1 day} other{{count} days}}",
+  "@dayCount": {
+    "description": "Length of a booking",
+    "placeholders": { "count": { "type": "int" } }
+  },
+
+  "monthCount": "{count, plural, =1{1 month} other{{count} months}}",
+  "@monthCount": {
+    "description": "Length of a booking",
+    "placeholders": { "count": { "type": "int" } }
+  },
+
+  "adultCount": "{count, plural, =1{1 adult} other{{count} adults}}",
+  "@adultCount": {
+    "description": "Guests",
+    "placeholders": { "count": { "type": "int" } }
+  },
+
+  "childCount": "{count, plural, =1{1 child} other{{count} children}}",
+  "@childCount": {
+    "description": "Guests",
+    "placeholders": { "count": { "type": "int" } }
+  },
+
+  "bookingNoAnswer": "No answer from the server. You may already be booked, so check before you book again.",
+  "@bookingNoAnswer": { "description": "Timeout while booking" },
+
+  "bookingInvalid": "Check your dates and details.",
+  "@bookingInvalid": { "description": "API code VALIDATION_FAILED" },
+
+  "bookingPaymentNotSupported": "This payment method is not supported yet.",
+  "@bookingPaymentNotSupported": { "description": "API code PAYMENT_METHOD_NOT_SUPPORTED" },
+
+  "bookingHourNotSupported": "Hourly listings can't be booked yet.",
+  "@bookingHourNotSupported": { "description": "API code PRICE_UNIT_NOT_SUPPORTED" },
+
+  "bookingTooManyGuests": "Too many guests for this listing.",
+  "@bookingTooManyGuests": { "description": "API code TOO_MANY_GUESTS" },
+
+  "bookingForbidden": "This account can't make bookings.",
+  "@bookingForbidden": { "description": "API code FORBIDDEN, an admin" },
+
+  "bookingOwnListing": "You can't book your own listing.",
+  "@bookingOwnListing": { "description": "API code CANNOT_BOOK_OWN_LISTING" },
+
+  "bookingListingNotAvailable": "This listing can't be booked now.",
+  "@bookingListingNotAvailable": { "description": "API code LISTING_NOT_AVAILABLE" },
+
+  "bookingOccupied": "This listing is occupied now.",
+  "@bookingOccupied": { "description": "API code LISTING_OCCUPIED" },
+
+  "bookingDatesTaken": "These dates are taken. Pick other dates.",
+  "@bookingDatesTaken": { "description": "API code DATES_NOT_AVAILABLE" },
+
+  "bookingServiceDown": "Could not check the listing. Please try again.",
+  "@bookingServiceDown": { "description": "API code LISTING_SERVICE_UNAVAILABLE" }
 }
