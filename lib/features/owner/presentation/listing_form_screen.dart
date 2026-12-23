@@ -128,6 +128,9 @@ class _ListingFormState extends ConsumerState<_ListingForm> {
     _spec,
   ];
 
+  // To jump to a wrong field: its controller, 'type' or 'unit'
+  final _focusNodes = <Object, FocusNode>{};
+
   // What the user picked, null = the first one or the default
   String? _category;
   String? _subcategory;
@@ -161,6 +164,9 @@ class _ListingFormState extends ConsumerState<_ListingForm> {
   void dispose() {
     for (final controller in _controllers) {
       controller.dispose();
+    }
+    for (final node in _focusNodes.values) {
+      node.dispose();
     }
     super.dispose();
   }
@@ -243,14 +249,31 @@ class _ListingFormState extends ConsumerState<_ListingForm> {
     return standard == 'HOUR' ? null : standard;
   }
 
-  // The message of every wrong field that is on screen
+  FocusNode _focusNode(Object field) =>
+      _focusNodes.putIfAbsent(field, FocusNode.new);
+
+  // The message of every wrong field that is on screen, from top to bottom
   Map<TextEditingController, String?> _errors(AppLocalizations t, bool travel) {
     return {
       _title: textError(t, _title.text, 150, required: true),
-      _description: textError(t, _description.text, 5000, required: true),
+      if (travel) ...{
+        _make: textError(t, _make.text, 50),
+        _model: textError(t, _model.text, 50),
+        _year: wholeError(t, _year.text, 1900, 2100),
+        _spec: textError(t, _spec.text, 255),
+      } else ...{
+        _bedrooms: wholeError(t, _bedrooms.text, 0, 32767),
+        _bathrooms: wholeError(t, _bathrooms.text, 0, 32767),
+        _facing: textError(t, _facing.text, 20),
+        _size: sizeError(t, _size.text),
+        _floor: textError(t, _floor.text, 20),
+        _bedType: textError(t, _bedType.text, 50),
+        _age: wholeError(t, _age.text, 0, 32767),
+      },
       _price: priceError(t, _price.text),
       _discount: discountError(t, _discount.text, _discountType),
       _maxGuests: wholeError(t, _maxGuests.text, 1, 32767),
+      _description: textError(t, _description.text, 5000, required: true),
       _province: textError(t, _province.text, 50, required: true),
       _area: textError(t, _area.text, 100),
       _address: textError(t, _address.text, 255),
@@ -258,22 +281,34 @@ class _ListingFormState extends ConsumerState<_ListingForm> {
       _phone: textError(t, _phone.text, 60),
       _telegram: textError(t, _telegram.text, 150),
       _email: emailError(t, _email.text),
-      if (!travel) ...{
-        _bedrooms: wholeError(t, _bedrooms.text, 0, 32767),
-        _bathrooms: wholeError(t, _bathrooms.text, 0, 32767),
-        _size: sizeError(t, _size.text),
-        _floor: textError(t, _floor.text, 20),
-        _facing: textError(t, _facing.text, 20),
-        _age: wholeError(t, _age.text, 0, 32767),
-        _bedType: textError(t, _bedType.text, 50),
-      },
-      if (travel) ...{
-        _make: textError(t, _make.text, 50),
-        _model: textError(t, _model.text, 50),
-        _year: wholeError(t, _year.text, 1900, 2100),
-        _spec: textError(t, _spec.text, 255),
-      },
     };
+  }
+
+  // The first wrong thing on screen, null when all is fine
+  Object? _firstWrong(
+    Map<TextEditingController, String?> errors,
+    String? subcategory,
+    String? unit,
+  ) {
+    if (subcategory == null) return 'type';
+    for (final entry in errors.entries) {
+      // The unit sits between the price and the discount
+      if (entry.key == _discount && unit == null) return 'unit';
+      if (entry.value != null) return entry.key;
+    }
+    return null;
+  }
+
+  // Submit is far below, so go to the field once its message is drawn
+  void _showField(Object field) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final node = _focusNode(field);
+      final target = node.context;
+      if (target == null) return;
+      Scrollable.ensureVisible(target, alignment: 0.2);
+      node.requestFocus();
+    });
   }
 
   ListingRequest _request(String category, String subcategory, String unit) {
@@ -420,9 +455,11 @@ class _ListingFormState extends ConsumerState<_ListingForm> {
       _showErrors = true;
       _error = null;
     });
-    if (categoryCode == null || subcategory == null || unit == null) return;
+    if (categoryCode == null) return;
     final errors = _errors(t, categoryCode == 'TRAVEL');
-    if (errors.values.any((error) => error != null)) return;
+    final wrong = _firstWrong(errors, subcategory, unit);
+    if (wrong != null) return _showField(wrong);
+    if (subcategory == null || unit == null) return;
     if (_noAnswer && !await _confirm(t.sendAgainTitle, t.sendAgain)) return;
     if (!mounted) return;
 
@@ -489,6 +526,7 @@ class _ListingFormState extends ConsumerState<_ListingForm> {
       child: AppTextField(
         label: label,
         controller: controller,
+        focusNode: _focusNode(controller),
         keyboardType:
             keyboard ?? (maxLines > 1 ? TextInputType.multiline : null),
         textInputAction: maxLines > 1 ? null : TextInputAction.next,
@@ -505,6 +543,7 @@ class _ListingFormState extends ConsumerState<_ListingForm> {
     required Map<T, String> items,
     required ValueChanged<T?> onChanged,
     String? errorText,
+    FocusNode? focusNode,
   }) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
@@ -512,6 +551,7 @@ class _ListingFormState extends ConsumerState<_ListingForm> {
         // The default unit changes with the type
         key: ValueKey((label, value)),
         initialValue: value,
+        focusNode: focusNode,
         isExpanded: true,
         decoration: InputDecoration(labelText: label, errorText: errorText),
         items: [
@@ -649,17 +689,20 @@ class _ListingFormState extends ConsumerState<_ListingForm> {
               children: [
                 Text(t.propertyType, style: boldStyle),
                 const SizedBox(height: 8),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    for (final item in category?.subcategories ?? const [])
-                      SubcategoryChip(
-                        label: item.name,
-                        selected: item.code == subcategory?.code,
-                        onTap: () => setState(() => _subcategory = item.code),
-                      ),
-                  ],
+                Focus(
+                  focusNode: _focusNode('type'),
+                  child: Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      for (final item in category?.subcategories ?? const [])
+                        SubcategoryChip(
+                          label: item.name,
+                          selected: item.code == subcategory?.code,
+                          onTap: () => setState(() => _subcategory = item.code),
+                        ),
+                    ],
+                  ),
                 ),
                 if (_showErrors && subcategory == null && _subcategory == null)
                   Text(
@@ -684,6 +727,7 @@ class _ListingFormState extends ConsumerState<_ListingForm> {
                   },
                   onChanged: (value) => setState(() => _unit = value),
                   errorText: _showErrors && unit == null ? t.chooseOne : null,
+                  focusNode: _focusNode('unit'),
                 ),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,

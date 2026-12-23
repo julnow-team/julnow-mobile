@@ -80,6 +80,7 @@ class FakeApi implements HttpClientAdapter {
   ({int status, String code})? saveError;
   bool timeout = false;
   Completer<void>? wait;
+  List<Map<String, dynamic>> types = categories;
 
   final List<String> calls = [];
   final List<Map<String, dynamic>> bodies = [];
@@ -95,7 +96,7 @@ class FakeApi implements HttpClientAdapter {
     Object body = {'items': <dynamic>[], 'page': 0, 'totalPages': 0};
 
     if (options.path == '/api/categories') {
-      body = categories;
+      body = types;
     } else if (call == 'GET /api/listings/mine') {
       calls.add(call);
       body = {
@@ -203,6 +204,26 @@ Future<void> openNew(WidgetTester tester, FakeApi api) async {
 Future<void> openEdit(WidgetTester tester, FakeApi api) async {
   await pumpOwner(tester, api);
   await tap(tester, button('Edit'));
+}
+
+// On a small screen the button has to be scrolled to first
+Future<void> submit(WidgetTester tester, String label) async {
+  await tester.ensureVisible(button(label));
+  await tester.pumpAndSettle();
+  await tap(tester, button(label));
+}
+
+bool focused(WidgetTester tester, Finder finder) => tester
+    .widget<EditableText>(
+      find.descendant(of: finder, matching: find.byType(EditableText)),
+    )
+    .focusNode
+    .hasFocus;
+
+void expectShown(WidgetTester tester, Finder finder) {
+  final rect = tester.getRect(finder);
+  expect(rect.top, greaterThanOrEqualTo(0));
+  expect(rect.bottom, lessThanOrEqualTo(800));
 }
 
 // The required fields
@@ -345,6 +366,71 @@ void main() {
     expect(find.text('Enter a number from 1 to 32767.'), findsOneWidget);
     expect(find.text('Enter a valid email.'), findsOneWidget);
     expect(api.bodies, isEmpty);
+  });
+
+  testWidgets('submit goes to the first wrong field', (tester) async {
+    await openNew(tester, FakeApi());
+    // A phone, so Submit is far below the first field
+    tester.view.physicalSize = const Size(440, 800);
+    await tester.pumpAndSettle();
+    await type(tester, 'Province', 'Phnom Penh');
+    await submit(tester, 'Submit');
+
+    expectShown(tester, field('Title'));
+    expect(focused(tester, field('Title')), isTrue);
+    expect(textOf(tester, 'Province'), 'Phnom Penh');
+  });
+
+  testWidgets('save goes to the wrong field of an edit', (tester) async {
+    await openEdit(tester, FakeApi());
+    tester.view.physicalSize = const Size(440, 800);
+    await tester.pumpAndSettle();
+    await type(tester, 'Price (USD)', '');
+    await type(tester, 'Email', 'sok');
+    await submit(tester, 'Save');
+
+    expectShown(tester, field('Price (USD)'));
+    expect(focused(tester, field('Price (USD)')), isTrue);
+    expect(textOf(tester, 'Email'), 'sok');
+  });
+
+  testWidgets('submit goes to a missing price unit', (tester) async {
+    final api = FakeApi()
+      ..types = [
+        {
+          ...categories.first,
+          'subcategories': [
+            {'code': 'ROOM', 'name': 'Room', 'defaultPriceUnit': 'HOUR'},
+          ],
+        },
+      ];
+    await openNew(tester, api);
+    tester.view.physicalSize = const Size(440, 800);
+    await tester.pumpAndSettle();
+    await fillBasics(tester);
+    await submit(tester, 'Submit');
+
+    final unit = find.byType(DropdownButton<String?>).at(1);
+    expectShown(tester, unit);
+    expect(
+      tester.widget<DropdownButton<String?>>(unit).focusNode!.hasFocus,
+      isTrue,
+    );
+    expect(api.bodies, isEmpty);
+  });
+
+  testWidgets('submit goes to a missing type', (tester) async {
+    final api = FakeApi()
+      ..types = [
+        {...categories.first, 'subcategories': <Map<String, dynamic>>[]},
+      ];
+    await openNew(tester, api);
+    tester.view.physicalSize = const Size(440, 800);
+    await tester.pumpAndSettle();
+    await submit(tester, 'Submit');
+
+    expectShown(tester, find.text('Choose one.').first);
+    expect(focused(tester, field('Title')), isFalse);
   });
 
   testWidgets('an edit sends back what the form does not show', (tester) async {
