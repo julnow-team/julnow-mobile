@@ -3,28 +3,20 @@ import 'package:flutter/material.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../theme/app_colors.dart';
 
-// Floating bar from Figma: Home, Saved, Chat, Bookings, Profile.
-// The screen decides what each index opens.
-class AppBottomNav extends StatelessWidget {
-  const AppBottomNav({
-    super.key,
-    required this.selectedIndex,
-    required this.onTap,
-  });
+// Tabs that work, in Figma order. Figma also has Saved, Chat and Profile:
+// add them here (with a route branch) when their screens are built.
+enum NavTab { home, bookings }
 
-  final int selectedIndex;
-  final ValueChanged<int> onTap;
+// Floating bar from Figma
+class AppBottomNav extends StatelessWidget {
+  const AppBottomNav({super.key, required this.selected, required this.onTap});
+
+  final NavTab selected;
+  final ValueChanged<NavTab> onTap;
 
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
-    final items = [
-      (Icons.home_outlined, Icons.home_rounded, t.navHome),
-      (Icons.favorite_border, Icons.favorite, t.navSaved),
-      (Icons.chat_bubble_outline, Icons.chat_bubble, t.navChat),
-      (Icons.calendar_month_outlined, Icons.calendar_month, t.navBookings),
-      (Icons.manage_accounts_outlined, Icons.manage_accounts, t.navProfile),
-    ];
 
     return SafeArea(
       child: Padding(
@@ -36,20 +28,31 @@ class AppBottomNav extends StatelessWidget {
             padding: const EdgeInsets.all(2),
             child: Row(
               children: [
-                for (final (index, (icon, activeIcon, label)) in items.indexed)
-                  Expanded(
-                    child: _NavItem(
-                      icon: index == selectedIndex ? activeIcon : icon,
-                      label: label,
-                      selected: index == selectedIndex,
-                      onTap: () => onTap(index),
-                    ),
-                  ),
+                for (final tab in NavTab.values) Expanded(child: _item(t, tab)),
               ],
             ),
           ),
         ),
       ),
+    );
+  }
+
+  Widget _item(AppLocalizations t, NavTab tab) {
+    final (icon, activeIcon, label) = switch (tab) {
+      NavTab.home => (Icons.home_outlined, Icons.home_rounded, t.navHome),
+      NavTab.bookings => (
+        Icons.calendar_month_outlined,
+        Icons.calendar_month,
+        t.navBookings,
+      ),
+    };
+    final active = tab == selected;
+
+    return _NavItem(
+      icon: active ? activeIcon : icon,
+      label: label,
+      selected: active,
+      onTap: () => onTap(tab),
     );
   }
 }

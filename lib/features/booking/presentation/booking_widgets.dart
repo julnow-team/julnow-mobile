@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/l10n/gen/app_localizations.dart';
@@ -28,6 +29,41 @@ class BookingPanel extends StatelessWidget {
         borderRadius: BorderRadius.circular(17),
       ),
       child: child,
+    );
+  }
+}
+
+// "Booking ID" with the code and a copy button
+class BookingCode extends StatelessWidget {
+  const BookingCode({super.key, required this.bookingCode});
+
+  final String bookingCode; // without the #
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
+    final code = '#$bookingCode';
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(t.bookingId, style: mutedStyle),
+        Row(
+          children: [
+            Text(code, style: headingStyle),
+            IconButton(
+              icon: const Icon(Icons.copy, size: 18),
+              tooltip: t.copy,
+              onPressed: () {
+                Clipboard.setData(ClipboardData(text: code));
+                ScaffoldMessenger.of(
+                  context,
+                ).showSnackBar(SnackBar(content: Text(t.copied)));
+              },
+            ),
+          ],
+        ),
+      ],
     );
   }
 }

@@ -161,5 +161,18 @@
   "bookingListingNotAvailable": "ពេលនេះមិនអាចកក់បានទេ។",
   "bookingOccupied": "ពេលនេះមិនទំនេរទេ។",
   "bookingDatesTaken": "ថ្ងៃនេះមានគេកក់ហើយ។ សូមរើសថ្ងៃផ្សេង។",
-  "bookingServiceDown": "មិនអាចពិនិត្យការបង្ហោះបានទេ។ សូមព្យាយាមម្តងទៀត។"
+  "bookingServiceDown": "មិនអាចពិនិត្យការបង្ហោះបានទេ។ សូមព្យាយាមម្តងទៀត។",
+
+  "myBookings": "ការកក់របស់ខ្ញុំ",
+  "bookingsEmpty": "មិនទាន់មានការកក់ទេ។",
+  "viewDetail": "មើលលម្អិត",
+  "listing": "ការបង្ហោះ",
+  "bookingPending": "កំពុងរង់ចាំ",
+  "bookingStatusConfirmed": "បានបញ្ជាក់",
+  "bookingCheckedIn": "បានចូល",
+  "bookingCompleted": "បានបញ្ចប់",
+  "bookingCancelled": "បានបោះបង់",
+  "bookingPast": "ផុតកាលកំណត់",
+  "signInBookingTitle": "ចូលគណនីដើម្បីមើលការកក់",
+  "signInBookingHint": "ការកក់របស់អ្នកនឹងបង្ហាញនៅទីនេះ។"
 }

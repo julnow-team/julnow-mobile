@@ -1051,6 +1051,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not check the listing. Please try again.'**
   String get bookingServiceDown;
+
+  /// Button to the Bookings tab
+  ///
+  /// In en, this message translates to:
+  /// **'My bookings'**
+  String get myBookings;
+
+  /// Empty booking list
+  ///
+  /// In en, this message translates to:
+  /// **'No bookings yet.'**
+  String get bookingsEmpty;
+
+  /// On a booking card
+  ///
+  /// In en, this message translates to:
+  /// **'View detail'**
+  String get viewDetail;
+
+  /// Label of the booked listing
+  ///
+  /// In en, this message translates to:
+  /// **'Listing'**
+  String get listing;
+
+  /// Status PENDING
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get bookingPending;
+
+  /// Status CONFIRMED
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get bookingStatusConfirmed;
+
+  /// Status CHECKED_IN
+  ///
+  /// In en, this message translates to:
+  /// **'Checked in'**
+  String get bookingCheckedIn;
+
+  /// Status COMPLETED
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get bookingCompleted;
+
+  /// Status CANCELLED
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get bookingCancelled;
+
+  /// CONFIRMED but the end date has passed
+  ///
+  /// In en, this message translates to:
+  /// **'Past'**
+  String get bookingPast;
+
+  /// Bookings tab as a guest
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to see your booking'**
+  String get signInBookingTitle;
+
+  /// Under the title
+  ///
+  /// In en, this message translates to:
+  /// **'Your bookings show here after you log in.'**
+  String get signInBookingHint;
 }
 
 class _AppLocalizationsDelegate

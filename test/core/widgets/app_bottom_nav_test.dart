@@ -6,17 +6,19 @@ import '../../helpers/test_app.dart';
 
 void main() {
   testWidgets('shows the selected item and reports taps', (tester) async {
-    int? tapped;
+    NavTab? tapped;
     await pumpTestApp(
       tester,
-      AppBottomNav(selectedIndex: 0, onTap: (index) => tapped = index),
+      AppBottomNav(selected: NavTab.home, onTap: (tab) => tapped = tab),
     );
 
     expect(find.byIcon(Icons.home_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.favorite_border), findsOneWidget);
+    expect(find.byIcon(Icons.calendar_month_outlined), findsOneWidget);
+    // No buttons for screens that do not exist yet
+    expect(find.byType(IconButton), findsNWidgets(2));
 
     await tester.tap(find.byTooltip('Bookings'));
-    expect(tapped, 3);
+    expect(tapped, NavTab.bookings);
   });
 
   testWidgets('Khmer labels, narrow screen', (tester) async {
@@ -26,7 +28,7 @@ void main() {
 
     await pumpTestApp(
       tester,
-      AppBottomNav(selectedIndex: 4, onTap: (_) {}),
+      AppBottomNav(selected: NavTab.bookings, onTap: (_) {}),
       language: 'km',
     );
 

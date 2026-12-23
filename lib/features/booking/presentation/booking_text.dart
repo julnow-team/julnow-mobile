@@ -4,6 +4,8 @@ import 'package:intl/intl.dart';
 import '../../../core/l10n/error_text.dart';
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/network/api_exception.dart';
+import '../../../core/theme/app_colors.dart';
+import '../data/booking.dart';
 import '../data/booking_repository.dart';
 
 // Texts for the codes of POST /api/bookings
@@ -26,6 +28,28 @@ String bookingErrorText(BuildContext context, Object error) {
     'DATES_NOT_AVAILABLE' => t.bookingDatesTaken,
     'LISTING_SERVICE_UNAVAILABLE' => t.bookingServiceDown,
     _ => errorText(context, error),
+  };
+}
+
+String bookingStatusText(AppLocalizations t, Booking booking, DateTime today) {
+  if (booking.isPast(today)) return t.bookingPast;
+  return switch (booking.status) {
+    'PENDING' => t.bookingPending,
+    'CONFIRMED' => t.bookingStatusConfirmed,
+    'CHECKED_IN' => t.bookingCheckedIn,
+    'COMPLETED' => t.bookingCompleted,
+    'CANCELLED' => t.bookingCancelled,
+    _ => booking.status,
+  };
+}
+
+Color bookingStatusColor(Booking booking, DateTime today) {
+  if (booking.isPast(today)) return AppColors.textMuted;
+  return switch (booking.status) {
+    'PENDING' => AppColors.warning,
+    'CONFIRMED' || 'CHECKED_IN' => AppColors.success,
+    'CANCELLED' => AppColors.danger,
+    _ => AppColors.textMuted,
   };
 }
 

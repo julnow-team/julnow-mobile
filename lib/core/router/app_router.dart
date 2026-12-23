@@ -1,14 +1,18 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/register_screen.dart';
 import '../../features/auth/presentation/verify_screen.dart';
+import '../../features/booking/presentation/booking_detail_screen.dart';
 import '../../features/booking/presentation/booking_screen.dart';
+import '../../features/booking/presentation/my_bookings_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/listing/presentation/listing_detail_screen.dart';
 import '../../features/onboarding/presentation/start_screen.dart';
 import '../l10n/locale_provider.dart';
+import '../widgets/app_bottom_nav.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   // Get Started shows on the first start only
@@ -17,7 +21,41 @@ final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     initialLocation: seen ? '/' : '/start',
     routes: [
-      GoRoute(path: '/', builder: (context, state) => const HomeScreen()),
+      // The tabs with the bottom nav. Each one keeps its state.
+      // Branches are in the same order as NavTab.
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, shell) => Scaffold(
+          body: shell,
+          bottomNavigationBar: AppBottomNav(
+            selected: NavTab.values[shell.currentIndex],
+            onTap: (tab) => shell.goBranch(tab.index),
+          ),
+        ),
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/',
+                builder: (context, state) => const HomeScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/bookings',
+                builder: (context, state) => const MyBookingsScreen(),
+              ),
+            ],
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/bookings/:id',
+        builder: (context, state) => BookingDetailScreen(
+          id: int.tryParse(state.pathParameters['id']!) ?? 0,
+        ),
+      ),
       GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
       GoRoute(path: '/start', builder: (context, state) => const StartScreen()),
       GoRoute(

@@ -52,6 +52,12 @@ class FakeBookingRepository implements BookingRepository {
   final List<BookingRequest> requests = [];
 
   @override
+  Future<BookingPage> getMine({int page = 0}) => throw UnimplementedError();
+
+  @override
+  Future<Booking> getById(int id) => throw UnimplementedError();
+
+  @override
   Future<Booking> create(BookingRequest request) {
     requests.add(request);
     return answer(request);
