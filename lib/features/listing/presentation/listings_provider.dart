@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../category/data/category.dart';
 import '../../category/presentation/categories_provider.dart';
 import '../data/listing.dart';
+import '../data/listing_detail.dart';
 import '../data/listing_repository.dart';
 
 // Code of the selected subcategory, null = All
@@ -149,3 +150,8 @@ class ListingFeed extends AsyncNotifier<ListingFeedState> {
         );
   }
 }
+
+final listingDetailProvider = FutureProvider.autoDispose
+    .family<ListingDetail, int>(
+      (ref, id) => ref.watch(listingRepositoryProvider).getListing(id),
+    );

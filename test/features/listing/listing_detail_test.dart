@@ -1,0 +1,199 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:julnow_mobile/core/network/api_exception.dart';
+import 'package:julnow_mobile/core/widgets/loading_view.dart';
+import 'package:julnow_mobile/features/category/data/category.dart';
+import 'package:julnow_mobile/features/category/data/category_repository.dart';
+import 'package:julnow_mobile/features/listing/data/listing_detail.dart';
+import 'package:julnow_mobile/features/listing/data/listing_repository.dart';
+import 'package:julnow_mobile/features/listing/presentation/listing_detail_screen.dart';
+
+import '../../helpers/fake_adapter.dart';
+import '../../helpers/listings.dart';
+import '../../helpers/test_app.dart';
+
+class FixedCategoryRepository implements CategoryRepository {
+  @override
+  Future<List<ListingCategory>> getCategories() async => const [
+    ListingCategory(
+      code: 'RENTAL',
+      name: 'Rental',
+      imageUrl: null,
+      subcategories: [
+        Subcategory(code: 'ROOM', name: 'Room', defaultPriceUnit: 'MONTH'),
+      ],
+    ),
+  ];
+}
+
+// Tall screen, so the whole detail is built
+Future<FakeListingRepository> pumpDetail(
+  WidgetTester tester,
+  Future<ListingDetail> Function(int id) detail, {
+  String language = 'en',
+}) async {
+  tester.view.physicalSize = const Size(440, 2000);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  final repository = FakeListingRepository(
+    (call) async => pageOf([]),
+    detail: detail,
+  );
+  await pumpTestApp(
+    tester,
+    const ListingDetailScreen(id: 31),
+    language: language,
+    overrides: [
+      categoryRepositoryProvider.overrideWithValue(FixedCategoryRepository()),
+      listingRepositoryProvider.overrideWithValue(repository),
+    ],
+  );
+  return repository;
+}
+
+void main() {
+  test('repository reads the detail, photos in sortOrder', () async {
+    final adapter = FakeAdapter(
+      body: jsonEncode(
+        detailJson({
+          'photos': [
+            {'url': 'b.jpg', 'sortOrder': 1},
+            {'url': 'a.jpg', 'sortOrder': 0},
+          ],
+        }),
+      ),
+    );
+    final dio = Dio(BaseOptions(baseUrl: 'http://test'))
+      ..httpClientAdapter = adapter;
+
+    final listing = await ListingRepository(dio).getListing(31);
+
+    expect(adapter.requests.single.path, '/api/listings/31');
+    expect(listing.photos, ['a.jpg', 'b.jpg']);
+    expect(listing.property!.sizeM2, 28.0);
+    expect(listing.vehicle, isNull);
+    expect(listing.feeValue, 5.0);
+  });
+
+  test('fields the owner left empty are null', () {
+    final listing = sampleDetail({
+      'description': null,
+      'maxGuests': null,
+      'area': null,
+      'address': null,
+      'ratingAvg': null,
+      'property': null,
+    });
+
+    expect(listing.property, isNull);
+    expect(listing.maxGuests, isNull);
+  });
+
+  testWidgets('loading', (tester) async {
+    final never = Completer<ListingDetail>();
+    await pumpDetail(tester, (id) => never.future);
+    await tester.pump();
+
+    expect(find.byType(LoadingView), findsOneWidget);
+  });
+
+  testWidgets('a property shows its boxes, rows and no owner', (tester) async {
+    final repository = await pumpDetail(tester, (id) async => sampleDetail());
+    await tester.pumpAndSettle();
+
+    expect(repository.detailCalls, [31]);
+    expect(find.text('Studio near AEON Mall'), findsOneWidget);
+    expect(find.text('Street 57, BKK1, Phnom Penh'), findsOneWidget);
+    expect(find.textContaining(r'$250 /month'), findsOneWidget);
+    expect(find.text('4.5 (12)'), findsOneWidget);
+    expect(find.text('1 Bed'), findsOneWidget);
+    expect(find.text('2 Baths'), findsOneWidget);
+    expect(find.text('Room'), findsOneWidget);
+    expect(find.text('Fully furnished'), findsOneWidget);
+    expect(find.text('5 years'), findsOneWidget);
+    expect(find.text('Available'), findsNothing);
+    expect(find.textContaining('Owner'), findsNothing);
+    // No photo: the placeholder and no counter
+    expect(find.byIcon(Icons.image_outlined), findsOneWidget);
+    expect(find.byType(PageView), findsNothing);
+  });
+
+  testWidgets('a vehicle shows model, spec and availability', (tester) async {
+    await pumpDetail(
+      tester,
+      (id) async => sampleDetail({
+        'category': 'TRAVEL',
+        'subcategory': 'MOTO',
+        'priceUnit': 'DAY',
+        'discountType': 'PERCENT',
+        'discountValue': 10,
+        'property': null,
+        'vehicle': {
+          'make': 'Honda',
+          'model': 'PCX',
+          'year': 2022,
+          'spec': '157cc',
+        },
+      }),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Model: Honda PCX - 2022'), findsOneWidget);
+    expect(find.text('157cc'), findsOneWidget);
+    expect(find.text('Available'), findsOneWidget);
+    expect(find.text('-10%'), findsOneWidget);
+    expect(find.text('Bedrooms'), findsNothing);
+  });
+
+  testWidgets('swipe moves to the next photo, Khmer texts', (tester) async {
+    await pumpDetail(
+      tester,
+      (id) async => sampleDetail({
+        'availability': 'OCCUPIED',
+        'photos': [
+          {'url': 'http://test/0.jpg', 'sortOrder': 0},
+          {'url': 'http://test/1.jpg', 'sortOrder': 1},
+        ],
+      }),
+      language: 'km',
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('1/2'), findsOneWidget);
+    expect(find.text('មិនទំនេរ'), findsOneWidget);
+
+    await tester.drag(find.byType(PageView), const Offset(-400, 0));
+    await tester.pumpAndSettle();
+
+    expect(find.text('2/2'), findsOneWidget);
+  });
+
+  testWidgets('404: the listing is gone, no retry', (tester) async {
+    await pumpDetail(
+      tester,
+      (id) async =>
+          throw const ApiException(code: 'LISTING_NOT_FOUND', statusCode: 404),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('This listing is no longer available.'), findsOneWidget);
+    expect(find.text('Try again'), findsNothing);
+  });
+
+  testWidgets('error, then Try again', (tester) async {
+    final repository = await pumpDetail(
+      tester,
+      (id) async => throw const ApiException(code: ApiException.networkError),
+    );
+    await tester.pumpAndSettle();
+
+    repository.detail = (id) async => sampleDetail();
+    await tester.tap(find.text('Try again'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Studio near AEON Mall'), findsOneWidget);
+  });
+}

@@ -87,6 +87,92 @@ class AppLocalizationsKm extends AppLocalizations {
   }
 
   @override
+  String get detailGone => 'មិនមានការបង្ហោះនេះទៀតទេ។';
+
+  @override
+  String get detailAbout => 'អំពី';
+
+  @override
+  String get detailInfo => 'ព័ត៌មានសំខាន់';
+
+  @override
+  String get infoType => 'ប្រភេទ';
+
+  @override
+  String get infoBedrooms => 'បន្ទប់គេង';
+
+  @override
+  String get infoBathrooms => 'បន្ទប់ទឹក';
+
+  @override
+  String get infoSize => 'ទំហំ';
+
+  @override
+  String get infoFloor => 'ជាន់';
+
+  @override
+  String get infoFacing => 'ទិស';
+
+  @override
+  String get infoBedType => 'ប្រភេទគ្រែ';
+
+  @override
+  String get infoFurnished => 'គ្រឿងសង្ហារិម';
+
+  @override
+  String get infoBuildingAge => 'អាយុអគារ';
+
+  @override
+  String get infoPets => 'អនុញ្ញាតសត្វចិញ្ចឹម';
+
+  @override
+  String get infoGuests => 'ភ្ញៀវអតិបរមា';
+
+  @override
+  String get infoSpec => 'លក្ខណៈ';
+
+  @override
+  String get furnishedFull => 'មានគ្រប់';
+
+  @override
+  String get furnishedPartly => 'មានខ្លះ';
+
+  @override
+  String get furnishedNone => 'គ្មាន';
+
+  @override
+  String get answerYes => 'បាទ/ចាស';
+
+  @override
+  String get answerNo => 'ទេ';
+
+  @override
+  String get statusAvailable => 'ទំនេរ';
+
+  @override
+  String get statusOccupied => 'មិនទំនេរ';
+
+  @override
+  String bedCount(int count) {
+    return '$count គ្រែ';
+  }
+
+  @override
+  String bathCount(int count) {
+    return '$count បន្ទប់ទឹក';
+  }
+
+  @override
+  String yearCount(int count) {
+    return '$count ឆ្នាំ';
+  }
+
+  @override
+  String vehicleModel(String model) {
+    return 'ម៉ូដែល៖ $model';
+  }
+
+  @override
   String get showPassword => 'បង្ហាញពាក្យសម្ងាត់';
 
   @override

@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
+import '../../features/listing/presentation/listing_detail_screen.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
@@ -10,6 +11,13 @@ final routerProvider = Provider<GoRouter>((ref) {
     routes: [
       GoRoute(path: '/', builder: (context, state) => const HomeScreen()),
       GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
+      GoRoute(
+        path: '/listings/:id',
+        builder: (context, state) => ListingDetailScreen(
+          // Not a number gives id 0, which the API answers with 404
+          id: int.tryParse(state.pathParameters['id']!) ?? 0,
+        ),
+      ),
     ],
   );
 });
