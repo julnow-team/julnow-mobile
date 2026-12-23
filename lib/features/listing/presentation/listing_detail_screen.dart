@@ -86,116 +86,156 @@ class _Detail extends ConsumerWidget {
     final rating = listing.ratingAvg;
     final description = listing.description;
 
-    return Stack(
-      children: [
-        ListView(
-          padding: EdgeInsets.only(
-            bottom: 24 + MediaQuery.paddingOf(context).bottom,
-          ),
-          children: [
-            ListingPhotos(urls: listing.photos),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
+    return _TopBar(
+      child: ListView(
+        padding: EdgeInsets.only(
+          bottom: 24 + MediaQuery.paddingOf(context).bottom,
+        ),
+        children: [
+          ListingPhotos(urls: listing.photos),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  listing.title,
+                  style: const TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                if (model.isNotEmpty) ...[
+                  const SizedBox(height: 4),
                   Text(
-                    listing.title,
+                    t.vehicleModel(model),
+                    style: const TextStyle(fontSize: 12),
+                  ),
+                ],
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    const Icon(Icons.location_on_outlined, size: 16),
+                    const SizedBox(width: 4),
+                    Expanded(
+                      child: Text(place, style: const TextStyle(fontSize: 12)),
+                    ),
+                  ],
+                ),
+                if (rating != null && listing.ratingCount > 0) ...[
+                  const SizedBox(height: 4),
+                  Row(
+                    children: [
+                      const Icon(
+                        Icons.star,
+                        size: 16,
+                        color: AppColors.warning,
+                      ),
+                      const SizedBox(width: 4),
+                      Text(
+                        '${NumberFormat('0.0', 'en_US').format(rating)} (${listing.ratingCount})',
+                        style: const TextStyle(fontSize: 12),
+                      ),
+                    ],
+                  ),
+                ],
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text.rich(
+                      TextSpan(
+                        text: moneyText(listing.price),
+                        style: const TextStyle(
+                          color: AppColors.price,
+                          fontSize: 36,
+                          fontWeight: FontWeight.w700,
+                        ),
+                        children: [
+                          if (unit != null)
+                            TextSpan(
+                              text: ' $unit',
+                              style: const TextStyle(
+                                color: AppColors.textMuted,
+                                fontSize: 20,
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                    if (discount != null) DiscountLabel(text: discount),
+                  ],
+                ),
+                if (listing.property case final property?)
+                  ListingStats(property: property),
+                // Vehicles show it as in Figma, others only when taken
+                if (vehicle != null || occupied)
+                  _Availability(occupied: occupied),
+                if (description != null && description.isNotEmpty) ...[
+                  const SizedBox(height: 16),
+                  Text(
+                    t.detailAbout,
                     style: const TextStyle(
-                      fontSize: 24,
+                      fontSize: 20,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
-                  if (model.isNotEmpty) ...[
-                    const SizedBox(height: 4),
-                    Text(
-                      t.vehicleModel(model),
-                      style: const TextStyle(fontSize: 12),
-                    ),
-                  ],
                   const SizedBox(height: 8),
-                  Row(
-                    children: [
-                      const Icon(Icons.location_on_outlined, size: 16),
-                      const SizedBox(width: 4),
-                      Expanded(
-                        child: Text(
-                          place,
-                          style: const TextStyle(fontSize: 12),
-                        ),
-                      ),
-                    ],
-                  ),
-                  if (rating != null && listing.ratingCount > 0) ...[
-                    const SizedBox(height: 4),
-                    Row(
-                      children: [
-                        const Icon(
-                          Icons.star,
-                          size: 16,
-                          color: AppColors.warning,
-                        ),
-                        const SizedBox(width: 4),
-                        Text(
-                          '${NumberFormat('0.0', 'en_US').format(rating)} (${listing.ratingCount})',
-                          style: const TextStyle(fontSize: 12),
-                        ),
-                      ],
-                    ),
-                  ],
-                  const SizedBox(height: 8),
-                  Wrap(
-                    spacing: 8,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: [
-                      Text.rich(
-                        TextSpan(
-                          text: moneyText(listing.price),
-                          style: const TextStyle(
-                            color: AppColors.price,
-                            fontSize: 36,
-                            fontWeight: FontWeight.w700,
-                          ),
-                          children: [
-                            if (unit != null)
-                              TextSpan(
-                                text: ' $unit',
-                                style: const TextStyle(
-                                  color: AppColors.textMuted,
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.w400,
-                                ),
-                              ),
-                          ],
-                        ),
-                      ),
-                      if (discount != null) DiscountLabel(text: discount),
-                    ],
-                  ),
-                  if (listing.property case final property?)
-                    ListingStats(property: property),
-                  // Vehicles show it as in Figma, others only when taken
-                  if (vehicle != null || occupied)
-                    _Availability(occupied: occupied),
-                  if (description != null && description.isNotEmpty) ...[
-                    const SizedBox(height: 16),
-                    Text(
-                      t.detailAbout,
-                      style: const TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(description, style: const TextStyle(fontSize: 13)),
-                  ],
-                  ListingKeyInfo(listing: listing, typeName: typeName),
+                  Text(description, style: const TextStyle(fontSize: 13)),
                 ],
-              ),
+                ListingKeyInfo(listing: listing, typeName: typeName),
+              ],
             ),
-          ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// The back button floats on the photos, a solid bar comes once they scroll away
+class _TopBar extends StatefulWidget {
+  const _TopBar({required this.child});
+
+  final Widget child;
+
+  @override
+  State<_TopBar> createState() => _TopBarState();
+}
+
+class _TopBarState extends State<_TopBar> {
+  bool _solid = false;
+
+  @override
+  Widget build(BuildContext context) {
+    // Status bar, then the 48px button with 8px around it
+    final height = MediaQuery.paddingOf(context).top + 64;
+    final photoHeight =
+        MediaQuery.sizeOf(context).width / ListingPhotos.aspectRatio;
+
+    return Stack(
+      children: [
+        NotificationListener<ScrollUpdateNotification>(
+          onNotification: (scroll) {
+            // Depth 0 is the page, not the photo swiper
+            if (scroll.depth == 0) {
+              final solid = scroll.metrics.pixels >= photoHeight - height;
+              if (solid != _solid) setState(() => _solid = solid);
+            }
+            return false;
+          },
+          child: widget.child,
         ),
-        // Stays on top of the photos while scrolling
+        if (_solid)
+          Positioned(
+            top: 0,
+            left: 0,
+            right: 0,
+            height: height,
+            child: const ColoredBox(color: AppColors.background),
+          ),
         SafeArea(
           child: Padding(
             padding: const EdgeInsets.all(8),
