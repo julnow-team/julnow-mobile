@@ -31,9 +31,15 @@ class StartScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final t = AppLocalizations.of(context);
 
-    // The design is light here, so the status bar icons are dark
+    final statusBar = MediaQuery.paddingOf(context).top;
+
+    // The status bar is over both navy and white, so it gets a navy shade
+    // and light icons. The other screens set their own style in the AppBar.
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.dark,
+      value: SystemUiOverlayStyle.dark.copyWith(
+        statusBarIconBrightness: Brightness.light,
+        statusBarBrightness: Brightness.dark,
+      ),
       child: Scaffold(
         backgroundColor: Colors.white,
         body: Stack(
@@ -42,6 +48,26 @@ class StartScreen extends ConsumerWidget {
             Image.asset(
               'assets/images/start_background.png',
               fit: BoxFit.cover,
+            ),
+            Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              height: statusBar * 2,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      AppColors.background.withValues(alpha: 0.8),
+                      AppColors.background.withValues(alpha: 0.8),
+                      AppColors.background.withValues(alpha: 0),
+                    ],
+                    stops: const [0, 0.5, 1],
+                  ),
+                ),
+              ),
             ),
             SafeArea(
               child: Padding(
