@@ -97,4 +97,136 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get navProfile => 'Profile';
+
+  @override
+  String get getStarted => 'Get Started';
+
+  @override
+  String get haveAccount => 'I already have an account';
+
+  @override
+  String get loginWelcome => 'Welcome back!';
+
+  @override
+  String get loginSubtitle => 'Login to your account!';
+
+  @override
+  String get emailOrPhone => 'Email or phone number';
+
+  @override
+  String get noAccount => 'Don\'t have an account?';
+
+  @override
+  String get register => 'Register';
+
+  @override
+  String get registerTitle => 'Create your account';
+
+  @override
+  String get registerSubtitle => 'Join JulNow and start your journey';
+
+  @override
+  String get fullName => 'Full name';
+
+  @override
+  String get phoneOptional => 'Phone number (optional)';
+
+  @override
+  String get confirmPassword => 'Confirm password';
+
+  @override
+  String get otpTitle => 'Enter OTP';
+
+  @override
+  String get otpSentTo => 'We\'ve sent a 6-digit code to';
+
+  @override
+  String get otpEnterCode => 'Enter the code below to continue';
+
+  @override
+  String get otpCode => '6-digit code';
+
+  @override
+  String get otpConfirm => 'Confirm OTP';
+
+  @override
+  String get otpResend => 'Send code again';
+
+  @override
+  String otpResendIn(int seconds) {
+    return 'Send code again in ${seconds}s';
+  }
+
+  @override
+  String get otpSent => 'Code sent.';
+
+  @override
+  String get otpValidNote => 'Your OTP is secure and valid for 5 minutes';
+
+  @override
+  String get registerAgain => 'Register again';
+
+  @override
+  String get errorRequired => 'Required';
+
+  @override
+  String get errorNameLength => '100 characters at most';
+
+  @override
+  String get errorEmail => 'Enter a valid email';
+
+  @override
+  String get errorPhone => 'Enter a valid phone number';
+
+  @override
+  String get errorPasswordShort => 'At least 8 characters';
+
+  @override
+  String get errorPasswordLong => 'Password is too long';
+
+  @override
+  String get errorPasswordMatch => 'Passwords do not match';
+
+  @override
+  String get errorCode => 'Enter the 6 digits';
+
+  @override
+  String get errorValidation => 'Check your details.';
+
+  @override
+  String get errorLoginInvalid => 'Wrong email, phone or password.';
+
+  @override
+  String get errorEmailNotVerified => 'Your email is not verified yet.';
+
+  @override
+  String get errorAccountSuspended => 'Your account is suspended.';
+
+  @override
+  String get errorAccountExpired => 'Your account has expired.';
+
+  @override
+  String get errorEmailTaken => 'This email is already used.';
+
+  @override
+  String get errorPhoneTaken => 'This phone number is already used.';
+
+  @override
+  String errorOtpInvalid(int attempts) {
+    return 'Wrong code. Tries left: $attempts';
+  }
+
+  @override
+  String get errorOtpLocked => 'Too many tries. Get a new code.';
+
+  @override
+  String get errorOtpExpired => 'The code has expired. Get a new code.';
+
+  @override
+  String get errorPasswordChanged => 'Please register again.';
+
+  @override
+  String errorResendTooSoon(int seconds) {
+    return 'Wait $seconds seconds and try again.';
+  }
 }

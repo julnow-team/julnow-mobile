@@ -97,4 +97,136 @@ class AppLocalizationsKm extends AppLocalizations {
 
   @override
   String get navProfile => 'គណនី';
+
+  @override
+  String get getStarted => 'ចាប់ផ្ដើម';
+
+  @override
+  String get haveAccount => 'មានគណនីហើយ';
+
+  @override
+  String get loginWelcome => 'សូមស្វាគមន៍!';
+
+  @override
+  String get loginSubtitle => 'ចូលគណនីរបស់អ្នក';
+
+  @override
+  String get emailOrPhone => 'Email ឬលេខទូរស័ព្ទ';
+
+  @override
+  String get noAccount => 'មិនទាន់មានគណនី?';
+
+  @override
+  String get register => 'ចុះឈ្មោះ';
+
+  @override
+  String get registerTitle => 'បង្កើតគណនី';
+
+  @override
+  String get registerSubtitle => 'ចូលរួមជាមួយ JulNow';
+
+  @override
+  String get fullName => 'ឈ្មោះពេញ';
+
+  @override
+  String get phoneOptional => 'លេខទូរស័ព្ទ (មិនបង្ខំ)';
+
+  @override
+  String get confirmPassword => 'បញ្ជាក់ពាក្យសម្ងាត់';
+
+  @override
+  String get otpTitle => 'បញ្ចូល OTP';
+
+  @override
+  String get otpSentTo => 'បានផ្ញើលេខកូដ 6 ខ្ទង់ទៅ';
+
+  @override
+  String get otpEnterCode => 'បញ្ចូលលេខកូដខាងក្រោម';
+
+  @override
+  String get otpCode => 'លេខកូដ 6 ខ្ទង់';
+
+  @override
+  String get otpConfirm => 'បញ្ជាក់ OTP';
+
+  @override
+  String get otpResend => 'ផ្ញើកូដម្តងទៀត';
+
+  @override
+  String otpResendIn(int seconds) {
+    return 'ផ្ញើម្តងទៀតក្នុង ${seconds}s';
+  }
+
+  @override
+  String get otpSent => 'បានផ្ញើកូដ។';
+
+  @override
+  String get otpValidNote => 'OTP មានសុពលភាព 5 នាទី';
+
+  @override
+  String get registerAgain => 'ចុះឈ្មោះម្តងទៀត';
+
+  @override
+  String get errorRequired => 'ត្រូវបំពេញ';
+
+  @override
+  String get errorNameLength => 'យ៉ាងច្រើន 100 តួ';
+
+  @override
+  String get errorEmail => 'Email មិនត្រឹមត្រូវ';
+
+  @override
+  String get errorPhone => 'លេខទូរស័ព្ទមិនត្រឹមត្រូវ';
+
+  @override
+  String get errorPasswordShort => 'យ៉ាងតិច 8 តួ';
+
+  @override
+  String get errorPasswordLong => 'ពាក្យសម្ងាត់វែងពេក';
+
+  @override
+  String get errorPasswordMatch => 'ពាក្យសម្ងាត់មិនដូចគ្នា';
+
+  @override
+  String get errorCode => 'បញ្ចូលឱ្យគ្រប់ 6 ខ្ទង់';
+
+  @override
+  String get errorValidation => 'សូមពិនិត្យព័ត៌មាន។';
+
+  @override
+  String get errorLoginInvalid => 'Email លេខទូរស័ព្ទ ឬពាក្យសម្ងាត់ខុស។';
+
+  @override
+  String get errorEmailNotVerified => 'Email មិនទាន់បានបញ្ជាក់។';
+
+  @override
+  String get errorAccountSuspended => 'គណនីត្រូវបានផ្អាក។';
+
+  @override
+  String get errorAccountExpired => 'គណនីផុតកំណត់ហើយ។';
+
+  @override
+  String get errorEmailTaken => 'Email នេះមានគេប្រើហើយ។';
+
+  @override
+  String get errorPhoneTaken => 'លេខនេះមានគេប្រើហើយ។';
+
+  @override
+  String errorOtpInvalid(int attempts) {
+    return 'កូដខុស។ នៅសល់ $attempts ដង';
+  }
+
+  @override
+  String get errorOtpLocked => 'ខុសច្រើនដងពេក។ សូមយកកូដថ្មី។';
+
+  @override
+  String get errorOtpExpired => 'កូដផុតកំណត់។ សូមយកកូដថ្មី។';
+
+  @override
+  String get errorPasswordChanged => 'សូមចុះឈ្មោះម្តងទៀត។';
+
+  @override
+  String errorResendTooSoon(int seconds) {
+    return 'រង់ចាំ $seconds វិនាទី។';
+  }
 }

@@ -14,7 +14,8 @@ void main() {
   testWidgets('Home shows the category row and changes to Khmer', (
     tester,
   ) async {
-    SharedPreferences.setMockInitialValues({});
+    // Not the first start, so the app opens on Home
+    SharedPreferences.setMockInitialValues({'startSeen': true});
     final prefs = await SharedPreferences.getInstance();
     // The app's Dio (with Accept-Language) and a fake network, so the test never calls the API
     final adapter = FakeAdapter(
