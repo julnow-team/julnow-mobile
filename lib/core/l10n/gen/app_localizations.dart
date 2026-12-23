@@ -199,6 +199,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong. Please try again.'**
   String get errorUnknown;
+
+  /// Under the price of a monthly listing
+  ///
+  /// In en, this message translates to:
+  /// **'/month'**
+  String get priceMonth;
+
+  /// Under the price of a nightly listing
+  ///
+  /// In en, this message translates to:
+  /// **'/night'**
+  String get priceNight;
+
+  /// Under the price of a daily listing
+  ///
+  /// In en, this message translates to:
+  /// **'/day'**
+  String get priceDay;
+
+  /// Under the price of an hourly listing
+  ///
+  /// In en, this message translates to:
+  /// **'/hour'**
+  String get priceHour;
+
+  /// Discount label when it is a fixed amount
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} off'**
+  String discountAmount(String amount);
+
+  /// Tooltip of the eye button
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get showPassword;
+
+  /// Tooltip of the eye button
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get hidePassword;
+
+  /// Bottom navigation
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navHome;
+
+  /// Bottom navigation: saved listings
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get navSaved;
+
+  /// Bottom navigation
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get navChat;
+
+  /// Bottom navigation
+  ///
+  /// In en, this message translates to:
+  /// **'Bookings'**
+  String get navBookings;
+
+  /// Bottom navigation
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get navProfile;
 }
 
 class _AppLocalizationsDelegate

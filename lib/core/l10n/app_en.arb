@@ -50,5 +50,44 @@
   "@errorServer": { "description": "API code INTERNAL_ERROR or SERVICE_UNAVAILABLE (5xx)" },
 
   "errorUnknown": "Something went wrong. Please try again.",
-  "@errorUnknown": { "description": "Any other error" }
+  "@errorUnknown": { "description": "Any other error" },
+
+  "priceMonth": "/month",
+  "@priceMonth": { "description": "Under the price of a monthly listing" },
+
+  "priceNight": "/night",
+  "@priceNight": { "description": "Under the price of a nightly listing" },
+
+  "priceDay": "/day",
+  "@priceDay": { "description": "Under the price of a daily listing" },
+
+  "priceHour": "/hour",
+  "@priceHour": { "description": "Under the price of an hourly listing" },
+
+  "discountAmount": "{amount} off",
+  "@discountAmount": {
+    "description": "Discount label when it is a fixed amount",
+    "placeholders": { "amount": { "type": "String" } }
+  },
+
+  "showPassword": "Show password",
+  "@showPassword": { "description": "Tooltip of the eye button" },
+
+  "hidePassword": "Hide password",
+  "@hidePassword": { "description": "Tooltip of the eye button" },
+
+  "navHome": "Home",
+  "@navHome": { "description": "Bottom navigation" },
+
+  "navSaved": "Saved",
+  "@navSaved": { "description": "Bottom navigation: saved listings" },
+
+  "navChat": "Chat",
+  "@navChat": { "description": "Bottom navigation" },
+
+  "navBookings": "Bookings",
+  "@navBookings": { "description": "Bottom navigation" },
+
+  "navProfile": "Profile",
+  "@navProfile": { "description": "Bottom navigation" }
 }

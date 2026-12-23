@@ -1,0 +1,56 @@
+// One item of GET /api/listings (see api-contract.md, Public listings).
+class Listing {
+  const Listing({
+    required this.id,
+    required this.title,
+    required this.category,
+    required this.subcategory,
+    required this.price,
+    required this.priceUnit,
+    required this.discountType,
+    required this.discountValue,
+    required this.province,
+    required this.area,
+    required this.availability,
+    required this.coverUrl,
+    required this.ratingAvg,
+    required this.ratingCount,
+    required this.createdAt,
+  });
+
+  final int id;
+  final String title;
+  final String category; // code
+  final String subcategory; // code
+  final double price; // USD, before the discount
+  final String priceUnit; // HOUR, DAY, NIGHT or MONTH
+  final String discountType; // NONE, PERCENT or AMOUNT
+  final double discountValue;
+  final String province;
+  final String? area;
+  final String availability; // AVAILABLE or OCCUPIED
+  final String? coverUrl;
+  final double? ratingAvg;
+  final int ratingCount;
+  final DateTime createdAt;
+
+  factory Listing.fromJson(Map<String, dynamic> json) {
+    return Listing(
+      id: json['id'] as int,
+      title: json['title'] as String,
+      category: json['category'] as String,
+      subcategory: json['subcategory'] as String,
+      price: (json['price'] as num).toDouble(),
+      priceUnit: json['priceUnit'] as String,
+      discountType: json['discountType'] as String,
+      discountValue: (json['discountValue'] as num).toDouble(),
+      province: json['province'] as String,
+      area: json['area'] as String?,
+      availability: json['availability'] as String,
+      coverUrl: json['coverUrl'] as String?,
+      ratingAvg: (json['ratingAvg'] as num?)?.toDouble(),
+      ratingCount: json['ratingCount'] as int,
+      createdAt: DateTime.parse(json['createdAt'] as String),
+    );
+  }
+}

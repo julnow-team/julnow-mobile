@@ -59,4 +59,42 @@ class AppLocalizationsKm extends AppLocalizations {
 
   @override
   String get errorUnknown => 'មានបញ្ហាបន្តិច។ សូមព្យាយាមម្តងទៀត។';
+
+  @override
+  String get priceMonth => '/ខែ';
+
+  @override
+  String get priceNight => '/យប់';
+
+  @override
+  String get priceDay => '/ថ្ងៃ';
+
+  @override
+  String get priceHour => '/ម៉ោង';
+
+  @override
+  String discountAmount(String amount) {
+    return 'បញ្ចុះ $amount';
+  }
+
+  @override
+  String get showPassword => 'បង្ហាញពាក្យសម្ងាត់';
+
+  @override
+  String get hidePassword => 'លាក់ពាក្យសម្ងាត់';
+
+  @override
+  String get navHome => 'ទំព័រដើម';
+
+  @override
+  String get navSaved => 'បានរក្សាទុក';
+
+  @override
+  String get navChat => 'ឆាត';
+
+  @override
+  String get navBookings => 'ការកក់';
+
+  @override
+  String get navProfile => 'គណនី';
 }
