@@ -8,6 +8,7 @@ class AppTextField extends StatefulWidget {
     super.key,
     required this.label,
     this.controller,
+    this.focusNode,
     this.hint,
     this.errorText,
     this.prefixIcon,
@@ -22,6 +23,7 @@ class AppTextField extends StatefulWidget {
 
   final String label;
   final TextEditingController? controller;
+  final FocusNode? focusNode;
   final String? hint;
   final String? errorText;
   final IconData? prefixIcon;
@@ -46,6 +48,7 @@ class _AppTextFieldState extends State<AppTextField> {
 
     return TextField(
       controller: widget.controller,
+      focusNode: widget.focusNode,
       enabled: widget.enabled,
       maxLines: widget.maxLines,
       obscureText: widget.isPassword && _hidden,
