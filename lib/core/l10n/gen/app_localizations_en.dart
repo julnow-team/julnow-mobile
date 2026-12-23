@@ -90,6 +90,110 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get detailGone => 'This listing is no longer available.';
+
+  @override
+  String get detailAbout => 'About';
+
+  @override
+  String get detailInfo => 'Key information';
+
+  @override
+  String get infoType => 'Type';
+
+  @override
+  String get infoBedrooms => 'Bedrooms';
+
+  @override
+  String get infoBathrooms => 'Bathrooms';
+
+  @override
+  String get infoSize => 'Size';
+
+  @override
+  String get infoFloor => 'Floor';
+
+  @override
+  String get infoFacing => 'Facing';
+
+  @override
+  String get infoBedType => 'Bed type';
+
+  @override
+  String get infoFurnished => 'Furnished';
+
+  @override
+  String get infoBuildingAge => 'Building age';
+
+  @override
+  String get infoPets => 'Pet friendly';
+
+  @override
+  String get infoGuests => 'Max guests';
+
+  @override
+  String get infoSpec => 'Spec';
+
+  @override
+  String get furnishedFull => 'Fully furnished';
+
+  @override
+  String get furnishedPartly => 'Partly furnished';
+
+  @override
+  String get furnishedNone => 'Not furnished';
+
+  @override
+  String get answerYes => 'Yes';
+
+  @override
+  String get answerNo => 'No';
+
+  @override
+  String get statusAvailable => 'Available';
+
+  @override
+  String get statusOccupied => 'Occupied';
+
+  @override
+  String bedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Beds',
+      one: '1 Bed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bathCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Baths',
+      one: '1 Bath',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String yearCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count years',
+      one: '1 year',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String vehicleModel(String model) {
+    return 'Model: $model';
+  }
+
+  @override
   String get showPassword => 'Show password';
 
   @override

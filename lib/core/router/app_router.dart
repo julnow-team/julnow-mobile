@@ -5,6 +5,7 @@ import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/register_screen.dart';
 import '../../features/auth/presentation/verify_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
+import '../../features/listing/presentation/listing_detail_screen.dart';
 import '../../features/onboarding/presentation/start_screen.dart';
 import '../l10n/locale_provider.dart';
 
@@ -26,6 +27,13 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/verify',
         builder: (context, state) =>
             VerifyScreen(args: state.extra as VerifyArgs?),
+      ),
+      GoRoute(
+        path: '/listings/:id',
+        builder: (context, state) => ListingDetailScreen(
+          // Not a number gives id 0, which the API answers with 404
+          id: int.tryParse(state.pathParameters['id']!) ?? 0,
+        ),
       ),
     ],
   );

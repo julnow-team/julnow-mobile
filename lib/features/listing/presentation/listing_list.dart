@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/widgets/empty_view.dart';
@@ -49,7 +50,10 @@ class ListingList extends ConsumerWidget {
                 return Padding(
                   key: ValueKey(listing.id),
                   padding: const EdgeInsets.only(bottom: 10),
-                  child: ListingCard(listing: listing),
+                  child: ListingCard(
+                    listing: listing,
+                    onTap: () => context.push('/listings/${listing.id}'),
+                  ),
                 );
               }
               if (data.moreError != null) {
