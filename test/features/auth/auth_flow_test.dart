@@ -76,6 +76,7 @@ void main() {
 
     expect(find.byType(LoginScreen), findsNothing);
     expect(container.read(loggedInProvider), isTrue);
+    expect(find.text('Log out'), findsOneWidget);
 
     final rejected = FakeAdapter(statusCode: 401, body: '{}');
     dio.httpClientAdapter = rejected;

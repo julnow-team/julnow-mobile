@@ -24,6 +24,9 @@ class AppColors {
   static const listingCard = Color(0xFF0A1D31);
   static const price = Color(0xFF00FF51);
 
+  // Search box on Home
+  static const searchField = Color(0xFF1B2637);
+
   static const success = Color(0xFF10B981);
   static const warning = Color(0xFFF59E0B);
   static const danger = Color(0xFFEF4444);

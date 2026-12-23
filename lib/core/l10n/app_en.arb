@@ -4,9 +4,6 @@
   "appTitle": "JulNow",
   "@appTitle": { "description": "App name, same in every language" },
 
-  "homeTagline": "Rent anything, anytime",
-  "@homeTagline": { "description": "Main line on the Home screen" },
-
   "categoriesTitle": "Categories",
   "@categoriesTitle": { "description": "Heading above the category list on Home" },
 
@@ -15,6 +12,21 @@
 
   "categoriesEmpty": "No categories yet.",
   "@categoriesEmpty": { "description": "Shown when the API returns no category" },
+
+  "listingsEmpty": "No listings yet.",
+  "@listingsEmpty": { "description": "Shown when there is no listing" },
+
+  "searchHint": "Search",
+  "@searchHint": { "description": "Hint in the search box on Home" },
+
+  "searchClear": "Clear search",
+  "@searchClear": { "description": "Tooltip of the button that empties the search box" },
+
+  "searchEmpty": "Nothing found.",
+  "@searchEmpty": { "description": "Shown when the search finds nothing" },
+
+  "logOut": "Log out",
+  "@logOut": { "description": "Log out button on Home" },
 
   "logIn": "Log in",
   "@logIn": { "description": "Log in button and Login screen title" },

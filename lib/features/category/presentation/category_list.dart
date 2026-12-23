@@ -36,17 +36,8 @@ class CategoryList extends ConsumerWidget {
           : _CardRow(items: items),
     );
 
-    // The row is horizontal, so a vertical list around it makes pull to refresh work.
     // Every state has the card height, so the screen does not jump.
-    return RefreshIndicator(
-      // A failed refresh is shown by ErrorView, so the error is ignored here
-      onRefresh: () =>
-          ref.refresh(categoriesProvider.future).then((_) {}, onError: (_) {}),
-      child: ListView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        children: [SizedBox(height: categoryCardHeight, child: row)],
-      ),
-    );
+    return SizedBox(height: categoryCardHeight, child: row);
   }
 }
 

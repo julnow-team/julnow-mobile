@@ -12,9 +12,6 @@ class AppLocalizationsKm extends AppLocalizations {
   String get appTitle => 'JulNow';
 
   @override
-  String get homeTagline => 'ជួលអ្វីក៏បាន គ្រប់ពេល';
-
-  @override
   String get categoriesTitle => 'ប្រភេទ';
 
   @override
@@ -22,6 +19,21 @@ class AppLocalizationsKm extends AppLocalizations {
 
   @override
   String get categoriesEmpty => 'មិនទាន់មានប្រភេទនៅឡើយទេ។';
+
+  @override
+  String get listingsEmpty => 'មិនទាន់មានការបង្ហោះទេ។';
+
+  @override
+  String get searchHint => 'ស្វែងរក';
+
+  @override
+  String get searchClear => 'លុប';
+
+  @override
+  String get searchEmpty => 'រកមិនឃើញទេ។';
+
+  @override
+  String get logOut => 'ចាកចេញ';
 
   @override
   String get logIn => 'ចូលគណនី';

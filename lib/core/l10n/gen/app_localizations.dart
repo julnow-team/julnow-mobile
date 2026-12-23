@@ -104,12 +104,6 @@ abstract class AppLocalizations {
   /// **'JulNow'**
   String get appTitle;
 
-  /// Main line on the Home screen
-  ///
-  /// In en, this message translates to:
-  /// **'Rent anything, anytime'**
-  String get homeTagline;
-
   /// Heading above the category list on Home
   ///
   /// In en, this message translates to:
@@ -127,6 +121,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No categories yet.'**
   String get categoriesEmpty;
+
+  /// Shown when there is no listing
+  ///
+  /// In en, this message translates to:
+  /// **'No listings yet.'**
+  String get listingsEmpty;
+
+  /// Hint in the search box on Home
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get searchHint;
+
+  /// Tooltip of the button that empties the search box
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get searchClear;
+
+  /// Shown when the search finds nothing
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found.'**
+  String get searchEmpty;
+
+  /// Log out button on Home
+  ///
+  /// In en, this message translates to:
+  /// **'Log out'**
+  String get logOut;
 
   /// Log in button and Login screen title
   ///

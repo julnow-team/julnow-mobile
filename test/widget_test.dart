@@ -6,9 +6,11 @@ import 'package:julnow_mobile/core/l10n/locale_provider.dart';
 import 'package:julnow_mobile/core/network/api_client.dart';
 import 'package:julnow_mobile/features/category/data/category_repository.dart';
 import 'package:julnow_mobile/features/category/presentation/category_card.dart';
+import 'package:julnow_mobile/features/listing/data/listing_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'helpers/fake_adapter.dart';
+import 'helpers/listings.dart';
 
 void main() {
   testWidgets('Home shows the category row and changes to Khmer', (
@@ -33,6 +35,9 @@ void main() {
             final dio = ref.watch(dioProvider)..httpClientAdapter = adapter;
             return CategoryRepository(dio);
           }),
+          listingRepositoryProvider.overrideWithValue(
+            FakeListingRepository((call) async => pageOf([])),
+          ),
         ],
         retry: (retryCount, error) => null,
         child: const JulNowApp(),
@@ -41,7 +46,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('JulNow'), findsOneWidget);
-    expect(find.text('Rent anything, anytime'), findsOneWidget);
+    expect(find.text('No listings yet.'), findsOneWidget);
     expect(find.text('Categories'), findsOneWidget);
     expect(find.widgetWithText(AllCategoriesCard, 'All'), findsOneWidget);
     for (final name in ['Rental', 'Stay', 'Travel']) {
@@ -72,12 +77,16 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('ជួលអ្វីក៏បាន គ្រប់ពេល'), findsOneWidget);
+    expect(find.text('ប្រភេទ'), findsOneWidget);
     expect(find.text('ចូលគណនី'), findsOneWidget);
     expect(find.text('ទាំងអស់'), findsOneWidget);
     expect(prefs.getString('language'), 'km');
     // The categories load again after the language change
     expect(adapter.requests, hasLength(2));
     expect(adapter.requests.last.headers['Accept-Language'], 'km');
+
+    await tester.tap(find.text('ចូលគណនី'));
+    await tester.pumpAndSettle();
+    expect(find.byType(AllCategoriesCard), findsNothing);
   });
 }

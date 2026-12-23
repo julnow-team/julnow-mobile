@@ -11,7 +11,7 @@ final categoriesProvider = FutureProvider<List<ListingCategory>>((ref) {
 });
 
 // Code of the selected category, null = All.
-// Only the selection for now; the listing filter uses it later (T17).
+// Home filters the listings with it.
 final selectedCategoryProvider = NotifierProvider<SelectedCategory, String?>(
   SelectedCategory.new,
 );

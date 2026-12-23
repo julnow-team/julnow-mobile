@@ -12,9 +12,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'JulNow';
 
   @override
-  String get homeTagline => 'Rent anything, anytime';
-
-  @override
   String get categoriesTitle => 'Categories';
 
   @override
@@ -22,6 +19,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get categoriesEmpty => 'No categories yet.';
+
+  @override
+  String get listingsEmpty => 'No listings yet.';
+
+  @override
+  String get searchHint => 'Search';
+
+  @override
+  String get searchClear => 'Clear search';
+
+  @override
+  String get searchEmpty => 'Nothing found.';
+
+  @override
+  String get logOut => 'Log out';
 
   @override
   String get logIn => 'Log in';
