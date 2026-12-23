@@ -1123,6 +1123,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your bookings show here after you log in.'**
   String get signInBookingHint;
+
+  /// Tooltip of the account button on Home
+  ///
+  /// In en, this message translates to:
+  /// **'Menu'**
+  String get accountMenu;
+
+  /// Mode switch
+  ///
+  /// In en, this message translates to:
+  /// **'Tenant'**
+  String get modeTenant;
+
+  /// Mode switch
+  ///
+  /// In en, this message translates to:
+  /// **'Owner'**
+  String get modeOwner;
+
+  /// Title of the confirm dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Become an owner?'**
+  String get becomeOwnerTitle;
+
+  /// Text of the confirm dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Your free trial starts now.'**
+  String get becomeOwnerHint;
+
+  /// Confirm button
+  ///
+  /// In en, this message translates to:
+  /// **'Become an owner'**
+  String get becomeOwner;
+
+  /// Closes a dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// API code ALREADY_OWNER
+  ///
+  /// In en, this message translates to:
+  /// **'You are already an owner or had a trial. Log in again.'**
+  String get alreadyOwner;
+
+  /// Title of the owner listing screen
+  ///
+  /// In en, this message translates to:
+  /// **'My Properties'**
+  String get myProperties;
+
+  /// My Properties without an owner login
+  ///
+  /// In en, this message translates to:
+  /// **'Log in as an owner to see this.'**
+  String get ownerOnly;
+
+  /// Status PENDING_REVIEW
+  ///
+  /// In en, this message translates to:
+  /// **'In review'**
+  String get listingInReview;
+
+  /// Status ACTIVE
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get listingLive;
+
+  /// Status CHANGES_REQUESTED
+  ///
+  /// In en, this message translates to:
+  /// **'Changes needed'**
+  String get listingChanges;
+
+  /// Status REJECTED
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get listingRejected;
+
+  /// Status PAUSED
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get listingPaused;
+
+  /// PAUSED by the system for late payment
+  ///
+  /// In en, this message translates to:
+  /// **'Paused. Check your plan.'**
+  String get pausedCheckPlan;
+
+  /// Above the reason an admin wrote
+  ///
+  /// In en, this message translates to:
+  /// **'Reason ({date})'**
+  String moderationReason(String date);
 }
 
 class _AppLocalizationsDelegate

@@ -606,4 +606,58 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signInBookingHint => 'Your bookings show here after you log in.';
+
+  @override
+  String get accountMenu => 'Menu';
+
+  @override
+  String get modeTenant => 'Tenant';
+
+  @override
+  String get modeOwner => 'Owner';
+
+  @override
+  String get becomeOwnerTitle => 'Become an owner?';
+
+  @override
+  String get becomeOwnerHint => 'Your free trial starts now.';
+
+  @override
+  String get becomeOwner => 'Become an owner';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get alreadyOwner =>
+      'You are already an owner or had a trial. Log in again.';
+
+  @override
+  String get myProperties => 'My Properties';
+
+  @override
+  String get ownerOnly => 'Log in as an owner to see this.';
+
+  @override
+  String get listingInReview => 'In review';
+
+  @override
+  String get listingLive => 'Live';
+
+  @override
+  String get listingChanges => 'Changes needed';
+
+  @override
+  String get listingRejected => 'Rejected';
+
+  @override
+  String get listingPaused => 'Paused';
+
+  @override
+  String get pausedCheckPlan => 'Paused. Check your plan.';
+
+  @override
+  String moderationReason(String date) {
+    return 'Reason ($date)';
+  }
 }

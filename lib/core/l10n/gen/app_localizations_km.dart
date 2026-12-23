@@ -557,4 +557,57 @@ class AppLocalizationsKm extends AppLocalizations {
 
   @override
   String get signInBookingHint => 'ការកក់របស់អ្នកនឹងបង្ហាញនៅទីនេះ។';
+
+  @override
+  String get accountMenu => 'ម៉ឺនុយ';
+
+  @override
+  String get modeTenant => 'អ្នកជួល';
+
+  @override
+  String get modeOwner => 'ម្ចាស់';
+
+  @override
+  String get becomeOwnerTitle => 'ក្លាយជាម្ចាស់?';
+
+  @override
+  String get becomeOwnerHint => 'Free trial ចាប់ផ្ដើមឥឡូវ។';
+
+  @override
+  String get becomeOwner => 'ក្លាយជាម្ចាស់';
+
+  @override
+  String get cancel => 'បោះបង់';
+
+  @override
+  String get alreadyOwner => 'ធ្លាប់ប្រើ Trial ហើយ។ សូម login ម្ដងទៀត។';
+
+  @override
+  String get myProperties => 'ការបង្ហោះរបស់ខ្ញុំ';
+
+  @override
+  String get ownerOnly => 'សូម login ជាម្ចាស់។';
+
+  @override
+  String get listingInReview => 'កំពុងពិនិត្យ';
+
+  @override
+  String get listingLive => 'កំពុងបង្ហោះ';
+
+  @override
+  String get listingChanges => 'ត្រូវកែ';
+
+  @override
+  String get listingRejected => 'បានបដិសេធ';
+
+  @override
+  String get listingPaused => 'បានផ្អាក';
+
+  @override
+  String get pausedCheckPlan => 'បានផ្អាក។ សូមពិនិត្យ plan។';
+
+  @override
+  String moderationReason(String date) {
+    return 'មូលហេតុ ($date)';
+  }
 }

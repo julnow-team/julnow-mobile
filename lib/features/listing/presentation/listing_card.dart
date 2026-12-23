@@ -8,10 +8,11 @@ import 'price_text.dart';
 
 // Card from Figma (Home): cover, title and place, price on the right.
 class ListingCard extends StatelessWidget {
-  const ListingCard({super.key, required this.listing, this.onTap});
+  const ListingCard({super.key, required this.listing, this.onTap, this.badge});
 
   final Listing listing;
   final VoidCallback? onTap;
+  final Widget? badge; // on the photo, above the discount
 
   @override
   Widget build(BuildContext context) {
@@ -46,12 +47,18 @@ class ListingCard extends StatelessWidget {
                     child: ListingCover(url: listing.coverUrl),
                   ),
                 ),
-                if (discount != null)
-                  Positioned(
-                    top: 8,
-                    left: 8,
-                    child: DiscountLabel(text: discount),
+                Positioned(
+                  top: 8,
+                  left: 8,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: 4,
+                    children: [
+                      ?badge,
+                      if (discount != null) DiscountLabel(text: discount),
+                    ],
                   ),
+                ),
               ],
             ),
             Padding(
