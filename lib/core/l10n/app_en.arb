@@ -79,6 +79,96 @@
     "placeholders": { "amount": { "type": "String" } }
   },
 
+  "detailGone": "This listing is no longer available.",
+  "@detailGone": { "description": "Detail answer 404" },
+
+  "detailAbout": "About",
+  "@detailAbout": { "description": "Heading above the description" },
+
+  "detailInfo": "Key information",
+  "@detailInfo": { "description": "Heading of the details box" },
+
+  "infoType": "Type",
+  "@infoType": { "description": "Subcategory of the listing" },
+
+  "infoBedrooms": "Bedrooms",
+  "@infoBedrooms": { "description": "Details row" },
+
+  "infoBathrooms": "Bathrooms",
+  "@infoBathrooms": { "description": "Details row" },
+
+  "infoSize": "Size",
+  "@infoSize": { "description": "Details row" },
+
+  "infoFloor": "Floor",
+  "@infoFloor": { "description": "Details row" },
+
+  "infoFacing": "Facing",
+  "@infoFacing": { "description": "Details row: direction the home faces" },
+
+  "infoBedType": "Bed type",
+  "@infoBedType": { "description": "Details row" },
+
+  "infoFurnished": "Furnished",
+  "@infoFurnished": { "description": "Details row" },
+
+  "infoBuildingAge": "Building age",
+  "@infoBuildingAge": { "description": "Details row" },
+
+  "infoPets": "Pet friendly",
+  "@infoPets": { "description": "Details row" },
+
+  "infoGuests": "Max guests",
+  "@infoGuests": { "description": "Details row" },
+
+  "infoSpec": "Spec",
+  "@infoSpec": { "description": "Details row of a vehicle" },
+
+  "furnishedFull": "Fully furnished",
+  "@furnishedFull": { "description": "API value FULL" },
+
+  "furnishedPartly": "Partly furnished",
+  "@furnishedPartly": { "description": "API value PARTLY" },
+
+  "furnishedNone": "Not furnished",
+  "@furnishedNone": { "description": "API value NONE" },
+
+  "answerYes": "Yes",
+  "@answerYes": { "description": "Yes or no value" },
+
+  "answerNo": "No",
+  "@answerNo": { "description": "Yes or no value" },
+
+  "statusAvailable": "Available",
+  "@statusAvailable": { "description": "API value AVAILABLE" },
+
+  "statusOccupied": "Occupied",
+  "@statusOccupied": { "description": "API value OCCUPIED" },
+
+  "bedCount": "{count, plural, =1{1 Bed} other{{count} Beds}}",
+  "@bedCount": {
+    "description": "Bedrooms in the small box",
+    "placeholders": { "count": { "type": "int" } }
+  },
+
+  "bathCount": "{count, plural, =1{1 Bath} other{{count} Baths}}",
+  "@bathCount": {
+    "description": "Bathrooms in the small box",
+    "placeholders": { "count": { "type": "int" } }
+  },
+
+  "yearCount": "{count, plural, =1{1 year} other{{count} years}}",
+  "@yearCount": {
+    "description": "Building age",
+    "placeholders": { "count": { "type": "int" } }
+  },
+
+  "vehicleModel": "Model: {model}",
+  "@vehicleModel": {
+    "description": "Make, model and year of a vehicle",
+    "placeholders": { "model": { "type": "String" } }
+  },
+
   "showPassword": "Show password",
   "@showPassword": { "description": "Tooltip of the eye button" },
 

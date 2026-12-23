@@ -7,6 +7,7 @@ import 'package:julnow_mobile/core/network/api_client.dart';
 import 'package:julnow_mobile/features/category/data/category_repository.dart';
 import 'package:julnow_mobile/features/category/presentation/category_card.dart';
 import 'package:julnow_mobile/features/listing/data/listing_repository.dart';
+import 'package:julnow_mobile/features/listing/presentation/listing_card.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'helpers/fake_adapter.dart';
@@ -87,5 +88,47 @@ void main() {
     await tester.tap(find.text('ចូលគណនី'));
     await tester.pumpAndSettle();
     expect(find.byType(AllCategoriesCard), findsNothing);
+  });
+
+  testWidgets('a Home card opens the detail and back returns', (tester) async {
+    // Phone width, tall enough for the card and the title under the photo
+    tester.view.physicalSize = const Size(440, 1200);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final listings = FakeListingRepository(
+      (call) async => pageOf([31]),
+      detail: (id) async => sampleDetail(),
+    );
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          prefsProvider.overrideWithValue(prefs),
+          categoryRepositoryProvider.overrideWith((ref) {
+            final dio = ref.watch(dioProvider)
+              ..httpClientAdapter = FakeAdapter(
+                body:
+                    '[{"code": "RENTAL", "name": "Rental", "imageUrl": null, "subcategories": []}]',
+              );
+            return CategoryRepository(dio);
+          }),
+          listingRepositoryProvider.overrideWithValue(listings),
+        ],
+        retry: (retryCount, error) => null,
+        child: const JulNowApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byType(ListingCard));
+    await tester.pumpAndSettle();
+    expect(listings.detailCalls, [31]);
+    expect(find.text('Studio near AEON Mall'), findsOneWidget);
+
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    expect(find.byType(ListingCard), findsOneWidget);
   });
 }

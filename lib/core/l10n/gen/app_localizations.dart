@@ -248,6 +248,162 @@ abstract class AppLocalizations {
   /// **'{amount} off'**
   String discountAmount(String amount);
 
+  /// Detail answer 404
+  ///
+  /// In en, this message translates to:
+  /// **'This listing is no longer available.'**
+  String get detailGone;
+
+  /// Heading above the description
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get detailAbout;
+
+  /// Heading of the details box
+  ///
+  /// In en, this message translates to:
+  /// **'Key information'**
+  String get detailInfo;
+
+  /// Subcategory of the listing
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get infoType;
+
+  /// Details row
+  ///
+  /// In en, this message translates to:
+  /// **'Bedrooms'**
+  String get infoBedrooms;
+
+  /// Details row
+  ///
+  /// In en, this message translates to:
+  /// **'Bathrooms'**
+  String get infoBathrooms;
+
+  /// Details row
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get infoSize;
+
+  /// Details row
+  ///
+  /// In en, this message translates to:
+  /// **'Floor'**
+  String get infoFloor;
+
+  /// Details row: direction the home faces
+  ///
+  /// In en, this message translates to:
+  /// **'Facing'**
+  String get infoFacing;
+
+  /// Details row
+  ///
+  /// In en, this message translates to:
+  /// **'Bed type'**
+  String get infoBedType;
+
+  /// Details row
+  ///
+  /// In en, this message translates to:
+  /// **'Furnished'**
+  String get infoFurnished;
+
+  /// Details row
+  ///
+  /// In en, this message translates to:
+  /// **'Building age'**
+  String get infoBuildingAge;
+
+  /// Details row
+  ///
+  /// In en, this message translates to:
+  /// **'Pet friendly'**
+  String get infoPets;
+
+  /// Details row
+  ///
+  /// In en, this message translates to:
+  /// **'Max guests'**
+  String get infoGuests;
+
+  /// Details row of a vehicle
+  ///
+  /// In en, this message translates to:
+  /// **'Spec'**
+  String get infoSpec;
+
+  /// API value FULL
+  ///
+  /// In en, this message translates to:
+  /// **'Fully furnished'**
+  String get furnishedFull;
+
+  /// API value PARTLY
+  ///
+  /// In en, this message translates to:
+  /// **'Partly furnished'**
+  String get furnishedPartly;
+
+  /// API value NONE
+  ///
+  /// In en, this message translates to:
+  /// **'Not furnished'**
+  String get furnishedNone;
+
+  /// Yes or no value
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get answerYes;
+
+  /// Yes or no value
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get answerNo;
+
+  /// API value AVAILABLE
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get statusAvailable;
+
+  /// API value OCCUPIED
+  ///
+  /// In en, this message translates to:
+  /// **'Occupied'**
+  String get statusOccupied;
+
+  /// Bedrooms in the small box
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 Bed} other{{count} Beds}}'**
+  String bedCount(int count);
+
+  /// Bathrooms in the small box
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 Bath} other{{count} Baths}}'**
+  String bathCount(int count);
+
+  /// Building age
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 year} other{{count} years}}'**
+  String yearCount(int count);
+
+  /// Make, model and year of a vehicle
+  ///
+  /// In en, this message translates to:
+  /// **'Model: {model}'**
+  String vehicleModel(String model);
+
   /// Tooltip of the eye button
   ///
   /// In en, this message translates to:

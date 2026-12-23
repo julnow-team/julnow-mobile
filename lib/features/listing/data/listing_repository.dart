@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/network/api_exception.dart';
 import 'listing.dart';
+import 'listing_detail.dart';
 
 final listingRepositoryProvider = Provider<ListingRepository>((ref) {
   return ListingRepository(ref.watch(dioProvider));
@@ -34,6 +35,17 @@ class ListingRepository {
         },
       );
       return ListingPage.fromJson(response.data!);
+    } on DioException catch (e) {
+      throw ApiException.from(e);
+    }
+  }
+
+  Future<ListingDetail> getListing(int id) async {
+    try {
+      final response = await _dio.get<Map<String, dynamic>>(
+        '/api/listings/$id',
+      );
+      return ListingDetail.fromJson(response.data!);
     } on DioException catch (e) {
       throw ApiException.from(e);
     }
