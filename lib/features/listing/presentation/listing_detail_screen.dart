@@ -8,6 +8,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/empty_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../../booking/presentation/book_now_bar.dart';
 import '../../category/presentation/categories_provider.dart';
 import '../data/listing_detail.dart';
 import 'listing_info.dart';
@@ -41,7 +42,10 @@ class ListingDetailScreen extends ConsumerWidget {
                 ),
         );
       },
-      data: (data) => Scaffold(body: _Detail(listing: data)),
+      data: (data) => Scaffold(
+        body: _Detail(listing: data),
+        bottomNavigationBar: BookNowBar(listing: data),
+      ),
     );
   }
 }

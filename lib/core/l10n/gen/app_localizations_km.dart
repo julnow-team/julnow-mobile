@@ -192,4 +192,201 @@ class AppLocalizationsKm extends AppLocalizations {
 
   @override
   String get navProfile => 'គណនី';
+
+  @override
+  String get bookNow => 'កក់ឥឡូវ';
+
+  @override
+  String get booking => 'ការកក់';
+
+  @override
+  String get bookingStatus => 'ស្ថានភាពការកក់';
+
+  @override
+  String get bookingStepDates => 'កាលបរិច្ឆេទ';
+
+  @override
+  String get bookingStepGuest => 'ព័ត៌មានភ្ញៀវ';
+
+  @override
+  String get bookingStepConfirm => 'បញ្ជាក់';
+
+  @override
+  String get bookingStepFinish => 'រួចរាល់';
+
+  @override
+  String get checkIn => 'ថ្ងៃចូល';
+
+  @override
+  String get checkOut => 'ថ្ងៃចេញ';
+
+  @override
+  String get startDate => 'ថ្ងៃចាប់ផ្ដើម';
+
+  @override
+  String get endDate => 'ថ្ងៃបញ្ចប់';
+
+  @override
+  String get dates => 'កាលបរិច្ឆេទ';
+
+  @override
+  String get months => 'ចំនួនខែ';
+
+  @override
+  String get guests => 'ភ្ញៀវ';
+
+  @override
+  String get adults => 'មនុស្សធំ';
+
+  @override
+  String get children => 'កុមារ';
+
+  @override
+  String maxGuestsNote(int count) {
+    return 'ភ្ញៀវច្រើនបំផុត $count នាក់';
+  }
+
+  @override
+  String decrease(String label) {
+    return 'បន្ថយ $label';
+  }
+
+  @override
+  String increase(String label) {
+    return 'បន្ថែម $label';
+  }
+
+  @override
+  String get next => 'បន្ទាប់';
+
+  @override
+  String get guestInfo => 'ព័ត៌មានភ្ញៀវ';
+
+  @override
+  String get guestInfoHint => 'សូមបំពេញព័ត៌មានសម្រាប់ការកក់។';
+
+  @override
+  String get fullName => 'ឈ្មោះពេញ';
+
+  @override
+  String get guestEmail => 'Email (មិនចាំបាច់)';
+
+  @override
+  String get guestPhone => 'លេខទូរស័ព្ទ (មិនចាំបាច់)';
+
+  @override
+  String get guestNameRequired => 'សូមបញ្ចូលឈ្មោះ។';
+
+  @override
+  String get guestEmailInvalid => 'Email មិនត្រឹមត្រូវ។';
+
+  @override
+  String get guestTextInvalid => 'មានតួអក្សរមិនត្រឹមត្រូវ។';
+
+  @override
+  String guestTooLong(int max) {
+    return 'ច្រើនបំផុត $max តួ។';
+  }
+
+  @override
+  String get priceBreakdown => 'តម្លៃលម្អិត';
+
+  @override
+  String get taxesFees => 'ពន្ធ និងថ្លៃសេវា';
+
+  @override
+  String get discount => 'បញ្ចុះតម្លៃ';
+
+  @override
+  String get total => 'សរុប';
+
+  @override
+  String get paymentMethod => 'វិធីបង់ប្រាក់';
+
+  @override
+  String get payAtProperty => 'បង់ពេលទៅដល់';
+
+  @override
+  String get payAtPropertyHint => 'អ្នកបង់ប្រាក់ពេលទៅដល់។';
+
+  @override
+  String get confirmBooking => 'បញ្ជាក់ការកក់';
+
+  @override
+  String get bookingConfirmed => 'កក់បានជោគជ័យ!';
+
+  @override
+  String get bookingConfirmedHint => 'ការកក់របស់អ្នករួចរាល់ហើយ។';
+
+  @override
+  String get bookingId => 'លេខកក់';
+
+  @override
+  String get copy => 'ចម្លង';
+
+  @override
+  String get copied => 'បានចម្លង';
+
+  @override
+  String get backToHome => 'ទៅទំព័រដើម';
+
+  @override
+  String nightCount(int count) {
+    return '$count យប់';
+  }
+
+  @override
+  String dayCount(int count) {
+    return '$count ថ្ងៃ';
+  }
+
+  @override
+  String monthCount(int count) {
+    return '$count ខែ';
+  }
+
+  @override
+  String adultCount(int count) {
+    return 'មនុស្សធំ $count';
+  }
+
+  @override
+  String childCount(int count) {
+    return 'កុមារ $count';
+  }
+
+  @override
+  String get bookingNoAnswer =>
+      'មិនបានទទួលចម្លើយទេ។ ការកក់អាចរួចហើយ សូមពិនិត្យសិន។';
+
+  @override
+  String get bookingInvalid => 'សូមពិនិត្យកាលបរិច្ឆេទ និងព័ត៌មាន។';
+
+  @override
+  String get bookingPaymentNotSupported => 'មិនទាន់ប្រើវិធីបង់ប្រាក់នេះបានទេ។';
+
+  @override
+  String get bookingHourNotSupported => 'មិនទាន់អាចកក់តាមម៉ោងបានទេ។';
+
+  @override
+  String get bookingTooManyGuests => 'ចំនួនភ្ញៀវលើសកំណត់។';
+
+  @override
+  String get bookingForbidden => 'គណនីនេះមិនអាចកក់បានទេ។';
+
+  @override
+  String get bookingOwnListing => 'មិនអាចកក់ការបង្ហោះរបស់ខ្លួនបានទេ។';
+
+  @override
+  String get bookingListingNotAvailable => 'ពេលនេះមិនអាចកក់បានទេ។';
+
+  @override
+  String get bookingOccupied => 'ពេលនេះមិនទំនេរទេ។';
+
+  @override
+  String get bookingDatesTaken => 'ថ្ងៃនេះមានគេកក់ហើយ។ សូមរើសថ្ងៃផ្សេង។';
+
+  @override
+  String get bookingServiceDown =>
+      'មិនអាចពិនិត្យការបង្ហោះបានទេ។ សូមព្យាយាមម្តងទៀត។';
 }

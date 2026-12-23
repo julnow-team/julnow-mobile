@@ -210,4 +210,232 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get navProfile => 'Profile';
+
+  @override
+  String get bookNow => 'Book now';
+
+  @override
+  String get booking => 'Booking';
+
+  @override
+  String get bookingStatus => 'Booking status';
+
+  @override
+  String get bookingStepDates => 'Dates';
+
+  @override
+  String get bookingStepGuest => 'Guest info';
+
+  @override
+  String get bookingStepConfirm => 'Confirm';
+
+  @override
+  String get bookingStepFinish => 'Finish';
+
+  @override
+  String get checkIn => 'Check-in';
+
+  @override
+  String get checkOut => 'Check-out';
+
+  @override
+  String get startDate => 'Start date';
+
+  @override
+  String get endDate => 'End date';
+
+  @override
+  String get dates => 'Dates';
+
+  @override
+  String get months => 'Months';
+
+  @override
+  String get guests => 'Guests';
+
+  @override
+  String get adults => 'Adults';
+
+  @override
+  String get children => 'Children';
+
+  @override
+  String maxGuestsNote(int count) {
+    return 'Up to $count guests';
+  }
+
+  @override
+  String decrease(String label) {
+    return 'Less: $label';
+  }
+
+  @override
+  String increase(String label) {
+    return 'More: $label';
+  }
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get guestInfo => 'Guest information';
+
+  @override
+  String get guestInfoHint => 'Fill in the details for your booking.';
+
+  @override
+  String get fullName => 'Full name';
+
+  @override
+  String get guestEmail => 'Email (optional)';
+
+  @override
+  String get guestPhone => 'Phone (optional)';
+
+  @override
+  String get guestNameRequired => 'Enter your name.';
+
+  @override
+  String get guestEmailInvalid => 'Enter a valid email.';
+
+  @override
+  String get guestTextInvalid => 'There is a wrong character.';
+
+  @override
+  String guestTooLong(int max) {
+    return 'At most $max characters.';
+  }
+
+  @override
+  String get priceBreakdown => 'Price breakdown';
+
+  @override
+  String get taxesFees => 'Taxes & fees';
+
+  @override
+  String get discount => 'Discount';
+
+  @override
+  String get total => 'Total';
+
+  @override
+  String get paymentMethod => 'Payment method';
+
+  @override
+  String get payAtProperty => 'Pay at property';
+
+  @override
+  String get payAtPropertyHint => 'You pay when you arrive.';
+
+  @override
+  String get confirmBooking => 'Confirm booking';
+
+  @override
+  String get bookingConfirmed => 'Booking confirmed!';
+
+  @override
+  String get bookingConfirmedHint => 'Great choice! Your booking is all set.';
+
+  @override
+  String get bookingId => 'Booking ID';
+
+  @override
+  String get copy => 'Copy';
+
+  @override
+  String get copied => 'Copied';
+
+  @override
+  String get backToHome => 'Back to Home';
+
+  @override
+  String nightCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nights',
+      one: '1 night',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dayCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String monthCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count months',
+      one: '1 month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String adultCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count adults',
+      one: '1 adult',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String childCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count children',
+      one: '1 child',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bookingNoAnswer =>
+      'No answer from the server. You may already be booked, so check before you book again.';
+
+  @override
+  String get bookingInvalid => 'Check your dates and details.';
+
+  @override
+  String get bookingPaymentNotSupported =>
+      'This payment method is not supported yet.';
+
+  @override
+  String get bookingHourNotSupported => 'Hourly listings can\'t be booked yet.';
+
+  @override
+  String get bookingTooManyGuests => 'Too many guests for this listing.';
+
+  @override
+  String get bookingForbidden => 'This account can\'t make bookings.';
+
+  @override
+  String get bookingOwnListing => 'You can\'t book your own listing.';
+
+  @override
+  String get bookingListingNotAvailable => 'This listing can\'t be booked now.';
+
+  @override
+  String get bookingOccupied => 'This listing is occupied now.';
+
+  @override
+  String get bookingDatesTaken => 'These dates are taken. Pick other dates.';
+
+  @override
+  String get bookingServiceDown =>
+      'Could not check the listing. Please try again.';
 }

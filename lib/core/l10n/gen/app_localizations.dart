@@ -445,6 +445,360 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Profile'**
   String get navProfile;
+
+  /// Button on the listing detail
+  ///
+  /// In en, this message translates to:
+  /// **'Book now'**
+  String get bookNow;
+
+  /// Title of the booking screens
+  ///
+  /// In en, this message translates to:
+  /// **'Booking'**
+  String get booking;
+
+  /// Heading of the progress bar
+  ///
+  /// In en, this message translates to:
+  /// **'Booking status'**
+  String get bookingStatus;
+
+  /// Progress bar step
+  ///
+  /// In en, this message translates to:
+  /// **'Dates'**
+  String get bookingStepDates;
+
+  /// Progress bar step
+  ///
+  /// In en, this message translates to:
+  /// **'Guest info'**
+  String get bookingStepGuest;
+
+  /// Progress bar step
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get bookingStepConfirm;
+
+  /// Progress bar step
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get bookingStepFinish;
+
+  /// Start date of a nightly stay
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in'**
+  String get checkIn;
+
+  /// End date of a nightly stay
+  ///
+  /// In en, this message translates to:
+  /// **'Check-out'**
+  String get checkOut;
+
+  /// Start date of a day or month booking
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get startDate;
+
+  /// End date of a day or month booking
+  ///
+  /// In en, this message translates to:
+  /// **'End date'**
+  String get endDate;
+
+  /// Row on the confirm step
+  ///
+  /// In en, this message translates to:
+  /// **'Dates'**
+  String get dates;
+
+  /// Counter of a monthly booking
+  ///
+  /// In en, this message translates to:
+  /// **'Months'**
+  String get months;
+
+  /// Heading of the guest counters
+  ///
+  /// In en, this message translates to:
+  /// **'Guests'**
+  String get guests;
+
+  /// Guest counter
+  ///
+  /// In en, this message translates to:
+  /// **'Adults'**
+  String get adults;
+
+  /// Guest counter
+  ///
+  /// In en, this message translates to:
+  /// **'Children'**
+  String get children;
+
+  /// Limit of the listing
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {count} guests'**
+  String maxGuestsNote(int count);
+
+  /// Tooltip of the minus button
+  ///
+  /// In en, this message translates to:
+  /// **'Less: {label}'**
+  String decrease(String label);
+
+  /// Tooltip of the plus button
+  ///
+  /// In en, this message translates to:
+  /// **'More: {label}'**
+  String increase(String label);
+
+  /// Button to the next step
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get next;
+
+  /// Heading of the guest step
+  ///
+  /// In en, this message translates to:
+  /// **'Guest information'**
+  String get guestInfo;
+
+  /// Under the heading
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in the details for your booking.'**
+  String get guestInfoHint;
+
+  /// Guest field
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get fullName;
+
+  /// Guest field
+  ///
+  /// In en, this message translates to:
+  /// **'Email (optional)'**
+  String get guestEmail;
+
+  /// Guest field
+  ///
+  /// In en, this message translates to:
+  /// **'Phone (optional)'**
+  String get guestPhone;
+
+  /// Name is empty
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your name.'**
+  String get guestNameRequired;
+
+  /// Email is wrong
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email.'**
+  String get guestEmailInvalid;
+
+  /// Control character in a field
+  ///
+  /// In en, this message translates to:
+  /// **'There is a wrong character.'**
+  String get guestTextInvalid;
+
+  /// Field is too long
+  ///
+  /// In en, this message translates to:
+  /// **'At most {max} characters.'**
+  String guestTooLong(int max);
+
+  /// Heading of the price lines
+  ///
+  /// In en, this message translates to:
+  /// **'Price breakdown'**
+  String get priceBreakdown;
+
+  /// Price line
+  ///
+  /// In en, this message translates to:
+  /// **'Taxes & fees'**
+  String get taxesFees;
+
+  /// Price line
+  ///
+  /// In en, this message translates to:
+  /// **'Discount'**
+  String get discount;
+
+  /// Price line
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get total;
+
+  /// Heading on the confirm step
+  ///
+  /// In en, this message translates to:
+  /// **'Payment method'**
+  String get paymentMethod;
+
+  /// Payment method PAY_AT_PROPERTY
+  ///
+  /// In en, this message translates to:
+  /// **'Pay at property'**
+  String get payAtProperty;
+
+  /// Under the payment method
+  ///
+  /// In en, this message translates to:
+  /// **'You pay when you arrive.'**
+  String get payAtPropertyHint;
+
+  /// Button that sends the booking
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm booking'**
+  String get confirmBooking;
+
+  /// Title after booking
+  ///
+  /// In en, this message translates to:
+  /// **'Booking confirmed!'**
+  String get bookingConfirmed;
+
+  /// Under the title
+  ///
+  /// In en, this message translates to:
+  /// **'Great choice! Your booking is all set.'**
+  String get bookingConfirmedHint;
+
+  /// Label of the booking code
+  ///
+  /// In en, this message translates to:
+  /// **'Booking ID'**
+  String get bookingId;
+
+  /// Tooltip of the copy button
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get copy;
+
+  /// After copying the code
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get copied;
+
+  /// Button after booking
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Home'**
+  String get backToHome;
+
+  /// Length of a stay
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 night} other{{count} nights}}'**
+  String nightCount(int count);
+
+  /// Length of a booking
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String dayCount(int count);
+
+  /// Length of a booking
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 month} other{{count} months}}'**
+  String monthCount(int count);
+
+  /// Guests
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 adult} other{{count} adults}}'**
+  String adultCount(int count);
+
+  /// Guests
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 child} other{{count} children}}'**
+  String childCount(int count);
+
+  /// Timeout while booking
+  ///
+  /// In en, this message translates to:
+  /// **'No answer from the server. You may already be booked, so check before you book again.'**
+  String get bookingNoAnswer;
+
+  /// API code VALIDATION_FAILED
+  ///
+  /// In en, this message translates to:
+  /// **'Check your dates and details.'**
+  String get bookingInvalid;
+
+  /// API code PAYMENT_METHOD_NOT_SUPPORTED
+  ///
+  /// In en, this message translates to:
+  /// **'This payment method is not supported yet.'**
+  String get bookingPaymentNotSupported;
+
+  /// API code PRICE_UNIT_NOT_SUPPORTED
+  ///
+  /// In en, this message translates to:
+  /// **'Hourly listings can\'t be booked yet.'**
+  String get bookingHourNotSupported;
+
+  /// API code TOO_MANY_GUESTS
+  ///
+  /// In en, this message translates to:
+  /// **'Too many guests for this listing.'**
+  String get bookingTooManyGuests;
+
+  /// API code FORBIDDEN, an admin
+  ///
+  /// In en, this message translates to:
+  /// **'This account can\'t make bookings.'**
+  String get bookingForbidden;
+
+  /// API code CANNOT_BOOK_OWN_LISTING
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t book your own listing.'**
+  String get bookingOwnListing;
+
+  /// API code LISTING_NOT_AVAILABLE
+  ///
+  /// In en, this message translates to:
+  /// **'This listing can\'t be booked now.'**
+  String get bookingListingNotAvailable;
+
+  /// API code LISTING_OCCUPIED
+  ///
+  /// In en, this message translates to:
+  /// **'This listing is occupied now.'**
+  String get bookingOccupied;
+
+  /// API code DATES_NOT_AVAILABLE
+  ///
+  /// In en, this message translates to:
+  /// **'These dates are taken. Pick other dates.'**
+  String get bookingDatesTaken;
+
+  /// API code LISTING_SERVICE_UNAVAILABLE
+  ///
+  /// In en, this message translates to:
+  /// **'Could not check the listing. Please try again.'**
+  String get bookingServiceDown;
 }
 
 class _AppLocalizationsDelegate
