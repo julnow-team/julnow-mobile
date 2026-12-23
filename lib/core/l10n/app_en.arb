@@ -474,5 +474,59 @@
   "@signInBookingTitle": { "description": "Bookings tab as a guest" },
 
   "signInBookingHint": "Your bookings show here after you log in.",
-  "@signInBookingHint": { "description": "Under the title" }
+  "@signInBookingHint": { "description": "Under the title" },
+
+  "accountMenu": "Menu",
+  "@accountMenu": { "description": "Tooltip of the account button on Home" },
+
+  "modeTenant": "Tenant",
+  "@modeTenant": { "description": "Mode switch" },
+
+  "modeOwner": "Owner",
+  "@modeOwner": { "description": "Mode switch" },
+
+  "becomeOwnerTitle": "Become an owner?",
+  "@becomeOwnerTitle": { "description": "Title of the confirm dialog" },
+
+  "becomeOwnerHint": "Your free trial starts now.",
+  "@becomeOwnerHint": { "description": "Text of the confirm dialog" },
+
+  "becomeOwner": "Become an owner",
+  "@becomeOwner": { "description": "Confirm button" },
+
+  "cancel": "Cancel",
+  "@cancel": { "description": "Closes a dialog" },
+
+  "alreadyOwner": "You are already an owner or had a trial. Log in again.",
+  "@alreadyOwner": { "description": "API code ALREADY_OWNER" },
+
+  "myProperties": "My Properties",
+  "@myProperties": { "description": "Title of the owner listing screen" },
+
+  "ownerOnly": "Log in as an owner to see this.",
+  "@ownerOnly": { "description": "My Properties without an owner login" },
+
+  "listingInReview": "In review",
+  "@listingInReview": { "description": "Status PENDING_REVIEW" },
+
+  "listingLive": "Live",
+  "@listingLive": { "description": "Status ACTIVE" },
+
+  "listingChanges": "Changes needed",
+  "@listingChanges": { "description": "Status CHANGES_REQUESTED" },
+
+  "listingRejected": "Rejected",
+  "@listingRejected": { "description": "Status REJECTED" },
+
+  "listingPaused": "Paused",
+  "@listingPaused": { "description": "Status PAUSED" },
+
+  "pausedCheckPlan": "Paused. Check your plan.",
+  "@pausedCheckPlan": { "description": "PAUSED by the system for late payment" },
+
+  "moderationReason": "Reason ({date})",
+  "@moderationReason": {
+    "description": "Above the reason an admin wrote",
+    "placeholders": { "date": { "type": "String" } }
+  }
 }

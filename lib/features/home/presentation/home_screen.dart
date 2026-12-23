@@ -46,6 +46,14 @@ class HomeScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
+        // Opens the drawer of the tab shell
+        leading: loggedIn
+            ? IconButton(
+                onPressed: () => Scaffold.of(context).openDrawer(),
+                tooltip: t.accountMenu,
+                icon: const Icon(Icons.account_circle_outlined),
+              )
+            : null,
         title: Text(t.appTitle),
         actions: [
           // Log out moves to Settings later (W12)

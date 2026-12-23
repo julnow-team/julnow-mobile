@@ -174,5 +174,23 @@
   "bookingCancelled": "បានបោះបង់",
   "bookingPast": "ផុតកាលកំណត់",
   "signInBookingTitle": "ចូលគណនីដើម្បីមើលការកក់",
-  "signInBookingHint": "ការកក់របស់អ្នកនឹងបង្ហាញនៅទីនេះ។"
+  "signInBookingHint": "ការកក់របស់អ្នកនឹងបង្ហាញនៅទីនេះ។",
+
+  "accountMenu": "ម៉ឺនុយ",
+  "modeTenant": "អ្នកជួល",
+  "modeOwner": "ម្ចាស់",
+  "becomeOwnerTitle": "ក្លាយជាម្ចាស់?",
+  "becomeOwnerHint": "Free trial ចាប់ផ្ដើមឥឡូវ។",
+  "becomeOwner": "ក្លាយជាម្ចាស់",
+  "cancel": "បោះបង់",
+  "alreadyOwner": "ធ្លាប់ប្រើ Trial ហើយ។ សូម login ម្ដងទៀត។",
+  "myProperties": "ការបង្ហោះរបស់ខ្ញុំ",
+  "ownerOnly": "សូម login ជាម្ចាស់។",
+  "listingInReview": "កំពុងពិនិត្យ",
+  "listingLive": "កំពុងបង្ហោះ",
+  "listingChanges": "ត្រូវកែ",
+  "listingRejected": "បានបដិសេធ",
+  "listingPaused": "បានផ្អាក",
+  "pausedCheckPlan": "បានផ្អាក។ សូមពិនិត្យ plan។",
+  "moderationReason": "មូលហេតុ ({date})"
 }

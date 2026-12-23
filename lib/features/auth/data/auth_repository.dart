@@ -74,10 +74,16 @@ class AuthRepository {
     return data['accessToken'] as String;
   }
 
+  // A TENANT becomes OWNER. The new token has the new role.
+  Future<String> upgradeToOwner() async {
+    final data = await _post('/api/auth/upgrade-to-owner');
+    return data['accessToken'] as String;
+  }
+
   Future<Map<String, dynamic>> _post(
-    String path,
-    Map<String, dynamic> body,
-  ) async {
+    String path, [
+    Map<String, dynamic>? body,
+  ]) async {
     try {
       final response = await _dio.post<Map<String, dynamic>>(path, data: body);
       return response.data!;

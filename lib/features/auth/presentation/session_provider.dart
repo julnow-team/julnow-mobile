@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/router/app_router.dart';
 import '../data/auth_interceptor.dart';
+import '../data/token_role.dart';
 import '../data/token_storage.dart';
 
 // The access token, null = guest
@@ -13,6 +14,10 @@ final sessionProvider = AsyncNotifierProvider<Session, String?>(Session.new);
 // What screens watch
 final loggedInProvider = Provider<bool>((ref) {
   return ref.watch(sessionProvider).value != null;
+});
+
+final isOwnerProvider = Provider<bool>((ref) {
+  return tokenRole(ref.watch(sessionProvider).value) == 'OWNER';
 });
 
 class Session extends AsyncNotifier<String?> {
