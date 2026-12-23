@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/language_button.dart';
+import '../../auth/presentation/session_provider.dart';
 import '../../category/presentation/categories_provider.dart';
 import '../../category/presentation/category_list.dart';
 import '../../listing/presentation/listing_list.dart';
@@ -19,6 +20,7 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = AppLocalizations.of(context);
+    final loggedIn = ref.watch(loggedInProvider);
     final selected = ref.watch(selectedCategoryProvider);
     final category = ref
         .watch(categoriesProvider)
@@ -46,12 +48,15 @@ class HomeScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(t.appTitle),
         actions: [
+          // Log out moves to Settings later (W12)
           TextButton(
-            onPressed: () => context.push('/login'),
+            onPressed: loggedIn
+                ? () => ref.read(sessionProvider.notifier).signOut()
+                : () => context.push('/login'),
             style: TextButton.styleFrom(
               foregroundColor: AppColors.primaryLight,
             ),
-            child: Text(t.logIn),
+            child: Text(loggedIn ? t.logOut : t.logIn),
           ),
           const LanguageButton(),
         ],

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:julnow_mobile/core/network/api_exception.dart';
 import 'package:julnow_mobile/core/widgets/loading_view.dart';
+import 'package:julnow_mobile/features/auth/data/token_storage.dart';
 import 'package:julnow_mobile/features/category/data/category.dart';
 import 'package:julnow_mobile/features/category/data/category_repository.dart';
 import 'package:julnow_mobile/features/home/presentation/home_screen.dart';
@@ -11,6 +12,7 @@ import 'package:julnow_mobile/features/listing/data/listing.dart';
 import 'package:julnow_mobile/features/listing/data/listing_repository.dart';
 import 'package:julnow_mobile/features/listing/presentation/listing_card.dart';
 
+import '../../helpers/fake_token_storage.dart';
 import '../../helpers/listings.dart';
 import '../../helpers/test_app.dart';
 
@@ -45,6 +47,7 @@ Future<void> pumpHome(
   WidgetTester tester,
   FakeListingRepository listings, {
   double height = 4000,
+  TokenStorage? tokens,
 }) {
   tester.view.physicalSize = Size(440, height);
   tester.view.devicePixelRatio = 1;
@@ -55,6 +58,7 @@ Future<void> pumpHome(
     overrides: [
       categoryRepositoryProvider.overrideWithValue(FixedCategoryRepository()),
       listingRepositoryProvider.overrideWithValue(listings),
+      tokenStorageProvider.overrideWithValue(tokens ?? FakeTokenStorage()),
     ],
   );
 }
@@ -66,6 +70,32 @@ Future<void> tapCategory(WidgetTester tester, String name) async {
 }
 
 void main() {
+  testWidgets('a guest sees Log in', (tester) async {
+    await pumpHome(tester, FakeListingRepository((call) async => pageOf([])));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Log in'), findsOneWidget);
+    expect(find.text('Log out'), findsNothing);
+  });
+
+  testWidgets('a logged in user can log out and stays on Home', (tester) async {
+    final tokens = FakeTokenStorage('abc');
+    await pumpHome(
+      tester,
+      FakeListingRepository((call) async => pageOf([])),
+      tokens: tokens,
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Log in'), findsNothing);
+
+    await tester.tap(find.text('Log out'));
+    await tester.pumpAndSettle();
+
+    expect(await tokens.read(), isNull);
+    expect(find.text('Log in'), findsOneWidget);
+    expect(find.byType(HomeScreen), findsOneWidget);
+  });
+
   testWidgets('loading', (tester) async {
     final never = Completer<ListingPage>();
     await pumpHome(tester, FakeListingRepository((call) => never.future));

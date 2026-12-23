@@ -2,15 +2,32 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/auth/presentation/login_screen.dart';
+import '../../features/auth/presentation/register_screen.dart';
+import '../../features/auth/presentation/verify_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/listing/presentation/listing_detail_screen.dart';
+import '../../features/onboarding/presentation/start_screen.dart';
+import '../l10n/locale_provider.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
+  // Get Started shows on the first start only
+  final seen = ref.read(prefsProvider).getBool(startSeenKey) ?? false;
+
   return GoRouter(
-    initialLocation: '/',
+    initialLocation: seen ? '/' : '/start',
     routes: [
       GoRoute(path: '/', builder: (context, state) => const HomeScreen()),
       GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
+      GoRoute(path: '/start', builder: (context, state) => const StartScreen()),
+      GoRoute(
+        path: '/register',
+        builder: (context, state) => const RegisterScreen(),
+      ),
+      GoRoute(
+        path: '/verify',
+        builder: (context, state) =>
+            VerifyScreen(args: state.extra as VerifyArgs?),
+      ),
       GoRoute(
         path: '/listings/:id',
         builder: (context, state) => ListingDetailScreen(

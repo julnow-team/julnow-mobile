@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:julnow_mobile/app.dart';
 import 'package:julnow_mobile/core/l10n/locale_provider.dart';
 import 'package:julnow_mobile/core/network/api_client.dart';
+import 'package:julnow_mobile/features/auth/data/token_storage.dart';
 import 'package:julnow_mobile/features/category/data/category_repository.dart';
 import 'package:julnow_mobile/features/category/presentation/category_card.dart';
 import 'package:julnow_mobile/features/listing/data/listing_repository.dart';
@@ -11,13 +12,15 @@ import 'package:julnow_mobile/features/listing/presentation/listing_card.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'helpers/fake_adapter.dart';
+import 'helpers/fake_token_storage.dart';
 import 'helpers/listings.dart';
 
 void main() {
   testWidgets('Home shows the category row and changes to Khmer', (
     tester,
   ) async {
-    SharedPreferences.setMockInitialValues({});
+    // Not the first start, so the app opens on Home
+    SharedPreferences.setMockInitialValues({'startSeen': true});
     final prefs = await SharedPreferences.getInstance();
     // The app's Dio (with Accept-Language) and a fake network, so the test never calls the API
     final adapter = FakeAdapter(
@@ -31,6 +34,7 @@ void main() {
       ProviderScope(
         overrides: [
           prefsProvider.overrideWithValue(prefs),
+          tokenStorageProvider.overrideWithValue(FakeTokenStorage()),
           categoryRepositoryProvider.overrideWith((ref) {
             final dio = ref.watch(dioProvider)..httpClientAdapter = adapter;
             return CategoryRepository(dio);
@@ -95,7 +99,7 @@ void main() {
     tester.view.physicalSize = const Size(440, 1200);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({'startSeen': true});
     final prefs = await SharedPreferences.getInstance();
     final listings = FakeListingRepository(
       (call) async => pageOf([31]),
@@ -106,6 +110,7 @@ void main() {
       ProviderScope(
         overrides: [
           prefsProvider.overrideWithValue(prefs),
+          tokenStorageProvider.overrideWithValue(FakeTokenStorage()),
           categoryRepositoryProvider.overrideWith((ref) {
             final dio = ref.watch(dioProvider)
               ..httpClientAdapter = FakeAdapter(

@@ -41,6 +41,7 @@ dependencies:
   dio: ^5.11.1
   intl: ^0.20.2
   shared_preferences: ^2.5.6
+  flutter_secure_storage: ^10.0.0
 
 dev_dependencies:
   flutter_test:
@@ -55,9 +56,11 @@ dev_dependencies:
 
 # shared_preferences_android 2.5.x needs the jni package, and jni 1.2.1 does not
 # build with Android Gradle Plugin 9. 2.4.28 has no jni.
+# path_provider_android 2.3 (used by flutter_secure_storage) needs jni too.
 # Remove this when jni supports AGP 9.
 dependency_overrides:
   shared_preferences_android: 2.4.28
+  path_provider_android: 2.2.23
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -71,6 +74,9 @@ flutter:
   uses-material-design: true
   # Builds lib/core/l10n/gen from the ARB files (see l10n.yaml)
   generate: true
+
+  assets:
+    - assets/images/
 
   fonts:
     - family: Kantumruy Pro
