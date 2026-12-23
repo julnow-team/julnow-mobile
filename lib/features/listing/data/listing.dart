@@ -54,3 +54,26 @@ class Listing {
     );
   }
 }
+
+// One page of GET /api/listings
+class ListingPage {
+  const ListingPage({
+    required this.items,
+    required this.page,
+    required this.totalPages,
+  });
+
+  final List<Listing> items;
+  final int page; // starts at 0
+  final int totalPages;
+
+  factory ListingPage.fromJson(Map<String, dynamic> json) {
+    return ListingPage(
+      items: (json['items'] as List)
+          .map((e) => Listing.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      page: json['page'] as int,
+      totalPages: json['totalPages'] as int,
+    );
+  }
+}
