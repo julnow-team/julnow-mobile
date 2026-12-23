@@ -9,6 +9,8 @@ class ListingPhotos extends StatefulWidget {
 
   final List<String> urls;
 
+  static const aspectRatio = 440 / 340;
+
   @override
   State<ListingPhotos> createState() => _ListingPhotosState();
 }
@@ -23,7 +25,7 @@ class _ListingPhotosState extends State<ListingPhotos> {
     return ClipRRect(
       borderRadius: const BorderRadius.vertical(bottom: Radius.circular(24)),
       child: AspectRatio(
-        aspectRatio: 440 / 340,
+        aspectRatio: ListingPhotos.aspectRatio,
         child: urls.isEmpty
             ? const ListingCover(url: null)
             : Stack(

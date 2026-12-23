@@ -516,7 +516,7 @@ class AppLocalizationsKm extends AppLocalizations {
   String get bookingOccupied => 'ពេលនេះមិនទំនេរទេ។';
 
   @override
-  String get bookingDatesTaken => 'ថ្ងៃនេះមានគេកក់ហើយ។ សូមរើសថ្ងៃផ្សេង។';
+  String get bookingDatesTaken => 'កាលបរិច្ឆេទនេះមានគេកក់ហើយ។ សូមរើសថ្ងៃផ្សេង។';
 
   @override
   String get bookingServiceDown =>

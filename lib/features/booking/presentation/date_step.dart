@@ -47,6 +47,20 @@ class _DateStepState extends State<DateStep> {
   // The calendar works with local dates, the booking with UTC ones
   DateTime _local(DateTime date) => DateTime(date.year, date.month, date.day);
 
+  // The start day can not be picked as the end, but it must not look disabled.
+  // It is the calendar's current date then, so that style is filled.
+  ThemeData _showStart(BuildContext context) {
+    final theme = Theme.of(context);
+    return theme.copyWith(
+      datePickerTheme: theme.datePickerTheme.copyWith(
+        todayBackgroundColor: WidgetStatePropertyAll(theme.colorScheme.primary),
+        todayForegroundColor: WidgetStatePropertyAll(
+          theme.colorScheme.onPrimary,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
@@ -94,22 +108,25 @@ class _DateStepState extends State<DateStep> {
               ),
             ],
           ),
-          CalendarDatePicker(
-            // A new calendar for each box, so it opens on the right month
-            key: ValueKey((pickingEnd, pickingEnd ? start : null)),
-            initialDate: selected == null ? null : _local(selected),
-            currentDate: _local(pickingEnd ? start : widget.today),
-            firstDate: _local(first),
-            lastDate: _local(last),
-            onDateChanged: (value) {
-              final date = DateTime.utc(value.year, value.month, value.day);
-              if (pickingEnd) {
-                widget.onEnd(date);
-              } else {
-                widget.onStart(date);
-                if (!monthly) setState(() => _pickingEnd = true);
-              }
-            },
+          Theme(
+            data: pickingEnd ? _showStart(context) : Theme.of(context),
+            child: CalendarDatePicker(
+              // A new calendar for each box, so it opens on the right month
+              key: ValueKey((pickingEnd, pickingEnd ? start : null)),
+              initialDate: selected == null ? null : _local(selected),
+              currentDate: _local(pickingEnd ? start : widget.today),
+              firstDate: _local(first),
+              lastDate: _local(last),
+              onDateChanged: (value) {
+                final date = DateTime.utc(value.year, value.month, value.day);
+                if (pickingEnd) {
+                  widget.onEnd(date);
+                } else {
+                  widget.onStart(date);
+                  if (!monthly) setState(() => _pickingEnd = true);
+                }
+              },
+            ),
           ),
           if (monthly) ...[
             BookingCounter(

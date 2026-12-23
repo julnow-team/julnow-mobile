@@ -160,7 +160,7 @@
   "bookingOwnListing": "មិនអាចកក់ការបង្ហោះរបស់ខ្លួនបានទេ។",
   "bookingListingNotAvailable": "ពេលនេះមិនអាចកក់បានទេ។",
   "bookingOccupied": "ពេលនេះមិនទំនេរទេ។",
-  "bookingDatesTaken": "ថ្ងៃនេះមានគេកក់ហើយ។ សូមរើសថ្ងៃផ្សេង។",
+  "bookingDatesTaken": "កាលបរិច្ឆេទនេះមានគេកក់ហើយ។ សូមរើសថ្ងៃផ្សេង។",
   "bookingServiceDown": "មិនអាចពិនិត្យការបង្ហោះបានទេ។ សូមព្យាយាមម្តងទៀត។",
 
   "myBookings": "ការកក់របស់ខ្ញុំ",

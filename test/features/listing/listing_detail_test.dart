@@ -5,6 +5,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:julnow_mobile/core/network/api_exception.dart';
+import 'package:julnow_mobile/core/theme/app_colors.dart';
 import 'package:julnow_mobile/core/widgets/loading_view.dart';
 import 'package:julnow_mobile/features/category/data/category.dart';
 import 'package:julnow_mobile/features/category/data/category_repository.dart';
@@ -195,5 +196,26 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Studio near AEON Mall'), findsOneWidget);
+  });
+
+  testWidgets('scrolled text stays under the top bar', (tester) async {
+    tester.view.padding = const FakeViewPadding(top: 40);
+    await pumpDetail(tester, (id) async => sampleDetail());
+    tester.view.physicalSize = const Size(440, 600);
+    await tester.pumpAndSettle();
+    final bar = find.byWidgetPredicate(
+      (w) => w is ColoredBox && w.color == AppColors.background,
+    );
+    expect(bar, findsNothing);
+
+    await tester.drag(find.byType(ListView), const Offset(0, -400));
+    await tester.pumpAndSettle();
+
+    expect(tester.getRect(bar), const Rect.fromLTWH(0, 0, 440, 104));
+    expect(tester.getRect(find.byType(BackButton)).bottom, lessThan(104));
+
+    await tester.drag(find.byType(ListView), const Offset(0, 600));
+    await tester.pumpAndSettle();
+    expect(bar, findsNothing);
   });
 }

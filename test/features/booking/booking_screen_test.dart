@@ -119,6 +119,30 @@ Future<void> fillToConfirm(WidgetTester tester) async {
 }
 
 void main() {
+  testWidgets('the start day looks selected while picking the end', (
+    tester,
+  ) async {
+    await pumpBooking(tester);
+    // The filled circle behind a day number
+    Color? fill(String day) {
+      final ink = tester.widget<Ink>(
+        find.ancestor(of: find.text(day), matching: find.byType(Ink)).first,
+      );
+      return (ink.decoration as ShapeDecoration).color;
+    }
+
+    await tap(tester, find.text('20'));
+    final primary = Theme.of(
+      tester.element(find.text('20')),
+    ).colorScheme.primary;
+    expect(fill('20'), primary);
+
+    await tap(tester, find.text('23'));
+    expect(fill('20'), primary);
+    expect(fill('23'), primary);
+    expect(fill('22'), isNot(primary));
+  });
+
   test('repository posts the request and reads the answer', () async {
     final adapter = FakeAdapter(statusCode: 201, body: jsonEncode(bookingJson));
     final dio = Dio(BaseOptions(baseUrl: 'http://test'))
