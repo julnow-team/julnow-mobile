@@ -1,0 +1,75 @@
+import 'package:flutter/material.dart';
+
+import '../l10n/gen/app_localizations.dart';
+
+// Filled input of the auth screens. isPassword adds the show/hide eye.
+class AppTextField extends StatefulWidget {
+  const AppTextField({
+    super.key,
+    required this.label,
+    this.controller,
+    this.hint,
+    this.errorText,
+    this.prefixIcon,
+    this.isPassword = false,
+    this.enabled = true,
+    this.keyboardType,
+    this.textInputAction,
+    this.onChanged,
+    this.onSubmitted,
+  });
+
+  final String label;
+  final TextEditingController? controller;
+  final String? hint;
+  final String? errorText;
+  final IconData? prefixIcon;
+  final bool isPassword;
+  final bool enabled;
+  final TextInputType? keyboardType;
+  final TextInputAction? textInputAction;
+  final ValueChanged<String>? onChanged;
+  final ValueChanged<String>? onSubmitted;
+
+  @override
+  State<AppTextField> createState() => _AppTextFieldState();
+}
+
+class _AppTextFieldState extends State<AppTextField> {
+  bool _hidden = true;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
+
+    return TextField(
+      controller: widget.controller,
+      enabled: widget.enabled,
+      obscureText: widget.isPassword && _hidden,
+      autocorrect: !widget.isPassword,
+      enableSuggestions: !widget.isPassword,
+      keyboardType: widget.keyboardType,
+      textInputAction: widget.textInputAction,
+      onChanged: widget.onChanged,
+      onSubmitted: widget.onSubmitted,
+      decoration: InputDecoration(
+        labelText: widget.label,
+        hintText: widget.hint,
+        errorText: widget.errorText,
+        errorMaxLines: 2,
+        prefixIcon: widget.prefixIcon == null ? null : Icon(widget.prefixIcon),
+        suffixIcon: widget.isPassword
+            ? IconButton(
+                icon: Icon(
+                  _hidden
+                      ? Icons.visibility_outlined
+                      : Icons.visibility_off_outlined,
+                ),
+                tooltip: _hidden ? t.showPassword : t.hidePassword,
+                onPressed: () => setState(() => _hidden = !_hidden),
+              )
+            : null,
+      ),
+    );
+  }
+}

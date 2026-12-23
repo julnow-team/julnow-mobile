@@ -20,6 +20,10 @@ class AppColors {
   static const cardBorder = Color(0xFFBAE6FE);
   static const deepPurple = Color(0xFF200951);
 
+  // Listing card and bottom nav
+  static const listingCard = Color(0xFF0A1D31);
+  static const price = Color(0xFF00FF51);
+
   static const success = Color(0xFF10B981);
   static const warning = Color(0xFFF59E0B);
   static const danger = Color(0xFFEF4444);

@@ -35,26 +35,30 @@ class AppTheme {
           foregroundColor: Colors.white,
           minimumSize: const Size.fromHeight(48),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(19),
           ),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.surface,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.border),
+        fillColor: AppColors.deepPurple,
+        border: _fieldBorder(BorderSide.none),
+        enabledBorder: _fieldBorder(BorderSide.none),
+        focusedBorder: _fieldBorder(
+          const BorderSide(color: AppColors.primary, width: 2),
         ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.border),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.primary, width: 2),
+        errorBorder: _fieldBorder(const BorderSide(color: AppColors.danger)),
+        focusedErrorBorder: _fieldBorder(
+          const BorderSide(color: AppColors.danger, width: 2),
         ),
       ),
+    );
+  }
+
+  static OutlineInputBorder _fieldBorder(BorderSide side) {
+    return OutlineInputBorder(
+      borderRadius: BorderRadius.circular(11),
+      borderSide: side,
     );
   }
 }

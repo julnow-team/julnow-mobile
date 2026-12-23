@@ -17,5 +17,17 @@
   "errorForbidden": "អ្នកមិនមានសិទ្ធិធ្វើការនេះទេ។",
   "errorNotFound": "រកមិនឃើញទេ។",
   "errorServer": "មានបញ្ហាបន្តិច។ សូមព្យាយាមម្តងទៀតពេលក្រោយ។",
-  "errorUnknown": "មានបញ្ហាបន្តិច។ សូមព្យាយាមម្តងទៀត។"
+  "errorUnknown": "មានបញ្ហាបន្តិច។ សូមព្យាយាមម្តងទៀត។",
+  "priceMonth": "/ខែ",
+  "priceNight": "/យប់",
+  "priceDay": "/ថ្ងៃ",
+  "priceHour": "/ម៉ោង",
+  "discountAmount": "បញ្ចុះ {amount}",
+  "showPassword": "បង្ហាញពាក្យសម្ងាត់",
+  "hidePassword": "លាក់ពាក្យសម្ងាត់",
+  "navHome": "ទំព័រដើម",
+  "navSaved": "បានរក្សាទុក",
+  "navChat": "ឆាត",
+  "navBookings": "ការកក់",
+  "navProfile": "គណនី"
 }

@@ -59,4 +59,42 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorUnknown => 'Something went wrong. Please try again.';
+
+  @override
+  String get priceMonth => '/month';
+
+  @override
+  String get priceNight => '/night';
+
+  @override
+  String get priceDay => '/day';
+
+  @override
+  String get priceHour => '/hour';
+
+  @override
+  String discountAmount(String amount) {
+    return '$amount off';
+  }
+
+  @override
+  String get showPassword => 'Show password';
+
+  @override
+  String get hidePassword => 'Hide password';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navSaved => 'Saved';
+
+  @override
+  String get navChat => 'Chat';
+
+  @override
+  String get navBookings => 'Bookings';
+
+  @override
+  String get navProfile => 'Profile';
 }
