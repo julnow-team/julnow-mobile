@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 
 // How the register and code screens close
 enum AuthResult { loggedIn, registerAgain }
@@ -67,7 +68,7 @@ class FormError extends StatelessWidget {
       child: Text(
         text,
         textAlign: TextAlign.center,
-        style: const TextStyle(color: AppColors.danger),
+        style: TextStyle(color: context.colors.danger),
       ),
     );
   }

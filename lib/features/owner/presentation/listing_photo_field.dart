@@ -6,6 +6,7 @@ import '../../../core/l10n/error_text.dart';
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../auth/presentation/session_provider.dart';
 import '../../booking/presentation/booking_widgets.dart';
 import '../../listing/presentation/listing_cover.dart';
@@ -128,7 +129,7 @@ class ListingPhotoField extends ConsumerWidget {
               const SizedBox(height: 8),
               Text(
                 _errorMessage(context, error),
-                style: const TextStyle(color: AppColors.danger),
+                style: TextStyle(color: context.colors.danger),
               ),
             ],
             if (controller.hasListing && waiting.isNotEmpty && !busy)
@@ -149,7 +150,7 @@ class _AddBox extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
     return CustomPaint(
-      painter: _DashedBorder(),
+      painter: _DashedBorder(context.colors.textMuted),
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(8),
@@ -160,7 +161,7 @@ class _AddBox extends StatelessWidget {
               const Icon(Icons.photo_camera_outlined, size: 42),
               Text(t.addPhoto, style: boldStyle),
               const SizedBox(height: 4),
-              Text(t.photoLimitHint, style: mutedStyle),
+              Text(t.photoLimitHint, style: mutedStyle(context)),
             ],
           ),
         ),
@@ -170,10 +171,14 @@ class _AddBox extends StatelessWidget {
 }
 
 class _DashedBorder extends CustomPainter {
+  const _DashedBorder(this.color);
+
+  final Color color;
+
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = AppColors.textMuted
+      ..color = color
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.5;
     final box = Path()
@@ -188,7 +193,7 @@ class _DashedBorder extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_DashedBorder oldDelegate) => false;
+  bool shouldRepaint(_DashedBorder oldDelegate) => color != oldDelegate.color;
 }
 
 class _PhotoTile extends StatelessWidget {
@@ -213,8 +218,8 @@ class _PhotoTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
     final buttonStyle = IconButton.styleFrom(
-      backgroundColor: AppColors.background.withValues(alpha: 0.7),
-      foregroundColor: AppColors.textPrimary,
+      backgroundColor: context.colors.background.withValues(alpha: 0.7),
+      foregroundColor: context.colors.textPrimary,
       minimumSize: const Size.square(32),
       padding: EdgeInsets.zero,
       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -231,8 +236,8 @@ class _PhotoTile extends StatelessWidget {
             if (uploading)
               const Center(child: CircularProgressIndicator(strokeWidth: 2))
             else if (notUploaded)
-              const Center(
-                child: Icon(Icons.cloud_off, color: AppColors.warning),
+              Center(
+                child: Icon(Icons.cloud_off, color: context.colors.warning),
               ),
             Positioned(
               top: 2,

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/l10n/gen/app_localizations.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../data/listing.dart';
 import 'listing_cover.dart';
 import 'price_text.dart';
@@ -29,7 +29,7 @@ class ListingCard extends StatelessWidget {
     );
 
     return Material(
-      color: AppColors.listingCard,
+      color: context.colors.card,
       borderRadius: BorderRadius.circular(11),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -73,8 +73,8 @@ class ListingCard extends StatelessWidget {
                           listing.title,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: AppColors.textPrimary,
+                          style: TextStyle(
+                            color: context.colors.textPrimary,
                             fontSize: 16,
                             fontWeight: FontWeight.w700,
                           ),
@@ -82,10 +82,10 @@ class ListingCard extends StatelessWidget {
                         const SizedBox(height: 4),
                         Row(
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.location_on_outlined,
                               size: 14,
-                              color: AppColors.textPrimary,
+                              color: context.colors.textPrimary,
                             ),
                             const SizedBox(width: 4),
                             Expanded(
@@ -93,8 +93,8 @@ class ListingCard extends StatelessWidget {
                                 place,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
-                                  color: AppColors.textPrimary,
+                                style: TextStyle(
+                                  color: context.colors.textPrimary,
                                   fontSize: 10,
                                 ),
                               ),
@@ -110,16 +110,16 @@ class ListingCard extends StatelessWidget {
                     children: [
                       Text(
                         moneyText(listing.price),
-                        style: const TextStyle(
-                          color: AppColors.price,
+                        style: TextStyle(
+                          color: context.colors.price,
                           fontSize: 13,
                         ),
                       ),
                       if (unit != null)
                         Text(
                           unit,
-                          style: const TextStyle(
-                            color: AppColors.price,
+                          style: TextStyle(
+                            color: context.colors.price,
                             fontSize: 10,
                           ),
                         ),

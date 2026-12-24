@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../l10n/gen/app_localizations.dart';
-import '../theme/app_colors.dart';
+import '../theme/app_palette.dart';
 
-// Tabs that work, in Figma order. Figma also has Saved, Chat and Profile:
+// Tabs that work, in Figma order. Figma also has Saved and Chat:
 // add them here (with a route branch) when their screens are built.
-enum NavTab { home, bookings }
+enum NavTab { home, bookings, profile }
 
 // Floating bar from Figma
 class AppBottomNav extends StatelessWidget {
@@ -22,7 +22,7 @@ class AppBottomNav extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
         child: Material(
-          color: AppColors.listingCard,
+          color: context.colors.card,
           shape: const StadiumBorder(),
           child: Padding(
             padding: const EdgeInsets.all(2),
@@ -44,6 +44,11 @@ class AppBottomNav extends StatelessWidget {
         Icons.calendar_month_outlined,
         Icons.calendar_month,
         t.navBookings,
+      ),
+      NavTab.profile => (
+        Icons.manage_accounts_outlined,
+        Icons.manage_accounts,
+        t.settings,
       ),
     };
     final active = tab == selected;
@@ -83,8 +88,10 @@ class _NavItem extends StatelessWidget {
           icon: Icon(icon, size: 28),
           style: IconButton.styleFrom(
             fixedSize: const Size.square(60),
-            foregroundColor: AppColors.textPrimary,
-            backgroundColor: selected ? AppColors.price : null,
+            foregroundColor: selected
+                ? Colors.white
+                : context.colors.textPrimary,
+            backgroundColor: selected ? context.colors.price : null,
           ),
         ),
       ),

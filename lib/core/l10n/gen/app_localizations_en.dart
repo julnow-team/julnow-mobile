@@ -836,4 +836,62 @@ class AppLocalizationsEn extends AppLocalizations {
   String numberRange(String min, String max) {
     return 'Enter a number from $min to $max.';
   }
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String get viewAccount => 'View and manage your account';
+
+  @override
+  String get accountSection => 'Account';
+
+  @override
+  String get personalInfo => 'Personal information';
+
+  @override
+  String get preferenceSection => 'Preferences';
+
+  @override
+  String get currency => 'Currency';
+
+  @override
+  String get darkMode => 'Dark mode';
+
+  @override
+  String get editProfile => 'Edit profile';
+
+  @override
+  String get location => 'Location';
+
+  @override
+  String get profileSaved => 'Saved';
+
+  @override
+  String get errorLocationLength => '150 characters at most';
+
+  @override
+  String get errorBioLength => '500 characters at most';
+
+  @override
+  String get deleteAccount => 'Delete account';
+
+  @override
+  String get deleteAccountTitle => 'Delete your account?';
+
+  @override
+  String get deleteAccountHint =>
+      'This can\'t be undone. Your bookings stay, and owners still see your name, phone and email.';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get accountDeleted => 'Your account is deleted.';
+
+  @override
+  String get errorWrongPassword => 'Wrong password.';
+
+  @override
+  String get errorOwnerDelete => 'Owners can\'t delete yet. Contact JulNow.';
 }

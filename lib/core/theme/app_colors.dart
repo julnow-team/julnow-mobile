@@ -30,4 +30,18 @@ class AppColors {
   static const success = Color(0xFF10B981);
   static const warning = Color(0xFFF59E0B);
   static const danger = Color(0xFFEF4444);
+
+  // Light theme: the light tokens of the same Figma file (JulNow UI)
+  static const lightBackground = Color(0xFFF8FAFC);
+  static const lightSurface = Color(0xFFFFFFFF);
+  static const lightSubtle = Color(0xFFF1F5F9);
+  static const lightBorder = Color(0xFFE2E8F0);
+  static const lightBorderStrong = Color(0xFFCBD5E1);
+  static const lightTextPrimary = Color(0xFF0F172A);
+  static const lightTextSecondary = Color(0xFF334155);
+  static const lightTextMuted = Color(0xFF475569);
+  static const lightPrimarySubtle = Color(0xFFF3E8FF);
+  static const lightSuccess = Color(0xFF047857);
+  static const lightWarning = Color(0xFFB45309);
+  static const lightDanger = Color(0xFFB91C1C);
 }

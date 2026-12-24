@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/network/api_client.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 
 // Listing photo with a placeholder while loading, broken or missing
 class ListingCover extends StatelessWidget {
@@ -11,10 +11,14 @@ class ListingCover extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const placeholder = ColoredBox(
-      color: AppColors.surface,
+    final placeholder = ColoredBox(
+      color: context.colors.surface,
       child: Center(
-        child: Icon(Icons.image_outlined, size: 40, color: AppColors.textMuted),
+        child: Icon(
+          Icons.image_outlined,
+          size: 40,
+          color: context.colors.textMuted,
+        ),
       ),
     );
     if (url == null) return placeholder;

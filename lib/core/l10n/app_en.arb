@@ -702,5 +702,62 @@
   "@numberRange": {
     "description": "Whole number out of range",
     "placeholders": { "min": { "type": "String" }, "max": { "type": "String" } }
-  }
+  },
+
+  "settings": "Settings",
+  "@settings": { "description": "Settings tab and title" },
+
+  "viewAccount": "View and manage your account",
+  "@viewAccount": { "description": "Under the name on Settings" },
+
+  "accountSection": "Account",
+  "@accountSection": { "description": "Section title" },
+
+  "personalInfo": "Personal information",
+  "@personalInfo": { "description": "Row that opens Edit profile" },
+
+  "preferenceSection": "Preferences",
+  "@preferenceSection": { "description": "Section title" },
+
+  "currency": "Currency",
+  "@currency": { "description": "Settings row" },
+
+  "darkMode": "Dark mode",
+  "@darkMode": { "description": "Settings switch" },
+
+  "editProfile": "Edit profile",
+  "@editProfile": { "description": "Screen title" },
+
+  "location": "Location",
+  "@location": { "description": "Profile field" },
+
+  "profileSaved": "Saved",
+  "@profileSaved": { "description": "After saving the profile" },
+
+  "errorLocationLength": "150 characters at most",
+  "@errorLocationLength": { "description": "Location too long" },
+
+  "errorBioLength": "500 characters at most",
+  "@errorBioLength": { "description": "Description too long" },
+
+  "deleteAccount": "Delete account",
+  "@deleteAccount": { "description": "Settings row" },
+
+  "deleteAccountTitle": "Delete your account?",
+  "@deleteAccountTitle": { "description": "Confirm title" },
+
+  "deleteAccountHint": "This can't be undone. Your bookings stay, and owners still see your name, phone and email.",
+  "@deleteAccountHint": { "description": "Confirm text" },
+
+  "delete": "Delete",
+  "@delete": { "description": "Confirm button" },
+
+  "accountDeleted": "Your account is deleted.",
+  "@accountDeleted": { "description": "After delete" },
+
+  "errorWrongPassword": "Wrong password.",
+  "@errorWrongPassword": { "description": "API code PASSWORD_INVALID" },
+
+  "errorOwnerDelete": "Owners can't delete yet. Contact JulNow.",
+  "@errorOwnerDelete": { "description": "API code OWNER_DELETE_NOT_ALLOWED" }
 }

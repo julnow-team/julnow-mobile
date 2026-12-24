@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../data/category.dart';
 
 // Card size from Figma (Home, categories row)
@@ -169,8 +170,8 @@ class _CardFrame extends StatelessWidget {
                         borderRadius: _radius,
                         border: Border.all(
                           color: selected
-                              ? AppColors.primaryLight
-                              : AppColors.cardBorder,
+                              ? context.colors.accent
+                              : context.colors.cardBorder,
                           width: selected ? 3 : 1,
                         ),
                       ),

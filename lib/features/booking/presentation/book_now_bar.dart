@@ -48,7 +48,11 @@ class BookNowBar extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             if (reason != null) ...[
-              Text(reason, textAlign: TextAlign.center, style: mutedStyle),
+              Text(
+                reason,
+                textAlign: TextAlign.center,
+                style: mutedStyle(context),
+              ),
               const SizedBox(height: 6),
             ],
             AppButton(

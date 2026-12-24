@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/gen/app_localizations.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../category/data/category.dart';
 import 'listings_provider.dart';
 
@@ -63,10 +63,10 @@ class SubcategoryChip extends StatelessWidget {
       button: true,
       selected: selected,
       child: Material(
-        color: selected ? AppColors.deepPurple : AppColors.background,
-        shape: const RoundedRectangleBorder(
+        color: selected ? context.colors.fill : context.colors.background,
+        shape: RoundedRectangleBorder(
           borderRadius: radius,
-          side: BorderSide(color: AppColors.border, width: 0.5),
+          side: BorderSide(color: context.colors.border, width: 0.5),
         ),
         child: InkWell(
           onTap: onTap,
@@ -81,8 +81,8 @@ class SubcategoryChip extends StatelessWidget {
                 heightFactor: 1,
                 child: Text(
                   label,
-                  style: const TextStyle(
-                    color: AppColors.textPrimary,
+                  style: TextStyle(
+                    color: context.colors.textPrimary,
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
                   ),

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/gen/app_localizations.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../../core/widgets/app_button.dart';
 import '../data/booking.dart';
 import '../data/booking_dates.dart';
@@ -32,10 +32,10 @@ class ConfirmedView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Icon(
+        Icon(
           Icons.check_circle_outline,
           size: 96,
-          color: AppColors.success,
+          color: context.colors.success,
         ),
         const SizedBox(height: 8),
         Text(
@@ -46,7 +46,7 @@ class ConfirmedView extends StatelessWidget {
         Text(
           t.bookingConfirmedHint,
           textAlign: TextAlign.center,
-          style: mutedStyle,
+          style: mutedStyle(context),
         ),
         const SizedBox(height: 16),
         BookingPanel(
@@ -54,7 +54,7 @@ class ConfirmedView extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               BookingCode(bookingCode: booking.bookingCode),
-              const Divider(color: AppColors.border),
+              Divider(color: context.colors.border),
               Text(booking.listingTitle, style: boldStyle),
               const SizedBox(height: 4),
               Text(
@@ -63,7 +63,7 @@ class ConfirmedView extends StatelessWidget {
               Text(guestsText(t, booking.adults, booking.children)),
               const SizedBox(height: 12),
               PriceBreakdown(price: booking.price),
-              Text(t.payAtPropertyHint, style: mutedStyle),
+              Text(t.payAtPropertyHint, style: mutedStyle(context)),
             ],
           ),
         ),

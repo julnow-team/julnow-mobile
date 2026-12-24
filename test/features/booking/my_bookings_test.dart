@@ -286,8 +286,8 @@ void main() {
     await openTab(tester, 'Bookings');
     expect(find.text('Booking 1'), findsOneWidget);
 
-    // Log out on Home while the Bookings tab is kept in the background
-    await openTab(tester, 'Home');
+    // Log out in Settings while the Bookings tab is kept in the background
+    await openTab(tester, 'Settings');
     await tap(tester, find.text('Log out'));
     await tap(tester, find.text('Log in'));
     await logIn(tester);
