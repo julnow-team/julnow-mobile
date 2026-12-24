@@ -54,6 +54,7 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
 
 # shared_preferences_android 2.5.x needs the jni package, and jni 1.2.1 does not
 # build with Android Gradle Plugin 9. 2.4.28 has no jni.
@@ -62,6 +63,15 @@ dev_dependencies:
 dependency_overrides:
   shared_preferences_android: 2.4.28
   path_provider_android: 2.2.23
+
+# Android icons: dart run flutter_launcher_icons
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: assets/images/app_icon.png
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: assets/images/app_icon_foreground.png
+  adaptive_icon_foreground_inset: 0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

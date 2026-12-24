@@ -2,4 +2,5 @@
 <resources>
     <!-- White like Get Started, the logo is black -->
     <color name="launch_background">#FFFFFF</color>
+    <color name="ic_launcher_background">#FFFFFF</color>
 </resources>
