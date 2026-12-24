@@ -844,4 +844,23 @@ class AppLocalizationsKm extends AppLocalizations {
 
   @override
   String get errorOwnerDelete => 'ម្ចាស់មិនទាន់លុបបានទេ។ សូមទាក់ទង JulNow។';
+
+  @override
+  String get savedTitle => 'ចូលចិត្ត';
+
+  @override
+  String get signInWishlistTitle => 'ចូលគណនីដើម្បីមើល Wishlist';
+
+  @override
+  String get signInWishlistHint =>
+      'រក្សាទុកកន្លែងដែលអ្នកចូលចិត្ត ហើយមើលនៅទីនេះ។';
+
+  @override
+  String get wishlistEmpty => 'មិនទាន់មានអ្វីរក្សាទុកទេ។';
+
+  @override
+  String get wishlistAdd => 'រក្សាទុក';
+
+  @override
+  String get wishlistRemove => 'ដកចេញ';
 }

@@ -759,5 +759,23 @@
   "@errorWrongPassword": { "description": "API code PASSWORD_INVALID" },
 
   "errorOwnerDelete": "Owners can't delete yet. Contact JulNow.",
-  "@errorOwnerDelete": { "description": "API code OWNER_DELETE_NOT_ALLOWED" }
+  "@errorOwnerDelete": { "description": "API code OWNER_DELETE_NOT_ALLOWED" },
+
+  "savedTitle": "Favorite",
+  "@savedTitle": { "description": "Title of the Favorite tab" },
+
+  "signInWishlistTitle": "Sign in to see your wishlist",
+  "@signInWishlistTitle": { "description": "Favorite tab as a guest" },
+
+  "signInWishlistHint": "Save the places you love and find them here anytime.",
+  "@signInWishlistHint": { "description": "Under the title" },
+
+  "wishlistEmpty": "Nothing saved yet.",
+  "@wishlistEmpty": { "description": "Empty Favorite list" },
+
+  "wishlistAdd": "Save to Favorite",
+  "@wishlistAdd": { "description": "Tooltip of the empty heart" },
+
+  "wishlistRemove": "Remove from Favorite",
+  "@wishlistRemove": { "description": "Tooltip of the full heart" }
 }

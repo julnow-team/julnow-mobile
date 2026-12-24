@@ -894,4 +894,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorOwnerDelete => 'Owners can\'t delete yet. Contact JulNow.';
+
+  @override
+  String get savedTitle => 'Favorite';
+
+  @override
+  String get signInWishlistTitle => 'Sign in to see your wishlist';
+
+  @override
+  String get signInWishlistHint =>
+      'Save the places you love and find them here anytime.';
+
+  @override
+  String get wishlistEmpty => 'Nothing saved yet.';
+
+  @override
+  String get wishlistAdd => 'Save to Favorite';
+
+  @override
+  String get wishlistRemove => 'Remove from Favorite';
 }

@@ -15,8 +15,10 @@ void main() {
     expect(find.byIcon(Icons.home_rounded), findsOneWidget);
     expect(find.byIcon(Icons.calendar_month_outlined), findsOneWidget);
     // No buttons for screens that do not exist yet
-    expect(find.byType(IconButton), findsNWidgets(3));
+    expect(find.byType(IconButton), findsNWidgets(4));
 
+    await tester.tap(find.byTooltip('Saved'));
+    expect(tapped, NavTab.saved);
     await tester.tap(find.byTooltip('Bookings'));
     expect(tapped, NavTab.bookings);
   });

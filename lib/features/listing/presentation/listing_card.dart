@@ -2,17 +2,25 @@ import 'package:flutter/material.dart';
 
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/theme/app_palette.dart';
+import '../../wishlist/presentation/heart_button.dart';
 import '../data/listing.dart';
 import 'listing_cover.dart';
 import 'price_text.dart';
 
 // Card from Figma (Home): cover, title and place, price on the right.
 class ListingCard extends StatelessWidget {
-  const ListingCard({super.key, required this.listing, this.onTap, this.badge});
+  const ListingCard({
+    super.key,
+    required this.listing,
+    this.onTap,
+    this.badge,
+    this.showHeart = true,
+  });
 
   final Listing listing;
   final VoidCallback? onTap;
   final Widget? badge; // on the photo, above the discount
+  final bool showHeart;
 
   @override
   Widget build(BuildContext context) {
@@ -59,6 +67,12 @@ class ListingCard extends StatelessWidget {
                     ],
                   ),
                 ),
+                if (showHeart)
+                  Positioned(
+                    top: 8,
+                    right: 8,
+                    child: HeartButton(listingId: listing.id, size: 32),
+                  ),
               ],
             ),
             Padding(

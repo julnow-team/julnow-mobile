@@ -142,7 +142,8 @@ void main() {
     await tester.tap(find.byType(FilledButton));
     await tester.pumpAndSettle();
 
-    expect(verify.requests.single.data, {
+    // The saved ids load after the login, so take the first call
+    expect(verify.requests.first.data, {
       'email': 'dara@example.com',
       'code': '123456',
       'password': 'password1',

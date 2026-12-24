@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../theme/app_palette.dart';
 
-// Tabs that work, in Figma order. Figma also has Saved and Chat:
-// add them here (with a route branch) when their screens are built.
-enum NavTab { home, bookings, profile }
+// Tabs that work, in Figma order. Figma also has Chat:
+// add it here (with a route branch) when its screen is built.
+enum NavTab { home, saved, bookings, profile }
 
 // Floating bar from Figma
 class AppBottomNav extends StatelessWidget {
@@ -40,6 +40,7 @@ class AppBottomNav extends StatelessWidget {
   Widget _item(AppLocalizations t, NavTab tab) {
     final (icon, activeIcon, label) = switch (tab) {
       NavTab.home => (Icons.home_outlined, Icons.home_rounded, t.navHome),
+      NavTab.saved => (Icons.favorite_border, Icons.favorite, t.navSaved),
       NavTab.bookings => (
         Icons.calendar_month_outlined,
         Icons.calendar_month,
