@@ -2,7 +2,7 @@
     <!-- The app calls the JulNow API -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="julnow_mobile"
+        android:label="JulNow"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:allowBackup="false"
