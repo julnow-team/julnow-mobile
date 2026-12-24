@@ -51,7 +51,7 @@ class DiscountLabel extends StatelessWidget {
         child: Text(
           text,
           style: const TextStyle(
-            color: AppColors.textPrimary,
+            color: Colors.white,
             fontSize: 12,
             fontWeight: FontWeight.w700,
           ),

@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../../core/widgets/empty_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
@@ -126,11 +127,7 @@ class _Detail extends ConsumerWidget {
                   const SizedBox(height: 4),
                   Row(
                     children: [
-                      const Icon(
-                        Icons.star,
-                        size: 16,
-                        color: AppColors.warning,
-                      ),
+                      Icon(Icons.star, size: 16, color: context.colors.warning),
                       const SizedBox(width: 4),
                       Text(
                         '${NumberFormat('0.0', 'en_US').format(rating)} (${listing.ratingCount})',
@@ -147,8 +144,8 @@ class _Detail extends ConsumerWidget {
                     Text.rich(
                       TextSpan(
                         text: moneyText(listing.price),
-                        style: const TextStyle(
-                          color: AppColors.price,
+                        style: TextStyle(
+                          color: context.colors.price,
                           fontSize: 36,
                           fontWeight: FontWeight.w700,
                         ),
@@ -156,8 +153,8 @@ class _Detail extends ConsumerWidget {
                           if (unit != null)
                             TextSpan(
                               text: ' $unit',
-                              style: const TextStyle(
-                                color: AppColors.textMuted,
+                              style: TextStyle(
+                                color: context.colors.textMuted,
                                 fontSize: 20,
                                 fontWeight: FontWeight.w400,
                               ),
@@ -234,7 +231,7 @@ class _TopBarState extends State<_TopBar> {
             left: 0,
             right: 0,
             height: height,
-            child: const ColoredBox(color: AppColors.background),
+            child: ColoredBox(color: context.colors.background),
           ),
         SafeArea(
           child: Padding(
@@ -242,7 +239,7 @@ class _TopBarState extends State<_TopBar> {
             child: BackButton(
               style: ButtonStyle(
                 backgroundColor: WidgetStatePropertyAll(
-                  AppColors.background.withValues(alpha: 0.7),
+                  context.colors.background.withValues(alpha: 0.7),
                 ),
               ),
             ),
@@ -266,14 +263,21 @@ class _Availability extends StatelessWidget {
       margin: const EdgeInsets.only(top: 16),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: occupied ? AppColors.surface : AppColors.primary,
+        color: occupied ? context.colors.surface : AppColors.primary,
         borderRadius: BorderRadius.circular(13),
       ),
       child: Row(
         children: [
-          const Icon(Icons.calendar_month_outlined),
+          // White on purple in both themes
+          Icon(
+            Icons.calendar_month_outlined,
+            color: occupied ? null : Colors.white,
+          ),
           const SizedBox(width: 12),
-          Text(occupied ? t.statusOccupied : t.statusAvailable),
+          Text(
+            occupied ? t.statusOccupied : t.statusAvailable,
+            style: TextStyle(color: occupied ? null : Colors.white),
+          ),
         ],
       ),
     );

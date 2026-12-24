@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_text_field.dart';
 import '../data/auth_repository.dart';
@@ -177,13 +178,13 @@ class _VerifyScreenState extends ConsumerState<VerifyScreen> {
                 Text(
                   t.otpSentTo,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(color: AppColors.textMuted),
+                  style: TextStyle(color: context.colors.textMuted),
                 ),
                 Text(
                   _args.email!,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    color: AppColors.primaryLight,
+                  style: TextStyle(
+                    color: context.colors.accent,
                     fontSize: 20,
                     fontWeight: FontWeight.w700,
                   ),
@@ -225,7 +226,7 @@ class _VerifyScreenState extends ConsumerState<VerifyScreen> {
                   child: Text(
                     t.otpSent,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(color: AppColors.success),
+                    style: TextStyle(color: context.colors.success),
                   ),
                 ),
               if (registerAgain)
@@ -248,7 +249,7 @@ class _VerifyScreenState extends ConsumerState<VerifyScreen> {
               Text(
                 t.otpValidNote,
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: AppColors.textMuted),
+                style: TextStyle(color: context.colors.textMuted),
               ),
             ],
           ),
@@ -288,7 +289,7 @@ class _CodeBoxes extends StatelessWidget {
                             border: Border.all(
                               color: i == code.length
                                   ? AppColors.primary
-                                  : AppColors.textMuted,
+                                  : context.colors.textMuted,
                             ),
                           ),
                           child: Text(

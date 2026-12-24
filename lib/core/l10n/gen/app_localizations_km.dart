@@ -746,4 +746,62 @@ class AppLocalizationsKm extends AppLocalizations {
   String numberRange(String min, String max) {
     return 'សូមបញ្ចូលលេខពី $min ដល់ $max។';
   }
+
+  @override
+  String get settings => 'ការកំណត់';
+
+  @override
+  String get viewAccount => 'មើល និងកែ Account';
+
+  @override
+  String get accountSection => 'Account';
+
+  @override
+  String get personalInfo => 'ព័ត៌មានផ្ទាល់ខ្លួន';
+
+  @override
+  String get preferenceSection => 'ជម្រើស';
+
+  @override
+  String get currency => 'រូបិយប័ណ្ណ';
+
+  @override
+  String get darkMode => 'ផ្ទៃងងឹត';
+
+  @override
+  String get editProfile => 'កែ Profile';
+
+  @override
+  String get location => 'ទីតាំង';
+
+  @override
+  String get profileSaved => 'បានរក្សាទុក';
+
+  @override
+  String get errorLocationLength => 'យ៉ាងច្រើន 150 តួ';
+
+  @override
+  String get errorBioLength => 'យ៉ាងច្រើន 500 តួ';
+
+  @override
+  String get deleteAccount => 'លុប Account';
+
+  @override
+  String get deleteAccountTitle => 'លុប Account?';
+
+  @override
+  String get deleteAccountHint =>
+      'មិនអាចយកមកវិញបានទេ។ Booking នៅដដែល ហើយម្ចាស់នៅតែឃើញឈ្មោះ ទូរស័ព្ទ និង Email របស់អ្នក។';
+
+  @override
+  String get delete => 'លុប';
+
+  @override
+  String get accountDeleted => 'បានលុប Account ហើយ។';
+
+  @override
+  String get errorWrongPassword => 'Password មិនត្រឹមត្រូវ។';
+
+  @override
+  String get errorOwnerDelete => 'ម្ចាស់មិនទាន់លុបបានទេ។ សូមទាក់ទង JulNow។';
 }

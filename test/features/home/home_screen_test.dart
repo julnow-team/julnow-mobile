@@ -78,22 +78,15 @@ void main() {
     expect(find.text('Log out'), findsNothing);
   });
 
-  testWidgets('a logged in user can log out and stays on Home', (tester) async {
-    final tokens = FakeTokenStorage('abc');
+  testWidgets('a logged in user has no Log in', (tester) async {
     await pumpHome(
       tester,
       FakeListingRepository((call) async => pageOf([])),
-      tokens: tokens,
+      tokens: FakeTokenStorage('abc'),
     );
     await tester.pumpAndSettle();
+
     expect(find.text('Log in'), findsNothing);
-
-    await tester.tap(find.text('Log out'));
-    await tester.pumpAndSettle();
-
-    expect(await tokens.read(), isNull);
-    expect(find.text('Log in'), findsOneWidget);
-    expect(find.byType(HomeScreen), findsOneWidget);
   });
 
   testWidgets('loading', (tester) async {

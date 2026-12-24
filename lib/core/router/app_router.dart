@@ -16,6 +16,8 @@ import '../../features/owner/presentation/account_drawer.dart';
 import '../../features/owner/presentation/listing_form_screen.dart';
 import '../../features/owner/presentation/my_properties_screen.dart';
 import '../../features/owner/presentation/owner_mode_provider.dart';
+import '../../features/profile/presentation/edit_profile_screen.dart';
+import '../../features/profile/presentation/settings_screen.dart';
 import '../l10n/locale_provider.dart';
 import '../widgets/app_bottom_nav.dart';
 
@@ -60,7 +62,24 @@ final routerProvider = Provider<GoRouter>((ref) {
               ),
             ],
           ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/settings',
+                builder: (context, state) => const SettingsScreen(),
+              ),
+            ],
+          ),
         ],
+      ),
+      GoRoute(
+        path: '/profile/edit',
+        builder: (context, state) => const EditProfileScreen(),
+      ),
+      // The same screen for owner mode, which has no tabs
+      GoRoute(
+        path: '/owner-settings',
+        builder: (context, state) => const SettingsScreen(),
       ),
       GoRoute(
         path: '/bookings/:id',

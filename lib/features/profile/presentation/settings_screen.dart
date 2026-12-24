@@ -1,0 +1,193 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../core/l10n/gen/app_localizations.dart';
+import '../../../core/l10n/locale_provider.dart';
+import '../../../core/theme/app_palette.dart';
+import '../../../core/theme/theme_provider.dart';
+import '../../../core/widgets/language_button.dart';
+import '../../auth/presentation/session_provider.dart';
+import '../../owner/presentation/become_owner_dialog.dart';
+import '../../owner/presentation/owner_mode_provider.dart';
+import 'delete_account_dialog.dart';
+import 'profile_header.dart';
+
+// Setting screen from Figma, only the rows that work today
+class SettingsScreen extends ConsumerWidget {
+  const SettingsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = AppLocalizations.of(context);
+    final colors = context.colors;
+    final session = ref.watch(sessionProvider).value;
+    final isOwner = ref.watch(isOwnerProvider);
+    final language = ref.watch(localeProvider).languageCode;
+
+    Future<void> becomeOwner() async {
+      final router = GoRouter.of(context);
+      final mode = ref.read(ownerModeProvider.notifier);
+      final upgraded = await showDialog<bool>(
+        context: context,
+        builder: (context) => const BecomeOwnerDialog(),
+      );
+      if (upgraded != true) return;
+      await mode.set(true);
+      router.go('/my-properties');
+    }
+
+    Future<void> logOut() async {
+      final router = GoRouter.of(context);
+      final notifier = ref.read(sessionProvider.notifier);
+      await ref.read(ownerModeProvider.notifier).set(false);
+      await notifier.signOut();
+      router.go('/');
+    }
+
+    Future<void> deleteAccount() async {
+      final router = GoRouter.of(context);
+      final messenger = ScaffoldMessenger.of(context);
+      final notifier = ref.read(sessionProvider.notifier);
+      final mode = ref.read(ownerModeProvider.notifier);
+      final deleted = await showDialog<bool>(
+        context: context,
+        builder: (context) => const DeleteAccountDialog(),
+      );
+      if (deleted != true) return;
+      await mode.set(false);
+      await notifier.signOut();
+      router.go('/');
+      messenger.showSnackBar(SnackBar(content: Text(t.accountDeleted)));
+    }
+
+    return Scaffold(
+      appBar: AppBar(title: Text(t.settings)),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+        children: [
+          if (session != null) ...[
+            ProfileHeader(session: session),
+            _SectionTitle(t.accountSection),
+            _Group(
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.person_outline),
+                  title: Text(t.personalInfo),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.push('/profile/edit'),
+                ),
+              ],
+            ),
+            if (!isOwner) ...[
+              const SizedBox(height: 8),
+              Center(
+                child: OutlinedButton.icon(
+                  onPressed: becomeOwner,
+                  icon: const Icon(Icons.workspace_premium_outlined),
+                  label: Text(t.becomeOwner),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: colors.accent,
+                  ),
+                ),
+              ),
+            ],
+          ] else
+            _Group(
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.login),
+                  title: Text(t.logIn),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.push('/login'),
+                ),
+              ],
+            ),
+          _SectionTitle(t.preferenceSection),
+          _Group(
+            children: [
+              ListTile(
+                leading: const Icon(Icons.language),
+                title: Text(t.language),
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(languageNames[language]!),
+                    const LanguageButton(),
+                  ],
+                ),
+              ),
+              // Prices are USD in every API, there is no rate to convert with
+              ListTile(
+                leading: const Icon(Icons.currency_exchange),
+                title: Text(t.currency),
+                trailing: const Text('USD'),
+              ),
+              SwitchListTile(
+                secondary: const Icon(Icons.dark_mode_outlined),
+                title: Text(t.darkMode),
+                value: ref.watch(darkModeProvider),
+                onChanged: (value) =>
+                    ref.read(darkModeProvider.notifier).set(value),
+              ),
+            ],
+          ),
+          if (session != null) ...[
+            const SizedBox(height: 16),
+            _Group(
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.logout),
+                  title: Text(t.logOut),
+                  onTap: logOut,
+                ),
+                ListTile(
+                  leading: Icon(Icons.delete_outline, color: colors.danger),
+                  title: Text(
+                    t.deleteAccount,
+                    style: TextStyle(color: colors.danger),
+                  ),
+                  onTap: deleteAccount,
+                ),
+              ],
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _SectionTitle extends StatelessWidget {
+  const _SectionTitle(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 16, bottom: 8),
+      child: Text(
+        text,
+        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+      ),
+    );
+  }
+}
+
+// Rounded box around a few rows
+class _Group extends StatelessWidget {
+  const _Group({required this.children});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: context.colors.card,
+      borderRadius: BorderRadius.circular(16),
+      clipBehavior: Clip.antiAlias,
+      child: Column(children: children),
+    );
+  }
+}

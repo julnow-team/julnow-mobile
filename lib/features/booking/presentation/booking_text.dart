@@ -4,7 +4,7 @@ import 'package:intl/intl.dart';
 import '../../../core/l10n/error_text.dart';
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/network/api_exception.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../data/booking.dart';
 import '../data/booking_repository.dart';
 
@@ -43,13 +43,17 @@ String bookingStatusText(AppLocalizations t, Booking booking, DateTime today) {
   };
 }
 
-Color bookingStatusColor(Booking booking, DateTime today) {
-  if (booking.isPast(today)) return AppColors.textMuted;
+Color bookingStatusColor(
+  BuildContext context,
+  Booking booking,
+  DateTime today,
+) {
+  if (booking.isPast(today)) return context.colors.textMuted;
   return switch (booking.status) {
-    'PENDING' => AppColors.warning,
-    'CONFIRMED' || 'CHECKED_IN' => AppColors.success,
-    'CANCELLED' => AppColors.danger,
-    _ => AppColors.textMuted,
+    'PENDING' => context.colors.warning,
+    'CONFIRMED' || 'CHECKED_IN' => context.colors.success,
+    'CANCELLED' => context.colors.danger,
+    _ => context.colors.textMuted,
   };
 }
 

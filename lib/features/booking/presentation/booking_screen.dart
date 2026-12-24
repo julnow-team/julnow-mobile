@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/network/api_exception.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/empty_view.dart';
 import '../../../core/widgets/error_view.dart';
@@ -239,7 +239,7 @@ class _BookingStepsState extends ConsumerState<_BookingSteps> {
             padding: const EdgeInsets.only(bottom: 12),
             child: Text(
               bookingErrorText(context, error),
-              style: const TextStyle(color: AppColors.danger),
+              style: TextStyle(color: context.colors.danger),
             ),
           );
     final ready = _start != null && _end != null;

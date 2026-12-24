@@ -280,5 +280,25 @@
 
   "chooseOne": "សូមជ្រើសរើស។",
 
-  "numberRange": "សូមបញ្ចូលលេខពី {min} ដល់ {max}។"
+  "numberRange": "សូមបញ្ចូលលេខពី {min} ដល់ {max}។",
+
+  "settings": "ការកំណត់",
+  "viewAccount": "មើល និងកែ Account",
+  "accountSection": "Account",
+  "personalInfo": "ព័ត៌មានផ្ទាល់ខ្លួន",
+  "preferenceSection": "ជម្រើស",
+  "currency": "រូបិយប័ណ្ណ",
+  "darkMode": "ផ្ទៃងងឹត",
+  "editProfile": "កែ Profile",
+  "location": "ទីតាំង",
+  "profileSaved": "បានរក្សាទុក",
+  "errorLocationLength": "យ៉ាងច្រើន 150 តួ",
+  "errorBioLength": "យ៉ាងច្រើន 500 តួ",
+  "deleteAccount": "លុប Account",
+  "deleteAccountTitle": "លុប Account?",
+  "deleteAccountHint": "មិនអាចយកមកវិញបានទេ។ Booking នៅដដែល ហើយម្ចាស់នៅតែឃើញឈ្មោះ ទូរស័ព្ទ និង Email របស់អ្នក។",
+  "delete": "លុប",
+  "accountDeleted": "បានលុប Account ហើយ។",
+  "errorWrongPassword": "Password មិនត្រឹមត្រូវ។",
+  "errorOwnerDelete": "ម្ចាស់មិនទាន់លុបបានទេ។ សូមទាក់ទង JulNow។"
 }

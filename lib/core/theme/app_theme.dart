@@ -1,21 +1,26 @@
 import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
+import 'app_palette.dart';
 
 class AppTheme {
   AppTheme._();
 
-  static ThemeData get dark {
+  static ThemeData get dark => _theme(Brightness.dark, AppPalette.dark);
+
+  static ThemeData get light => _theme(Brightness.light, AppPalette.light);
+
+  static ThemeData _theme(Brightness brightness, AppPalette colors) {
     final scheme =
         ColorScheme.fromSeed(
           seedColor: AppColors.primary,
-          brightness: Brightness.dark,
+          brightness: brightness,
         ).copyWith(
           primary: AppColors.primary,
           onPrimary: Colors.white,
-          surface: AppColors.surface,
-          onSurface: AppColors.textPrimary,
-          error: AppColors.danger,
+          surface: colors.surface,
+          onSurface: colors.textPrimary,
+          error: colors.danger,
         );
 
     return ThemeData(
@@ -23,10 +28,11 @@ class AppTheme {
       // Kantumruy Pro has Khmer and Latin letters
       fontFamily: 'Kantumruy Pro',
       colorScheme: scheme,
-      scaffoldBackgroundColor: AppColors.background,
-      appBarTheme: const AppBarTheme(
-        backgroundColor: AppColors.background,
-        foregroundColor: AppColors.textPrimary,
+      extensions: [colors],
+      scaffoldBackgroundColor: colors.background,
+      appBarTheme: AppBarTheme(
+        backgroundColor: colors.background,
+        foregroundColor: colors.textPrimary,
         elevation: 0,
       ),
       filledButtonTheme: FilledButtonThemeData(
@@ -41,15 +47,15 @@ class AppTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.deepPurple,
+        fillColor: colors.fill,
         border: _fieldBorder(BorderSide.none),
         enabledBorder: _fieldBorder(BorderSide.none),
         focusedBorder: _fieldBorder(
           const BorderSide(color: AppColors.primary, width: 2),
         ),
-        errorBorder: _fieldBorder(const BorderSide(color: AppColors.danger)),
+        errorBorder: _fieldBorder(BorderSide(color: colors.danger)),
         focusedErrorBorder: _fieldBorder(
-          const BorderSide(color: AppColors.danger, width: 2),
+          BorderSide(color: colors.danger, width: 2),
         ),
       ),
     );

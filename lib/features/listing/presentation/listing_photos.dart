@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import 'listing_cover.dart';
 
 // Swipeable photos at the top of the detail screen, with the "1/5" counter
@@ -42,7 +42,7 @@ class _ListingPhotosState extends State<ListingPhotos> {
                     bottom: 12,
                     child: DecoratedBox(
                       decoration: BoxDecoration(
-                        color: AppColors.background.withValues(alpha: 0.7),
+                        color: context.colors.background.withValues(alpha: 0.7),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Padding(
@@ -53,8 +53,8 @@ class _ListingPhotosState extends State<ListingPhotos> {
                         child: Text(
                           // The list can get shorter after a refresh
                           '${_index.clamp(0, urls.length - 1) + 1}/${urls.length}',
-                          style: const TextStyle(
-                            color: AppColors.textPrimary,
+                          style: TextStyle(
+                            color: context.colors.textPrimary,
                             fontSize: 13,
                           ),
                         ),

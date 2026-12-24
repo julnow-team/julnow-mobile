@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/l10n/gen/app_localizations.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../data/listing_detail.dart';
 
 String _sizeText(double sizeM2) =>
@@ -38,7 +38,7 @@ class ListingStats extends StatelessWidget {
                 constraints: const BoxConstraints(minHeight: 54),
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: AppColors.listingCard,
+                  color: context.colors.card,
                   borderRadius: BorderRadius.circular(15),
                 ),
                 child: Row(
@@ -118,7 +118,7 @@ class ListingKeyInfo extends StatelessWidget {
       margin: const EdgeInsets.only(top: 16),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: AppColors.listingCard,
+        color: context.colors.card,
         borderRadius: BorderRadius.circular(13),
       ),
       child: Column(
@@ -129,7 +129,7 @@ class ListingKeyInfo extends StatelessWidget {
             style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
           ),
           for (final (index, (icon, label, value)) in rows.indexed) ...[
-            if (index > 0) const Divider(height: 1, color: AppColors.border),
+            if (index > 0) Divider(height: 1, color: context.colors.border),
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 8),
               child: Row(

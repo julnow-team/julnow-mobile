@@ -5,6 +5,7 @@ import 'core/l10n/gen/app_localizations.dart';
 import 'core/l10n/locale_provider.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
+import 'core/theme/theme_provider.dart';
 import 'features/auth/presentation/session_provider.dart';
 
 class JulNowApp extends ConsumerWidget {
@@ -19,7 +20,7 @@ class JulNowApp extends ConsumerWidget {
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.dark,
+      theme: ref.watch(darkModeProvider) ? AppTheme.dark : AppTheme.light,
       locale: ref.watch(localeProvider),
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: AppLocalizations.localizationsDelegates,

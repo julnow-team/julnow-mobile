@@ -1489,6 +1489,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter a number from {min} to {max}.'**
   String numberRange(String min, String max);
+
+  /// Settings tab and title
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settings;
+
+  /// Under the name on Settings
+  ///
+  /// In en, this message translates to:
+  /// **'View and manage your account'**
+  String get viewAccount;
+
+  /// Section title
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get accountSection;
+
+  /// Row that opens Edit profile
+  ///
+  /// In en, this message translates to:
+  /// **'Personal information'**
+  String get personalInfo;
+
+  /// Section title
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences'**
+  String get preferenceSection;
+
+  /// Settings row
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get currency;
+
+  /// Settings switch
+  ///
+  /// In en, this message translates to:
+  /// **'Dark mode'**
+  String get darkMode;
+
+  /// Screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get editProfile;
+
+  /// Profile field
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get location;
+
+  /// After saving the profile
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get profileSaved;
+
+  /// Location too long
+  ///
+  /// In en, this message translates to:
+  /// **'150 characters at most'**
+  String get errorLocationLength;
+
+  /// Description too long
+  ///
+  /// In en, this message translates to:
+  /// **'500 characters at most'**
+  String get errorBioLength;
+
+  /// Settings row
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get deleteAccount;
+
+  /// Confirm title
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account?'**
+  String get deleteAccountTitle;
+
+  /// Confirm text
+  ///
+  /// In en, this message translates to:
+  /// **'This can\'t be undone. Your bookings stay, and owners still see your name, phone and email.'**
+  String get deleteAccountHint;
+
+  /// Confirm button
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// After delete
+  ///
+  /// In en, this message translates to:
+  /// **'Your account is deleted.'**
+  String get accountDeleted;
+
+  /// API code PASSWORD_INVALID
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong password.'**
+  String get errorWrongPassword;
+
+  /// API code OWNER_DELETE_NOT_ALLOWED
+  ///
+  /// In en, this message translates to:
+  /// **'Owners can\'t delete yet. Contact JulNow.'**
+  String get errorOwnerDelete;
 }
 
 class _AppLocalizationsDelegate

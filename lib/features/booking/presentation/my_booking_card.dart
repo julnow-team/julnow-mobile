@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/l10n/gen/app_localizations.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../data/booking.dart';
 import '../data/booking_dates.dart';
 import 'booking_text.dart';
@@ -25,7 +25,7 @@ class MyBookingCard extends StatelessWidget {
     final t = AppLocalizations.of(context);
 
     return Material(
-      color: AppColors.listingCard,
+      color: context.colors.card,
       borderRadius: BorderRadius.circular(26),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -52,10 +52,10 @@ class MyBookingCard extends StatelessWidget {
                   const SizedBox(width: 8),
                   Text(
                     centsText(booking.price.total),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
-                      color: AppColors.price,
+                      color: context.colors.price,
                     ),
                   ),
                 ],
@@ -83,7 +83,7 @@ class MyBookingCard extends StatelessWidget {
                     child: Text(
                       bookingStatusText(t, booking, today),
                       style: boldStyle.copyWith(
-                        color: bookingStatusColor(booking, today),
+                        color: bookingStatusColor(context, booking, today),
                       ),
                     ),
                   ),
@@ -93,15 +93,15 @@ class MyBookingCard extends StatelessWidget {
                       vertical: 6,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.surface,
+                      color: context.colors.surface,
                       borderRadius: BorderRadius.circular(14),
                     ),
                     child: Text(
                       t.viewDetail,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
-                        color: AppColors.price,
+                        color: context.colors.price,
                       ),
                     ),
                   ),

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/l10n/gen/app_localizations.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../data/booking_dates.dart';
 import 'booking_widgets.dart';
 
@@ -165,7 +165,7 @@ class _DateStepState extends State<DateStep> {
           ),
           if (maxGuests != null) ...[
             const SizedBox(height: 4),
-            Text(t.maxGuestsNote(maxGuests), style: mutedStyle),
+            Text(t.maxGuestsNote(maxGuests), style: mutedStyle(context)),
           ],
         ],
       ),
@@ -191,11 +191,11 @@ class _DateBox extends StatelessWidget {
     final value = date;
 
     return Material(
-      color: AppColors.surface,
+      color: context.colors.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(11),
         side: selected
-            ? const BorderSide(color: AppColors.warning)
+            ? BorderSide(color: context.colors.warning)
             : BorderSide.none,
       ),
       child: InkWell(
@@ -214,7 +214,7 @@ class _DateBox extends StatelessWidget {
                     Text(label, style: boldStyle),
                     Text(
                       value == null ? '—' : showDate(value),
-                      style: mutedStyle,
+                      style: mutedStyle(context),
                     ),
                   ],
                 ),

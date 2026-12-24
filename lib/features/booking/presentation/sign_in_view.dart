@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/gen/app_localizations.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../auth/presentation/auth_widgets.dart';
 
@@ -18,21 +18,21 @@ class SignInView extends StatelessWidget {
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(32),
         child: Container(
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             gradient: RadialGradient(
-              colors: [AppColors.deepPurple, AppColors.background],
+              colors: [context.colors.fill, context.colors.background],
             ),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const CircleAvatar(
+              CircleAvatar(
                 radius: 48,
-                backgroundColor: AppColors.surface,
+                backgroundColor: context.colors.surface,
                 child: Icon(
                   Icons.calendar_month_outlined,
                   size: 40,
-                  color: AppColors.primaryLight,
+                  color: context.colors.accent,
                 ),
               ),
               const SizedBox(height: 24),
@@ -67,7 +67,7 @@ class SignInView extends StatelessWidget {
                   TextButton(
                     onPressed: () => context.push<AuthResult>('/register'),
                     style: TextButton.styleFrom(
-                      foregroundColor: AppColors.primaryLight,
+                      foregroundColor: context.colors.accent,
                     ),
                     child: Text(t.register),
                   ),

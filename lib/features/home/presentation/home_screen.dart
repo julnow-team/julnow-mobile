@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/gen/app_localizations.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../../core/widgets/language_button.dart';
 import '../../auth/presentation/session_provider.dart';
 import '../../category/presentation/categories_provider.dart';
@@ -56,16 +56,15 @@ class HomeScreen extends ConsumerWidget {
             : null,
         title: Text(t.appTitle),
         actions: [
-          // Log out moves to Settings later (W12)
-          TextButton(
-            onPressed: loggedIn
-                ? () => ref.read(sessionProvider.notifier).signOut()
-                : () => context.push('/login'),
-            style: TextButton.styleFrom(
-              foregroundColor: AppColors.primaryLight,
+          // Log out is in Settings
+          if (!loggedIn)
+            TextButton(
+              onPressed: () => context.push('/login'),
+              style: TextButton.styleFrom(
+                foregroundColor: context.colors.accent,
+              ),
+              child: Text(t.logIn),
             ),
-            child: Text(loggedIn ? t.logOut : t.logIn),
-          ),
           const LanguageButton(),
         ],
       ),
@@ -82,8 +81,8 @@ class HomeScreen extends ConsumerWidget {
                   const SizedBox(height: 12),
                   Text(
                     t.categoriesTitle,
-                    style: const TextStyle(
-                      color: AppColors.textPrimary,
+                    style: TextStyle(
+                      color: context.colors.textPrimary,
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
                     ),
