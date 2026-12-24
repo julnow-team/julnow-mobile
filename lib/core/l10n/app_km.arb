@@ -248,6 +248,32 @@
 
   "saveFirst": "សូមរក្សាទុកជាមុន។",
 
+  "addPhoto": "បន្ថែមរូបភាព",
+
+  "photoLimitHint": "ដាក់បានដល់ 10 រូប",
+
+  "photoCover": "រូបគម្រប",
+
+  "photoSetCover": "ធ្វើជារូបគម្រប",
+
+  "photoDelete": "លុបរូប",
+
+  "deletePhotoTitle": "លុបរូបនេះ?",
+
+  "photoTooLarge": "រូបធំពេក។ មិនលើស 10 MB។",
+
+  "photoWrongType": "ប្រើបានតែរូប JPEG ឬ PNG។",
+
+  "photoTooMany": "ដាក់បានតែ 10 រូប។",
+
+  "photoBroken": "មិនអាចអានរូបនេះបានទេ។",
+
+  "photoPickFailed": "មិនអាចបើករូបភាពបានទេ។",
+
+  "photosNotUploaded": "បានផ្ញើ តែរូបខ្លះមិនទាន់ upload។ សូមសាកម្ដងទៀត។",
+
+  "done": "រួចរាល់",
+
   "listingSent": "បានផ្ញើ។ កំពុងរង់ចាំពិនិត្យ។",
 
   "listingSaved": "បានរក្សាទុក។",

@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:julnow_mobile/app.dart';
 import 'package:julnow_mobile/core/l10n/locale_provider.dart';
@@ -152,6 +153,7 @@ Future<void> pumpOwner(
   WidgetTester tester,
   FakeApi api, {
   String language = 'en',
+  List<Override> overrides = const [],
 }) async {
   tester.view.physicalSize = const Size(440, 3200);
   tester.view.devicePixelRatio = 1;
@@ -168,6 +170,7 @@ Future<void> pumpOwner(
       prefsProvider.overrideWithValue(prefs),
       dioProvider.overrideWithValue(Dio()..httpClientAdapter = api),
       tokenStorageProvider.overrideWithValue(FakeTokenStorage(owner)),
+      ...overrides,
     ],
     retry: (retryCount, error) => null,
   );

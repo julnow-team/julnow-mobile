@@ -693,6 +693,46 @@ class AppLocalizationsKm extends AppLocalizations {
   String get saveFirst => 'សូមរក្សាទុកជាមុន។';
 
   @override
+  String get addPhoto => 'បន្ថែមរូបភាព';
+
+  @override
+  String get photoLimitHint => 'ដាក់បានដល់ 10 រូប';
+
+  @override
+  String get photoCover => 'រូបគម្រប';
+
+  @override
+  String get photoSetCover => 'ធ្វើជារូបគម្រប';
+
+  @override
+  String get photoDelete => 'លុបរូប';
+
+  @override
+  String get deletePhotoTitle => 'លុបរូបនេះ?';
+
+  @override
+  String get photoTooLarge => 'រូបធំពេក។ មិនលើស 10 MB។';
+
+  @override
+  String get photoWrongType => 'ប្រើបានតែរូប JPEG ឬ PNG។';
+
+  @override
+  String get photoTooMany => 'ដាក់បានតែ 10 រូប។';
+
+  @override
+  String get photoBroken => 'មិនអាចអានរូបនេះបានទេ។';
+
+  @override
+  String get photoPickFailed => 'មិនអាចបើករូបភាពបានទេ។';
+
+  @override
+  String get photosNotUploaded =>
+      'បានផ្ញើ តែរូបខ្លះមិនទាន់ upload។ សូមសាកម្ដងទៀត។';
+
+  @override
+  String get done => 'រួចរាល់';
+
+  @override
   String get listingSent => 'បានផ្ញើ។ កំពុងរង់ចាំពិនិត្យ។';
 
   @override

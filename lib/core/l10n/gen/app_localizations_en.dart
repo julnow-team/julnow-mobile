@@ -743,6 +743,46 @@ class AppLocalizationsEn extends AppLocalizations {
   String get saveFirst => 'Save your changes first.';
 
   @override
+  String get addPhoto => 'Add photo';
+
+  @override
+  String get photoLimitHint => 'Upload up to 10 photos';
+
+  @override
+  String get photoCover => 'Cover';
+
+  @override
+  String get photoSetCover => 'Use as cover';
+
+  @override
+  String get photoDelete => 'Delete photo';
+
+  @override
+  String get deletePhotoTitle => 'Delete this photo?';
+
+  @override
+  String get photoTooLarge => 'Photo is too large. 10 MB at most.';
+
+  @override
+  String get photoWrongType => 'Use a JPEG or PNG photo.';
+
+  @override
+  String get photoTooMany => 'At most 10 photos.';
+
+  @override
+  String get photoBroken => 'This photo can\'t be read.';
+
+  @override
+  String get photoPickFailed => 'Can\'t open your photos.';
+
+  @override
+  String get photosNotUploaded =>
+      'Listing sent, but some photos did not upload. Try them again now.';
+
+  @override
+  String get done => 'Done';
+
+  @override
   String get listingSent => 'Sent. Waiting for review.';
 
   @override
