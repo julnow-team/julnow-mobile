@@ -11,6 +11,7 @@ import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../booking/presentation/book_now_bar.dart';
 import '../../category/presentation/categories_provider.dart';
+import '../../wishlist/presentation/heart_button.dart';
 import '../data/listing_detail.dart';
 import 'listing_info.dart';
 import 'listing_photos.dart';
@@ -88,6 +89,7 @@ class _Detail extends ConsumerWidget {
     final description = listing.description;
 
     return _TopBar(
+      action: HeartButton(listingId: listing.id),
       child: ListView(
         padding: EdgeInsets.only(
           bottom: 24 + MediaQuery.paddingOf(context).bottom,
@@ -192,10 +194,11 @@ class _Detail extends ConsumerWidget {
   }
 }
 
-// The back button floats on the photos, a solid bar comes once they scroll away
+// Back and heart float on the photos, a solid bar comes once they scroll away
 class _TopBar extends StatefulWidget {
-  const _TopBar({required this.child});
+  const _TopBar({required this.action, required this.child});
 
+  final Widget action; // top right
   final Widget child;
 
   @override
@@ -242,6 +245,16 @@ class _TopBarState extends State<_TopBar> {
                   context.colors.background.withValues(alpha: 0.7),
                 ),
               ),
+            ),
+          ),
+        ),
+        Positioned(
+          top: 0,
+          right: 0,
+          child: SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: widget.action,
             ),
           ),
         ),

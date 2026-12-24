@@ -1681,6 +1681,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Owners can\'t delete yet. Contact JulNow.'**
   String get errorOwnerDelete;
+
+  /// Title of the Favorite tab
+  ///
+  /// In en, this message translates to:
+  /// **'Favorite'**
+  String get savedTitle;
+
+  /// Favorite tab as a guest
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to see your wishlist'**
+  String get signInWishlistTitle;
+
+  /// Under the title
+  ///
+  /// In en, this message translates to:
+  /// **'Save the places you love and find them here anytime.'**
+  String get signInWishlistHint;
+
+  /// Empty Favorite list
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing saved yet.'**
+  String get wishlistEmpty;
+
+  /// Tooltip of the empty heart
+  ///
+  /// In en, this message translates to:
+  /// **'Save to Favorite'**
+  String get wishlistAdd;
+
+  /// Tooltip of the full heart
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from Favorite'**
+  String get wishlistRemove;
 }
 
 class _AppLocalizationsDelegate

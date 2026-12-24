@@ -326,5 +326,12 @@
   "delete": "លុប",
   "accountDeleted": "បានលុប Account ហើយ។",
   "errorWrongPassword": "Password មិនត្រឹមត្រូវ។",
-  "errorOwnerDelete": "ម្ចាស់មិនទាន់លុបបានទេ។ សូមទាក់ទង JulNow។"
+  "errorOwnerDelete": "ម្ចាស់មិនទាន់លុបបានទេ។ សូមទាក់ទង JulNow។",
+
+  "savedTitle": "ចូលចិត្ត",
+  "signInWishlistTitle": "ចូលគណនីដើម្បីមើល Wishlist",
+  "signInWishlistHint": "រក្សាទុកកន្លែងដែលអ្នកចូលចិត្ត ហើយមើលនៅទីនេះ។",
+  "wishlistEmpty": "មិនទាន់មានអ្វីរក្សាទុកទេ។",
+  "wishlistAdd": "រក្សាទុក",
+  "wishlistRemove": "ដកចេញ"
 }

@@ -29,6 +29,7 @@ class MyPropertyCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           ListingCard(
+            showHeart: false,
             listing: item.listing,
             badge: _StatusBadge(status: item.status),
           ),

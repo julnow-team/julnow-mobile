@@ -6,9 +6,18 @@ import '../../../core/theme/app_palette.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../auth/presentation/auth_widgets.dart';
 
-// What a guest sees instead of bookings
+// What a guest sees instead of bookings, or of another tab when given texts
 class SignInView extends StatelessWidget {
-  const SignInView({super.key});
+  const SignInView({
+    super.key,
+    this.icon = Icons.calendar_month_outlined,
+    this.title,
+    this.hint,
+  });
+
+  final IconData icon;
+  final String? title;
+  final String? hint;
 
   @override
   Widget build(BuildContext context) {
@@ -29,15 +38,11 @@ class SignInView extends StatelessWidget {
               CircleAvatar(
                 radius: 48,
                 backgroundColor: context.colors.surface,
-                child: Icon(
-                  Icons.calendar_month_outlined,
-                  size: 40,
-                  color: context.colors.accent,
-                ),
+                child: Icon(icon, size: 40, color: context.colors.accent),
               ),
               const SizedBox(height: 24),
               Text(
-                t.signInBookingTitle,
+                title ?? t.signInBookingTitle,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontSize: 20,
@@ -46,7 +51,7 @@ class SignInView extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               Text(
-                t.signInBookingHint,
+                hint ?? t.signInBookingHint,
                 textAlign: TextAlign.center,
                 style: const TextStyle(fontSize: 14),
               ),

@@ -18,6 +18,7 @@ import '../../features/owner/presentation/my_properties_screen.dart';
 import '../../features/owner/presentation/owner_mode_provider.dart';
 import '../../features/profile/presentation/edit_profile_screen.dart';
 import '../../features/profile/presentation/settings_screen.dart';
+import '../../features/wishlist/presentation/saved_screen.dart';
 import '../l10n/locale_provider.dart';
 import '../widgets/app_bottom_nav.dart';
 
@@ -51,6 +52,14 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: '/',
                 builder: (context, state) => const HomeScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/saved',
+                builder: (context, state) => const SavedScreen(),
               ),
             ],
           ),
