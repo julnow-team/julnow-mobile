@@ -88,6 +88,15 @@ class FakeApi implements HttpClientAdapter {
       } else {
         body = {'accessToken': owner};
       }
+    } else if (path == '/api/subscriptions/me') {
+      body = {
+        'planCode': 'PRO',
+        'status': 'ACTIVE',
+        'endsAt': '2099-01-01T00:00:00Z',
+        'listingLimit': 10,
+      };
+    } else if (options.queryParameters['size'] == 1) {
+      body = {'totalItems': 1};
     } else if (path == '/api/listings/mine') {
       final page = options.queryParameters['page'] as int;
       final filter = options.queryParameters['status'];

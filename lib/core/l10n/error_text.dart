@@ -14,6 +14,7 @@ String errorText(BuildContext context, Object error) {
     'FORBIDDEN' => t.errorForbidden,
     'NOT_FOUND' => t.errorNotFound,
     'INTERNAL_ERROR' || 'SERVICE_UNAVAILABLE' => t.errorServer,
+    'AUTH_SERVICE_UNAVAILABLE' => t.errorTryLater,
     _ => t.errorUnknown,
   };
 }

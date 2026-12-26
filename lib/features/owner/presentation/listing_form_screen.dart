@@ -535,6 +535,8 @@ class _ListingFormState extends ConsumerState<_ListingForm> {
       'VALIDATION_FAILED' => t.listingInvalid,
       'LISTING_NOT_FOUND' => t.listingNotFound,
       'STATUS_INVALID' => t.listingStatusInvalid,
+      'PLAN_REQUIRED' => t.errorPlanRequired,
+      'LISTING_LIMIT' => t.errorListingLimit,
       _ => errorText(context, error),
     };
   }
@@ -677,6 +679,9 @@ class _ListingFormState extends ConsumerState<_ListingForm> {
     // "Please log in again" is old news once the user is back
     final loggedIn = ref.watch(loggedInProvider);
     var error = _error;
+    final needsPlan =
+        error is ApiException &&
+        (error.code == 'PLAN_REQUIRED' || error.code == 'LISTING_LIMIT');
     if (loggedIn && error is ApiException && error.code == 'UNAUTHORIZED') {
       error = null;
     }
@@ -845,6 +850,13 @@ class _ListingFormState extends ConsumerState<_ListingForm> {
               wrong ? t.checkFields : _errorMessage(error!),
               textAlign: TextAlign.center,
               style: TextStyle(color: context.colors.danger),
+            ),
+            const SizedBox(height: 8),
+          ],
+          if (needsPlan && !wrong) ...[
+            OutlinedButton(
+              onPressed: () => context.push('/plans'),
+              child: Text(t.seePlans),
             ),
             const SizedBox(height: 8),
           ],

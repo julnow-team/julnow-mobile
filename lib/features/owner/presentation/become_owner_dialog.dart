@@ -10,7 +10,9 @@ import '../../auth/presentation/session_provider.dart';
 
 // Confirm step of the upgrade to owner. Closes with true when it worked.
 class BecomeOwnerDialog extends ConsumerStatefulWidget {
-  const BecomeOwnerDialog({super.key});
+  const BecomeOwnerDialog({super.key, this.hint});
+
+  final String? hint; // says what comes next, when a paid plan was picked
 
   @override
   ConsumerState<BecomeOwnerDialog> createState() => _BecomeOwnerDialogState();
@@ -60,7 +62,7 @@ class _BecomeOwnerDialogState extends ConsumerState<BecomeOwnerDialog> {
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(t.becomeOwnerHint),
+            Text(widget.hint ?? t.becomeOwnerHint),
             if (_error != null) ...[
               const SizedBox(height: 12),
               Text(

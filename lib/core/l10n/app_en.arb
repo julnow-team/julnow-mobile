@@ -777,5 +777,191 @@
   "@wishlistAdd": { "description": "Tooltip of the empty heart" },
 
   "wishlistRemove": "Remove from Favorite",
-  "@wishlistRemove": { "description": "Tooltip of the full heart" }
+  "@wishlistRemove": { "description": "Tooltip of the full heart" },
+
+  "upgradeToBusiness": "Upgrade to Business",
+  "@upgradeToBusiness": { "description": "Settings button" },
+
+  "paymentMethods": "Payment methods",
+  "@paymentMethods": { "description": "Settings row and screen title" },
+
+  "plansTitle": "Plans",
+  "@plansTitle": { "description": "Screen title" },
+
+  "signInPlansTitle": "Sign in to see the plans",
+  "@signInPlansTitle": { "description": "Plans as a guest" },
+
+  "signInPlansHint": "Publish your places and vehicles on JulNow.",
+  "@signInPlansHint": { "description": "Under the title" },
+
+  "trialLength": "{days} days",
+  "@trialLength": { "description": "After the trial price", "placeholders": { "days": { "type": "int" } } },
+
+  "planListings": "Up to {count} active listings",
+  "@planListings": { "description": "Plan feature", "placeholders": { "count": { "type": "int" } } },
+
+  "planTrialFree": "{days}-day free trial",
+  "@planTrialFree": { "description": "Only on the Trial card", "placeholders": { "days": { "type": "int" } } },
+
+  "planNoCardNeeded": "No card needed to start",
+  "@planNoCardNeeded": { "description": "Trial feature" },
+
+  "planTrialThenStarter": "If you save a card, Starter is charged to the default card when the trial ends.",
+  "@planTrialThenStarter": { "description": "Trial feature" },
+
+  "planTenantPaidHint": "For Starter or Pro you first become an owner and the free trial starts. Then you pay. The trial days left are kept.",
+  "@planTenantPaidHint": { "description": "On top of the plans, tenant" },
+
+  "planDaysKept": "The trial days that are left are kept.",
+  "@planDaysKept": { "description": "Plans and checkout" },
+
+  "planNoChange": "You have a paid plan. It can't be changed now.",
+  "@planNoChange": { "description": "On top of the plans" },
+
+  "currentPlan": "Current plan",
+  "@currentPlan": { "description": "Badge" },
+
+  "recommended": "Recommended",
+  "@recommended": { "description": "Badge of Pro" },
+
+  "startTrial": "Start free trial",
+  "@startTrial": { "description": "Button of the Trial card" },
+
+  "choosePlan": "Choose plan",
+  "@choosePlan": { "description": "Button of Starter and Pro" },
+
+  "becomeOwnerPayHint": "Your free trial starts now. Then you pay for {plan}. The trial days left are kept.",
+  "@becomeOwnerPayHint": { "description": "Confirm dialog before paying", "placeholders": { "plan": { "type": "String" } } },
+
+  "planTrialRunning": "Free trial",
+  "@planTrialRunning": { "description": "Status badge" },
+
+  "planActive": "Active",
+  "@planActive": { "description": "Status badge" },
+
+  "planCancelled": "Cancelled",
+  "@planCancelled": { "description": "Status badge" },
+
+  "planEnded": "Ended",
+  "@planEnded": { "description": "Status badge" },
+
+  "daysLeft": "{count, plural, =1{1 day left} other{{count} days left}}",
+  "@daysLeft": { "description": "Status card", "placeholders": { "count": { "type": "int" } } },
+
+  "listingsUsed": "Listings used: {used} / {limit}",
+  "@listingsUsed": { "description": "Status card", "placeholders": { "used": { "type": "int" }, "limit": { "type": "int" } } },
+
+  "planEndsOn": "Ends {date}",
+  "@planEndsOn": { "description": "Status card", "placeholders": { "date": { "type": "String" } } },
+
+  "seePlans": "See plans",
+  "@seePlans": { "description": "Button to the plans" },
+
+  "noRunningPlan": "No running plan. Choose a plan to publish listings.",
+  "@noRunningPlan": { "description": "Status card" },
+
+  "limitReached": "You reached your listing limit.",
+  "@limitReached": { "description": "Status card" },
+
+  "errorPlanRequired": "You need a running plan to publish. Choose a plan.",
+  "@errorPlanRequired": { "description": "API code PLAN_REQUIRED" },
+
+  "errorListingLimit": "Your plan's listing limit is reached.",
+  "@errorListingLimit": { "description": "API code LISTING_LIMIT" },
+
+  "errorTryLater": "We can't check your plan now. Try again later.",
+  "@errorTryLater": { "description": "API code AUTH_SERVICE_UNAVAILABLE" },
+
+  "testMode": "Test mode",
+  "@testMode": { "description": "Note on payment screens" },
+
+  "testModeHint": "Test cards only, no real money.\n4242 4242 4242 4242: works\n4000 0000 0000 0002: declined\n4000 0000 0000 9995: not enough money",
+  "@testModeHint": { "description": "Under Test mode" },
+
+  "noCards": "No saved cards.",
+  "@noCards": { "description": "Empty card list" },
+
+  "defaultCard": "Default",
+  "@defaultCard": { "description": "Under a card" },
+
+  "setDefault": "Set as default",
+  "@setDefault": { "description": "Card menu" },
+
+  "cardOptions": "Card options",
+  "@cardOptions": { "description": "Menu tooltip" },
+
+  "deleteCardTitle": "Delete this card?",
+  "@deleteCardTitle": { "description": "Confirm title" },
+
+  "cardDetail": "Card details",
+  "@cardDetail": { "description": "Form title" },
+
+  "cardNumber": "Card number",
+  "@cardNumber": { "description": "Form field" },
+
+  "cardExpiry": "Expiry (MM/YY)",
+  "@cardExpiry": { "description": "Form field" },
+
+  "cardCvv": "CVV",
+  "@cardCvv": { "description": "Form field" },
+
+  "cardChargeHint": "Adding a card charges nothing now. When a free trial ends, the default card is charged for Starter.",
+  "@cardChargeHint": { "description": "Under the card form" },
+
+  "addCard": "Add card",
+  "@addCard": { "description": "Button" },
+
+  "cardSaved": "Card saved",
+  "@cardSaved": { "description": "After adding" },
+
+  "errorCardNumber": "Enter the 16 digits of the card",
+  "@errorCardNumber": { "description": "Wrong card number" },
+
+  "errorCardExpiryFormat": "Use MM/YY",
+  "@errorCardExpiryFormat": { "description": "Wrong expiry" },
+
+  "errorCardCvv": "Enter 3 digits",
+  "@errorCardCvv": { "description": "Wrong CVV" },
+
+  "errorTestCardOnly": "Only the test cards work here.",
+  "@errorTestCardOnly": { "description": "API code TEST_CARD_ONLY" },
+
+  "errorCardExpired": "This card is expired.",
+  "@errorCardExpired": { "description": "API code CARD_EXPIRED" },
+
+  "errorCardExists": "You already saved this card.",
+  "@errorCardExists": { "description": "API code PAYMENT_METHOD_EXISTS" },
+
+  "errorCardLimit": "You can save 5 cards at most.",
+  "@errorCardLimit": { "description": "API code PAYMENT_METHOD_LIMIT" },
+
+  "errorCardGone": "This card is gone. Pick another one.",
+  "@errorCardGone": { "description": "API code PAYMENT_METHOD_NOT_FOUND" },
+
+  "checkoutTitle": "Confirm & Pay",
+  "@checkoutTitle": { "description": "Screen title and button" },
+
+  "checkoutPeriod": "Period",
+  "@checkoutPeriod": { "description": "Invoice line" },
+
+  "addOrChangeCard": "Add or manage cards",
+  "@addOrChangeCard": { "description": "Link under the cards" },
+
+  "errorCardDeclined": "The card was declined. Try again or use another card.",
+  "@errorCardDeclined": { "description": "API code CARD_DECLINED" },
+
+  "errorInsufficientFunds": "Not enough money on the card. Try again or use another card.",
+  "@errorInsufficientFunds": { "description": "API code INSUFFICIENT_FUNDS" },
+
+  "errorInvoiceChanged": "The invoice changed. Check it and try again.",
+  "@errorInvoiceChanged": { "description": "API code INVOICE_NOT_PAYABLE" },
+
+  "errorAlreadySubscribed": "You already have a paid plan. It can't be changed now.",
+  "@errorAlreadySubscribed": { "description": "API code ALREADY_SUBSCRIBED" },
+
+  "paymentDone": "Payment successful",
+  "@paymentDone": { "description": "Result title" },
+
+  "paymentDoneHint": "{plan} is active until {date}.",
+  "@paymentDoneHint": { "description": "Result text", "placeholders": { "plan": { "type": "String" }, "date": { "type": "String" } } }
 }
