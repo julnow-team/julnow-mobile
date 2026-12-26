@@ -59,12 +59,14 @@ class Subscription {
   // The plan that is not paid. After a trial that is Starter
   String get unpaidPlanCode => planCode == 'TRIAL' ? 'STARTER' : planCode;
 
-  // A late owner can't pay for a lower plan
+  // A lower plan can't be paid while the old one is still online
   bool canPay(Plan plan) =>
-      canChoosePlan && !(late && plan.listingLimit < listingLimit);
+      canChoosePlan && !(running && plan.listingLimit < listingLimit);
 
-  // A running paid plan can't be changed
-  bool get canChoosePlan => !(status == 'ACTIVE' && running);
+  bool get periodOver => !endsAt.isAfter(DateTime.now());
+
+  // A paid plan can't be changed before its period is over
+  bool get canChoosePlan => !(status == 'ACTIVE' && running && !periodOver);
 
   // A part of a day counts as a day
   int daysLeft(DateTime now) {

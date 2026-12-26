@@ -69,7 +69,7 @@ class PlanStatusCard extends ConsumerWidget {
       features: [
         if (plan.running) ...[
           t.listingsUsed(count, plan.listingLimit),
-          if (!plan.late)
+          if (!plan.periodOver)
             plan.renews ? t.planRenewsOn(endDate) : t.planEndsOn(endDate),
         ],
       ],

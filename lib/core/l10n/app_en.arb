@@ -857,7 +857,7 @@
   "planLate": "Payment late",
   "@planLate": { "description": "Status badge" },
 
-  "planLateHint": "The payment failed. Pay before {date}, or your listings are paused.",
+  "planLateHint": "Your plan is not paid. Pay before {date}, or your listings are paused.",
   "@planLateHint": { "description": "Late banner on the status card", "placeholders": { "date": { "type": "String" } } },
 
   "payNow": "Pay now",

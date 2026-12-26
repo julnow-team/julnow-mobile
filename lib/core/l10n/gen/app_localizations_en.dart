@@ -1018,7 +1018,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String planLateHint(String date) {
-    return 'The payment failed. Pay before $date, or your listings are paused.';
+    return 'Your plan is not paid. Pay before $date, or your listings are paused.';
   }
 
   @override

@@ -1877,7 +1877,7 @@ abstract class AppLocalizations {
   /// Late banner on the status card
   ///
   /// In en, this message translates to:
-  /// **'The payment failed. Pay before {date}, or your listings are paused.'**
+  /// **'Your plan is not paid. Pay before {date}, or your listings are paused.'**
   String planLateHint(String date);
 
   /// Button of a late plan

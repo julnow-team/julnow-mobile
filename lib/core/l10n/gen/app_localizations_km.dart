@@ -962,7 +962,7 @@ class AppLocalizationsKm extends AppLocalizations {
 
   @override
   String planLateHint(String date) {
-    return 'បង់ប្រាក់មិនបានជោគជ័យ។ សូមបង់មុន $date បើមិនដូច្នេះ ការបង្ហោះនឹងត្រូវផ្អាក។';
+    return 'Plan មិនទាន់បានបង់ប្រាក់ទេ។ សូមបង់មុន $date បើមិនដូច្នេះ ការបង្ហោះនឹងត្រូវផ្អាក។';
   }
 
   @override
