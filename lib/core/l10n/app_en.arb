@@ -851,6 +851,42 @@
   "planEndsOn": "Ends {date}",
   "@planEndsOn": { "description": "Status card", "placeholders": { "date": { "type": "String" } } },
 
+  "planRenewsOn": "Renews {date}",
+  "@planRenewsOn": { "description": "Status card, a paid plan", "placeholders": { "date": { "type": "String" } } },
+
+  "planLate": "Payment late",
+  "@planLate": { "description": "Status badge" },
+
+  "planLateHint": "The payment failed. Pay before {date}, or your listings are paused.",
+  "@planLateHint": { "description": "Late banner on the status card", "placeholders": { "date": { "type": "String" } } },
+
+  "payNow": "Pay now",
+  "@payNow": { "description": "Button of a late plan" },
+
+  "planCancelledHint": "Cancelled. The plan stays until {date} and is not renewed.",
+  "@planCancelledHint": { "description": "Status card", "placeholders": { "date": { "type": "String" } } },
+
+  "cancelPlan": "Cancel plan",
+  "@cancelPlan": { "description": "Status card and confirm dialog" },
+
+  "resumePlan": "Keep renewing",
+  "@resumePlan": { "description": "Takes the cancel back" },
+
+  "cancelPlanTitle": "Cancel this plan?",
+  "@cancelPlanTitle": { "description": "Confirm dialog" },
+
+  "cancelPlanHint": "You keep the plan until {date}. Then your listings are paused. No card is charged.",
+  "@cancelPlanHint": { "description": "Confirm dialog", "placeholders": { "date": { "type": "String" } } },
+
+  "keepPlan": "Keep plan",
+  "@keepPlan": { "description": "Confirm dialog, no" },
+
+  "errorPlanTooLow": "Your plan is late. Pay for the same plan or a higher one.",
+  "@errorPlanTooLow": { "description": "API code PLAN_TOO_LOW" },
+
+  "errorPlanNotRunning": "This plan is not running, so it can't be changed.",
+  "@errorPlanNotRunning": { "description": "API code SUBSCRIPTION_NOT_RUNNING" },
+
   "seePlans": "See plans",
   "@seePlans": { "description": "Button to the plans" },
 
@@ -902,7 +938,7 @@
   "cardCvv": "CVV",
   "@cardCvv": { "description": "Form field" },
 
-  "cardChargeHint": "Adding a card charges nothing now. When a free trial ends, the default card is charged for Starter.",
+  "cardChargeHint": "Adding a card does not charge it. The default card is charged when your trial or paid period ends.",
   "@cardChargeHint": { "description": "Under the card form" },
 
   "addCard": "Add card",

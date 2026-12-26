@@ -14,6 +14,8 @@ String planErrorText(BuildContext context, Object error) {
     'INSUFFICIENT_FUNDS' => t.errorInsufficientFunds,
     'INVOICE_NOT_PAYABLE' => t.errorInvoiceChanged,
     'ALREADY_SUBSCRIBED' => t.errorAlreadySubscribed,
+    'PLAN_TOO_LOW' => t.errorPlanTooLow,
+    'SUBSCRIPTION_NOT_RUNNING' => t.errorPlanNotRunning,
     'TEST_CARD_ONLY' => t.errorTestCardOnly,
     'CARD_EXPIRED' => t.errorCardExpired,
     'PAYMENT_METHOD_EXISTS' => t.errorCardExists,

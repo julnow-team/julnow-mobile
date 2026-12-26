@@ -131,7 +131,7 @@ class _Plans extends ConsumerWidget {
         style: FilledButton.styleFrom(minimumSize: const Size(80, 40)),
         child: Text(t.startTrial),
       );
-    } else if (!trial && (current?.canChoosePlan ?? true)) {
+    } else if (!trial && (current?.canPay(plan) ?? true)) {
       action = FilledButton(
         onPressed: () => start(plan),
         style: FilledButton.styleFrom(minimumSize: const Size(80, 40)),

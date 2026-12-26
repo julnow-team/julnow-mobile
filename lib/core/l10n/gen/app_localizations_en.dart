@@ -1009,6 +1009,52 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String planRenewsOn(String date) {
+    return 'Renews $date';
+  }
+
+  @override
+  String get planLate => 'Payment late';
+
+  @override
+  String planLateHint(String date) {
+    return 'The payment failed. Pay before $date, or your listings are paused.';
+  }
+
+  @override
+  String get payNow => 'Pay now';
+
+  @override
+  String planCancelledHint(String date) {
+    return 'Cancelled. The plan stays until $date and is not renewed.';
+  }
+
+  @override
+  String get cancelPlan => 'Cancel plan';
+
+  @override
+  String get resumePlan => 'Keep renewing';
+
+  @override
+  String get cancelPlanTitle => 'Cancel this plan?';
+
+  @override
+  String cancelPlanHint(String date) {
+    return 'You keep the plan until $date. Then your listings are paused. No card is charged.';
+  }
+
+  @override
+  String get keepPlan => 'Keep plan';
+
+  @override
+  String get errorPlanTooLow =>
+      'Your plan is late. Pay for the same plan or a higher one.';
+
+  @override
+  String get errorPlanNotRunning =>
+      'This plan is not running, so it can\'t be changed.';
+
+  @override
   String get seePlans => 'See plans';
 
   @override
@@ -1064,7 +1110,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cardChargeHint =>
-      'Adding a card charges nothing now. When a free trial ends, the default card is charged for Starter.';
+      'Adding a card does not charge it. The default card is charged when your trial or paid period ends.';
 
   @override
   String get addCard => 'Add card';
