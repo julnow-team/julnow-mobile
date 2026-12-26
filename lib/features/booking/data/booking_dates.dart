@@ -32,3 +32,9 @@ String apiDate(DateTime date) =>
 // dd-mm-yyyy on screen
 String showDate(DateTime date) =>
     '${_two(date.day)}-${_two(date.month)}-${date.year}';
+
+// The same with the time in Phnom Penh
+String showDateTime(DateTime time) {
+  final local = time.toUtc().add(const Duration(hours: 7));
+  return '${showDate(local)} ${_two(local.hour)}:${_two(local.minute)}';
+}

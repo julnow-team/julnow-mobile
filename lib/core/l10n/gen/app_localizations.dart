@@ -1862,6 +1862,78 @@ abstract class AppLocalizations {
   /// **'Ends {date}'**
   String planEndsOn(String date);
 
+  /// Status card, a paid plan
+  ///
+  /// In en, this message translates to:
+  /// **'Renews {date}'**
+  String planRenewsOn(String date);
+
+  /// Status badge
+  ///
+  /// In en, this message translates to:
+  /// **'Payment late'**
+  String get planLate;
+
+  /// Late banner on the status card
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan is not paid. Pay before {date}, or your listings are paused.'**
+  String planLateHint(String date);
+
+  /// Button of a late plan
+  ///
+  /// In en, this message translates to:
+  /// **'Pay now'**
+  String get payNow;
+
+  /// Status card
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled. The plan stays until {date} and is not renewed.'**
+  String planCancelledHint(String date);
+
+  /// Status card and confirm dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel plan'**
+  String get cancelPlan;
+
+  /// Takes the cancel back
+  ///
+  /// In en, this message translates to:
+  /// **'Keep renewing'**
+  String get resumePlan;
+
+  /// Confirm dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this plan?'**
+  String get cancelPlanTitle;
+
+  /// Confirm dialog
+  ///
+  /// In en, this message translates to:
+  /// **'You keep the plan until {date}. Then your listings are paused. No card is charged.'**
+  String cancelPlanHint(String date);
+
+  /// Confirm dialog, no
+  ///
+  /// In en, this message translates to:
+  /// **'Keep plan'**
+  String get keepPlan;
+
+  /// API code PLAN_TOO_LOW
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan is late. Pay for the same plan or a higher one.'**
+  String get errorPlanTooLow;
+
+  /// API code SUBSCRIPTION_NOT_RUNNING
+  ///
+  /// In en, this message translates to:
+  /// **'This plan is not running, so it can\'t be changed.'**
+  String get errorPlanNotRunning;
+
   /// Button to the plans
   ///
   /// In en, this message translates to:
@@ -1967,7 +2039,7 @@ abstract class AppLocalizations {
   /// Under the card form
   ///
   /// In en, this message translates to:
-  /// **'Adding a card charges nothing now. When a free trial ends, the default card is charged for Starter.'**
+  /// **'Adding a card does not charge it. The default card is charged when your trial or paid period ends.'**
   String get cardChargeHint;
 
   /// Button

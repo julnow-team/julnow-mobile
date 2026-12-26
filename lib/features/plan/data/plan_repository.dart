@@ -29,6 +29,12 @@ class PlanRepository {
     );
   }
 
+  // Cancel: the plan stays until the end of the period and is not renewed
+  Future<void> setCancel(bool cancel) async {
+    final action = cancel ? 'cancel' : 'resume';
+    await _send(() => _dio.post('/api/subscriptions/$action'));
+  }
+
   // Listings that count against the limit
   Future<int> getActiveCount() async {
     final data = await _send(

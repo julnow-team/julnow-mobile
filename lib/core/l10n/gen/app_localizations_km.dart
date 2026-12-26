@@ -953,6 +953,51 @@ class AppLocalizationsKm extends AppLocalizations {
   }
 
   @override
+  String planRenewsOn(String date) {
+    return 'បន្តថ្ងៃ $date';
+  }
+
+  @override
+  String get planLate => 'យឺតបង់ប្រាក់';
+
+  @override
+  String planLateHint(String date) {
+    return 'Plan មិនទាន់បានបង់ប្រាក់ទេ។ សូមបង់មុន $date បើមិនដូច្នេះ ការបង្ហោះនឹងត្រូវផ្អាក។';
+  }
+
+  @override
+  String get payNow => 'បង់ឥឡូវ';
+
+  @override
+  String planCancelledHint(String date) {
+    return 'បានបោះបង់។ Plan ប្រើបានដល់ថ្ងៃ $date ហើយមិនបន្តទេ។';
+  }
+
+  @override
+  String get cancelPlan => 'បោះបង់ Plan';
+
+  @override
+  String get resumePlan => 'បន្ត Plan';
+
+  @override
+  String get cancelPlanTitle => 'បោះបង់ Plan នេះ?';
+
+  @override
+  String cancelPlanHint(String date) {
+    return 'អ្នកប្រើ Plan បានដល់ថ្ងៃ $date។ បន្ទាប់មកការបង្ហោះនឹងត្រូវផ្អាក។ card មិនត្រូវកាត់ប្រាក់ទេ។';
+  }
+
+  @override
+  String get keepPlan => 'ទុក Plan';
+
+  @override
+  String get errorPlanTooLow =>
+      'Plan របស់អ្នកយឺតបង់ប្រាក់។ សូមបង់ Plan ដដែល ឬខ្ពស់ជាង។';
+
+  @override
+  String get errorPlanNotRunning => 'Plan នេះមិនដំណើរការទេ ដូច្នេះកែមិនបានទេ។';
+
+  @override
   String get seePlans => 'មើល Plan';
 
   @override
@@ -1006,7 +1051,7 @@ class AppLocalizationsKm extends AppLocalizations {
 
   @override
   String get cardChargeHint =>
-      'ការបន្ថែម card មិនកាត់ប្រាក់ទេ។ ពេល Free trial ចប់ card default នឹងត្រូវកាត់ប្រាក់ Starter។';
+      'ការបន្ថែម card មិនកាត់ប្រាក់ទេ។ ពេល Trial ឬ Plan ចប់ card default នឹងត្រូវកាត់ប្រាក់។';
 
   @override
   String get addCard => 'បន្ថែម card';

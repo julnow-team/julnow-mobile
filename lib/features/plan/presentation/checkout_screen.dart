@@ -172,13 +172,17 @@ class _CheckoutState extends ConsumerState<_Checkout> {
     );
   }
 
+  // Trying again does not help
+  bool _isOldPlan(Object? error) =>
+      error is ApiException &&
+      (error.code == 'ALREADY_SUBSCRIBED' || error.code == 'PLAN_TOO_LOW');
+
   Widget _body() {
-    final t = AppLocalizations.of(context);
     final checkout = ref.watch(checkoutProvider(_key));
     // The plan we showed before is old
     ref.listen(checkoutProvider(_key), (previous, next) {
       final error = next.error;
-      if (error is ApiException && error.code == 'ALREADY_SUBSCRIBED') {
+      if (_isOldPlan(error)) {
         ref.invalidate(subscriptionProvider);
         ref.invalidate(activeCountProvider);
       }
@@ -187,9 +191,8 @@ class _CheckoutState extends ConsumerState<_Checkout> {
     return checkout.when(
       skipLoadingOnRefresh: !checkout.hasError,
       loading: () => const LoadingView(),
-      error: (error, stack) =>
-          error is ApiException && error.code == 'ALREADY_SUBSCRIBED'
-          ? EmptyView(message: t.errorAlreadySubscribed)
+      error: (error, stack) => _isOldPlan(error)
+          ? EmptyView(message: planErrorText(context, error))
           : ErrorView(
               error: error,
               onRetry: () => ref.invalidate(checkoutProvider(_key)),

@@ -11,6 +11,7 @@ import 'package:julnow_mobile/core/l10n/locale_provider.dart';
 import 'package:julnow_mobile/core/network/api_client.dart';
 import 'package:julnow_mobile/core/router/app_router.dart';
 import 'package:julnow_mobile/features/auth/data/token_storage.dart';
+import 'package:julnow_mobile/features/booking/data/booking_dates.dart';
 import 'package:julnow_mobile/features/plan/data/plan.dart';
 import 'package:julnow_mobile/features/plan/presentation/plan_card.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -30,6 +31,8 @@ Map<String, dynamic> subscription(
   String status, {
   int limit = 5,
   int days = 10,
+  int? graceDays,
+  bool cancelled = false,
 }) {
   final end = DateTime.now().toUtc().add(Duration(days: days, hours: -1));
   return {
@@ -38,6 +41,13 @@ Map<String, dynamic> subscription(
     'startedAt': '2026-12-01T08:30:00Z',
     'endsAt': end.toIso8601String(),
     'listingLimit': limit,
+    'graceUntil': graceDays == null
+        ? null
+        : DateTime.now()
+              .toUtc()
+              .add(Duration(days: graceDays, hours: -1))
+              .toIso8601String(),
+    'cancelAtPeriodEnd': cancelled,
   };
 }
 
@@ -70,6 +80,7 @@ class FakeApi implements HttpClientAdapter {
   (int, String)? checkoutError;
   (int, String)? payError;
   (int, String)? cardError;
+  (int, String)? cancelError;
   bool payTimeout = false;
   Completer<void>? wait;
 
@@ -111,6 +122,13 @@ class FakeApi implements HttpClientAdapter {
       };
     } else if (path == '/api/subscriptions/me') {
       calls.add('plan');
+      body = mine;
+    } else if (path == '/api/subscriptions/cancel' ||
+        path == '/api/subscriptions/resume') {
+      error = cancelError;
+      if (error == null) {
+        mine = {...mine, 'cancelAtPeriodEnd': path.endsWith('cancel')};
+      }
       body = mine;
     } else if (options.queryParameters['size'] == 1) {
       body = {'totalItems': active};
@@ -304,6 +322,14 @@ void main() {
 
     expect(find.textContaining('You already have a paid plan'), findsOneWidget);
     expect(button('Confirm & Pay'), findsNothing);
+  });
+
+  testWidgets('checkout answers PLAN_TOO_LOW', (tester) async {
+    final api = FakeApi()..checkoutError = (409, 'PLAN_TOO_LOW');
+    await open(tester, api, '/checkout/STARTER', token: owner);
+
+    expect(find.textContaining('same plan or a higher one'), findsOneWidget);
+    expect(find.text('Try again'), findsNothing);
   });
 
   testWidgets('cards: add, set default, delete', (tester) async {
@@ -552,6 +578,151 @@ void main() {
 
     expect(find.text('Active'), findsOneWidget);
     expect(find.text('You reached your listing limit.'), findsOneWidget);
+  });
+
+  testWidgets('late plan: days to pay, then pays the same plan', (
+    tester,
+  ) async {
+    final api = withCards()
+      ..mine = subscription(
+        'PRO',
+        'PAST_DUE',
+        limit: 10,
+        days: 0,
+        graceDays: 2,
+      );
+    await open(tester, api, '/my-properties', token: owner);
+
+    expect(find.text('Payment late'), findsOneWidget);
+    expect(find.text('2 days left'), findsOneWidget);
+    expect(find.textContaining('Pay before'), findsOneWidget);
+    expect(find.text('• Listings used: 2 / 10'), findsOneWidget);
+    expect(find.text('Cancel plan'), findsNothing);
+    await tap(tester, button('Pay now'));
+    expect(api.calls, contains('POST /api/subscriptions/checkout'));
+    expect(api.bodies.last, {'planCode': 'PRO'});
+  });
+
+  testWidgets('the last moment to pay is in Phnom Penh time', (tester) async {
+    final grace = DateTime.now().toUtc().add(const Duration(days: 2));
+    final api = FakeApi()
+      ..mine = {
+        ...subscription('PRO', 'PAST_DUE', limit: 10, days: 0),
+        'graceUntil': DateTime.utc(
+          grace.year,
+          grace.month,
+          grace.day,
+          20,
+          5,
+        ).toIso8601String(),
+      };
+    await open(tester, api, '/my-properties', token: owner);
+    // 20:05 UTC is 03:05 on the next day
+    final next = showDate(DateTime.utc(grace.year, grace.month, grace.day + 1));
+    expect(find.textContaining('Pay before $next 03:05'), findsOneWidget);
+  });
+
+  testWidgets('late days are over, the job did not run yet', (tester) async {
+    final api = FakeApi()
+      ..mine = subscription(
+        'PRO',
+        'PAST_DUE',
+        limit: 0,
+        days: -3,
+        graceDays: 0,
+      );
+    await open(tester, api, '/my-properties', token: owner);
+    expect(find.text('Ended'), findsOneWidget);
+    expect(find.text('Pay now'), findsNothing);
+    expect(find.text('Cancel plan'), findsNothing);
+  });
+
+  testWidgets('a renewal that waits for the job', (tester) async {
+    final api = FakeApi()
+      ..mine = subscription('PRO', 'ACTIVE', limit: 10, days: 0);
+    await open(tester, api, '/my-properties', token: owner);
+    expect(find.text('Active'), findsOneWidget);
+    expect(find.textContaining('Renews'), findsNothing);
+    expect(find.text('Cancel plan'), findsNothing);
+    await tap(tester, button('See plans'));
+    // Only Pro, not the lower one
+    expect(find.text('Choose plan'), findsOneWidget);
+  });
+
+  testWidgets('a trial can be cancelled too', (tester) async {
+    final api = FakeApi();
+    await open(tester, api, '/my-properties', token: owner);
+    await tap(tester, find.text('Cancel plan'));
+    await tap(tester, find.text('Cancel plan').last);
+    expect(api.calls, contains('POST /api/subscriptions/cancel'));
+    expect(find.text('Keep renewing'), findsOneWidget);
+  });
+
+  testWidgets('late trial pays Starter', (tester) async {
+    final api = withCards()
+      ..mine = subscription('TRIAL', 'PAST_DUE', days: 0, graceDays: 3);
+    await open(tester, api, '/my-properties', token: owner);
+    await tap(tester, button('Pay now'));
+    expect(api.bodies.last, {'planCode': 'STARTER'});
+  });
+
+  testWidgets('late Pro is not offered Starter', (tester) async {
+    final api = FakeApi()
+      ..mine = subscription(
+        'PRO',
+        'PAST_DUE',
+        limit: 10,
+        days: 0,
+        graceDays: 2,
+      );
+    await open(tester, api, '/plans', token: owner);
+    expect(find.text('Choose plan'), findsOneWidget);
+  });
+
+  testWidgets('cancel asks first, then the plan can be resumed', (
+    tester,
+  ) async {
+    final api = FakeApi()..mine = subscription('STARTER', 'ACTIVE');
+    await open(tester, api, '/my-properties', token: owner);
+    expect(find.textContaining('Renews'), findsOneWidget);
+
+    await tap(tester, find.text('Cancel plan'));
+    await tap(tester, find.text('Keep plan'));
+    expect(api.calls, isNot(contains('POST /api/subscriptions/cancel')));
+
+    await tap(tester, find.text('Cancel plan'));
+    await tap(tester, find.text('Cancel plan').last);
+    expect(api.calls, contains('POST /api/subscriptions/cancel'));
+    expect(find.textContaining('is not renewed'), findsOneWidget);
+    expect(find.textContaining('Ends'), findsOneWidget);
+
+    await tap(tester, find.text('Keep renewing'));
+    expect(api.calls, contains('POST /api/subscriptions/resume'));
+    expect(find.text('Cancel plan'), findsOneWidget);
+  });
+
+  testWidgets('cancel refused: shows why and reads the plan again', (
+    tester,
+  ) async {
+    final api = FakeApi()
+      ..mine = subscription('STARTER', 'ACTIVE')
+      ..cancelError = (409, 'SUBSCRIPTION_NOT_RUNNING');
+    await open(tester, api, '/my-properties', token: owner);
+    await tap(tester, find.text('Cancel plan'));
+    api.calls.clear();
+    await tester.tap(find.text('Cancel plan').last);
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.textContaining('not running'), findsOneWidget);
+    await tester.pumpAndSettle();
+    expect(api.calls, contains('plan'));
+  });
+
+  testWidgets('late plan in Khmer', (tester) async {
+    final api = FakeApi()
+      ..mine = subscription('STARTER', 'PAST_DUE', days: 0, graceDays: 1);
+    await open(tester, api, '/my-properties', token: owner, language: 'km');
+    expect(find.text('យឺតបង់ប្រាក់'), findsOneWidget);
+    expect(button('បង់ឥឡូវ'), findsOneWidget);
   });
 
   testWidgets('status card when the plan is over', (tester) async {

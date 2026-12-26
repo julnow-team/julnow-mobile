@@ -32,23 +32,45 @@ class Subscription {
     required this.status,
     required this.endsAt,
     required this.listingLimit,
+    this.graceUntil,
+    this.cancelAtPeriodEnd = false,
   });
 
   final String planCode;
   final String status;
   final DateTime endsAt;
   final int listingLimit; // 0 = no running plan
+  final DateTime? graceUntil; // only a late plan has it
+  final bool cancelAtPeriodEnd;
 
   bool get running => listingLimit > 0;
 
   bool get trialRunning => status == 'TRIALING' && running;
 
-  // A running paid plan can't be changed
-  bool get canChoosePlan => !(status == 'ACTIVE' && running);
+  // Not paid yet, the listings stay online until graceUntil
+  bool get late => status == 'PAST_DUE' && running && graceUntil != null;
+
+  bool get renews => status == 'ACTIVE' && !cancelAtPeriodEnd;
+
+  // The API refuses it after the end of the period
+  bool canCancel(DateTime now) =>
+      (status == 'TRIALING' || status == 'ACTIVE') && endsAt.isAfter(now);
+
+  // The plan that is not paid. After a trial that is Starter
+  String get unpaidPlanCode => planCode == 'TRIAL' ? 'STARTER' : planCode;
+
+  // A lower plan can't be paid while the old one is still online
+  bool canPay(Plan plan) =>
+      canChoosePlan && !(running && plan.listingLimit < listingLimit);
+
+  bool get periodOver => !endsAt.isAfter(DateTime.now());
+
+  // A paid plan can't be changed before its period is over
+  bool get canChoosePlan => !(status == 'ACTIVE' && running && !periodOver);
 
   // A part of a day counts as a day
   int daysLeft(DateTime now) {
-    final hours = endsAt.difference(now).inMinutes / 60;
+    final hours = (late ? graceUntil! : endsAt).difference(now).inMinutes / 60;
     return hours <= 0 ? 0 : (hours / 24).ceil();
   }
 
@@ -58,6 +80,8 @@ class Subscription {
       status: json['status'] as String,
       endsAt: DateTime.parse(json['endsAt'] as String),
       listingLimit: json['listingLimit'] as int,
+      graceUntil: DateTime.tryParse(json['graceUntil'] as String? ?? ''),
+      cancelAtPeriodEnd: json['cancelAtPeriodEnd'] as bool? ?? false,
     );
   }
 }
