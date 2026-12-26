@@ -913,4 +913,219 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wishlistRemove => 'Remove from Favorite';
+
+  @override
+  String get upgradeToBusiness => 'Upgrade to Business';
+
+  @override
+  String get paymentMethods => 'Payment methods';
+
+  @override
+  String get plansTitle => 'Plans';
+
+  @override
+  String get signInPlansTitle => 'Sign in to see the plans';
+
+  @override
+  String get signInPlansHint => 'Publish your places and vehicles on JulNow.';
+
+  @override
+  String trialLength(int days) {
+    return '$days days';
+  }
+
+  @override
+  String planListings(int count) {
+    return 'Up to $count active listings';
+  }
+
+  @override
+  String planTrialFree(int days) {
+    return '$days-day free trial';
+  }
+
+  @override
+  String get planNoCardNeeded => 'No card needed to start';
+
+  @override
+  String get planTrialThenStarter =>
+      'If you save a card, Starter is charged to the default card when the trial ends.';
+
+  @override
+  String get planTenantPaidHint =>
+      'For Starter or Pro you first become an owner and the free trial starts. Then you pay. The trial days left are kept.';
+
+  @override
+  String get planDaysKept => 'The trial days that are left are kept.';
+
+  @override
+  String get planNoChange => 'You have a paid plan. It can\'t be changed now.';
+
+  @override
+  String get currentPlan => 'Current plan';
+
+  @override
+  String get recommended => 'Recommended';
+
+  @override
+  String get startTrial => 'Start free trial';
+
+  @override
+  String get choosePlan => 'Choose plan';
+
+  @override
+  String becomeOwnerPayHint(String plan) {
+    return 'Your free trial starts now. Then you pay for $plan. The trial days left are kept.';
+  }
+
+  @override
+  String get planTrialRunning => 'Free trial';
+
+  @override
+  String get planActive => 'Active';
+
+  @override
+  String get planEnded => 'Ended';
+
+  @override
+  String daysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days left',
+      one: '1 day left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String listingsUsed(int used, int limit) {
+    return 'Listings used: $used / $limit';
+  }
+
+  @override
+  String planEndsOn(String date) {
+    return 'Ends $date';
+  }
+
+  @override
+  String get seePlans => 'See plans';
+
+  @override
+  String get noRunningPlan =>
+      'No running plan. Choose a plan to publish listings.';
+
+  @override
+  String get limitReached => 'You reached your listing limit.';
+
+  @override
+  String get errorPlanRequired =>
+      'You need a running plan to publish. Choose a plan.';
+
+  @override
+  String get errorListingLimit => 'Your plan\'s listing limit is reached.';
+
+  @override
+  String get errorTryLater => 'We can\'t check your plan now. Try again later.';
+
+  @override
+  String get testMode => 'Test mode';
+
+  @override
+  String get testModeHint =>
+      'Test cards only, no real money.\n4242 4242 4242 4242: works\n4000 0000 0000 0002: declined\n4000 0000 0000 9995: not enough money';
+
+  @override
+  String get noCards => 'No saved cards.';
+
+  @override
+  String get defaultCard => 'Default';
+
+  @override
+  String get setDefault => 'Set as default';
+
+  @override
+  String get cardOptions => 'Card options';
+
+  @override
+  String get deleteCardTitle => 'Delete this card?';
+
+  @override
+  String get cardDetail => 'Card details';
+
+  @override
+  String get cardNumber => 'Card number';
+
+  @override
+  String get cardExpiry => 'Expiry (MM/YY)';
+
+  @override
+  String get cardCvv => 'CVV';
+
+  @override
+  String get cardChargeHint =>
+      'Adding a card charges nothing now. When a free trial ends, the default card is charged for Starter.';
+
+  @override
+  String get addCard => 'Add card';
+
+  @override
+  String get cardSaved => 'Card saved';
+
+  @override
+  String get errorCardNumber => 'Enter the 16 digits of the card';
+
+  @override
+  String get errorCardExpiryFormat => 'Use MM/YY';
+
+  @override
+  String get errorCardCvv => 'Enter 3 digits';
+
+  @override
+  String get errorTestCardOnly => 'Only the test cards work here.';
+
+  @override
+  String get errorCardExpired => 'This card is expired.';
+
+  @override
+  String get errorCardExists => 'You already saved this card.';
+
+  @override
+  String get errorCardLimit => 'You can save 5 cards at most.';
+
+  @override
+  String get errorCardGone => 'This card is gone. Pick another one.';
+
+  @override
+  String get checkoutTitle => 'Confirm & Pay';
+
+  @override
+  String get checkoutPeriod => 'Period';
+
+  @override
+  String get addOrChangeCard => 'Add or manage cards';
+
+  @override
+  String get errorCardDeclined =>
+      'The card was declined. Try again or use another card.';
+
+  @override
+  String get errorInsufficientFunds =>
+      'Not enough money on the card. Try again or use another card.';
+
+  @override
+  String get errorInvoiceChanged =>
+      'The invoice changed. Check it and try again.';
+
+  @override
+  String get errorAlreadySubscribed =>
+      'You already have a paid plan. It can\'t be changed now.';
+
+  @override
+  String get paymentDone => 'Payment successful';
+
+  @override
+  String paymentDoneHint(String plan, String date) {
+    return '$plan is active until $date.';
+  }
 }

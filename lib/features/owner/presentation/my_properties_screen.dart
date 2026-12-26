@@ -9,6 +9,8 @@ import '../../../core/widgets/empty_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
 import '../../auth/presentation/session_provider.dart';
+import '../../plan/presentation/plan_providers.dart';
+import '../../plan/presentation/plan_status_card.dart';
 import 'account_drawer.dart';
 import 'listing_status_text.dart';
 import 'my_listings_provider.dart';
@@ -40,14 +42,14 @@ class MyPropertiesScreen extends ConsumerWidget {
           // The saved token is still being read
           : session.isLoading
           ? const LoadingView()
-          : _NotOwner(loggedIn: token != null),
+          : NotOwnerView(loggedIn: token != null),
     );
   }
 }
 
 // The session ended, or another user logged in
-class _NotOwner extends ConsumerWidget {
-  const _NotOwner({required this.loggedIn});
+class NotOwnerView extends ConsumerWidget {
+  const NotOwnerView({super.key, required this.loggedIn});
 
   final bool loggedIn;
 
@@ -107,6 +109,8 @@ class _PropertyListState extends ConsumerState<_PropertyList> {
 
     // A failed load is shown by the view itself, so errors are ignored here
     Future<void> refresh() async {
+      ref.invalidate(subscriptionProvider(widget.session));
+      ref.invalidate(activeCountProvider(widget.session));
       await ref.refresh(provider.future).then((_) {}, onError: (_) {});
     }
 
@@ -145,6 +149,12 @@ class _PropertyListState extends ConsumerState<_PropertyList> {
               key: ValueKey(_status),
               physics: const AlwaysScrollableScrollPhysics(),
               slivers: [
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(6, 8, 6, 0),
+                  sliver: SliverToBoxAdapter(
+                    child: PlanStatusCard(session: widget.session),
+                  ),
+                ),
                 listings.when(
                   skipLoadingOnRefresh: !listings.hasError,
                   loading: () => fill(const LoadingView()),

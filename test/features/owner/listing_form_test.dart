@@ -12,6 +12,7 @@ import 'package:julnow_mobile/core/l10n/locale_provider.dart';
 import 'package:julnow_mobile/core/network/api_client.dart';
 import 'package:julnow_mobile/features/auth/data/token_storage.dart';
 import 'package:julnow_mobile/features/owner/presentation/my_properties_screen.dart';
+import 'package:julnow_mobile/features/plan/presentation/plans_screen.dart';
 import 'package:julnow_mobile/features/owner/presentation/owner_mode_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -98,6 +99,15 @@ class FakeApi implements HttpClientAdapter {
 
     if (options.path == '/api/categories') {
       body = types;
+    } else if (options.path == '/api/subscriptions/me') {
+      body = {
+        'planCode': 'PRO',
+        'status': 'ACTIVE',
+        'endsAt': '2099-01-01T00:00:00Z',
+        'listingLimit': 10,
+      };
+    } else if (options.queryParameters['size'] == 1) {
+      body = {'totalItems': 1};
     } else if (call == 'GET /api/listings/mine') {
       calls.add(call);
       body = {
@@ -532,6 +542,40 @@ void main() {
     await tap(tester, button('Save'));
     expect(find.text('This listing was not found.'), findsOneWidget);
     expect(textOf(tester, 'Title'), 'Typed');
+  });
+
+  testWidgets('no plan and a full plan show a way to the plans', (
+    tester,
+  ) async {
+    final api = FakeApi()..saveError = (status: 403, code: 'PLAN_REQUIRED');
+    await openNew(tester, api);
+    await fillBasics(tester);
+    await tap(tester, button('Submit'));
+
+    expect(
+      find.text('You need a running plan to publish. Choose a plan.'),
+      findsOneWidget,
+    );
+    api.saveError = (status: 409, code: 'LISTING_LIMIT');
+    await tap(tester, button('Submit'));
+    expect(find.text("Your plan's listing limit is reached."), findsOneWidget);
+
+    await tap(tester, find.text('See plans'));
+    expect(find.byType(PlansScreen), findsOneWidget);
+  });
+
+  testWidgets('the plan can not be checked: try later', (tester) async {
+    final api = FakeApi()
+      ..own = ownJson(changesRequested)
+      ..saveError = (status: 503, code: 'AUTH_SERVICE_UNAVAILABLE');
+    await openEdit(tester, api);
+    await tap(tester, find.text('Send for review'));
+
+    expect(
+      find.text("We can't check your plan now. Try again later."),
+      findsOneWidget,
+    );
+    expect(find.text('See plans'), findsNothing);
   });
 
   testWidgets('a double tap sends once', (tester) async {

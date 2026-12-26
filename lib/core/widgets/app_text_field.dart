@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../l10n/gen/app_localizations.dart';
 
@@ -19,6 +20,8 @@ class AppTextField extends StatefulWidget {
     this.textInputAction,
     this.onChanged,
     this.onSubmitted,
+    this.sensitive = false,
+    this.inputFormatters,
   });
 
   final String label;
@@ -34,6 +37,8 @@ class AppTextField extends StatefulWidget {
   final TextInputAction? textInputAction;
   final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onSubmitted;
+  final bool sensitive; // no autofill and nothing learned by the keyboard
+  final List<TextInputFormatter>? inputFormatters;
 
   @override
   State<AppTextField> createState() => _AppTextFieldState();
@@ -52,8 +57,12 @@ class _AppTextFieldState extends State<AppTextField> {
       enabled: widget.enabled,
       maxLines: widget.maxLines,
       obscureText: widget.isPassword && _hidden,
-      autocorrect: !widget.isPassword,
-      enableSuggestions: !widget.isPassword,
+      autocorrect: !widget.isPassword && !widget.sensitive,
+      enableSuggestions: !widget.isPassword && !widget.sensitive,
+      enableIMEPersonalizedLearning: !widget.sensitive,
+      // null turns autofill off
+      autofillHints: widget.sensitive ? null : const [],
+      inputFormatters: widget.inputFormatters,
       keyboardType: widget.keyboardType,
       textInputAction: widget.textInputAction,
       onChanged: widget.onChanged,

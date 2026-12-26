@@ -1717,6 +1717,372 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove from Favorite'**
   String get wishlistRemove;
+
+  /// Settings button
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade to Business'**
+  String get upgradeToBusiness;
+
+  /// Settings row and screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Payment methods'**
+  String get paymentMethods;
+
+  /// Screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Plans'**
+  String get plansTitle;
+
+  /// Plans as a guest
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to see the plans'**
+  String get signInPlansTitle;
+
+  /// Under the title
+  ///
+  /// In en, this message translates to:
+  /// **'Publish your places and vehicles on JulNow.'**
+  String get signInPlansHint;
+
+  /// After the trial price
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days'**
+  String trialLength(int days);
+
+  /// Plan feature
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {count} active listings'**
+  String planListings(int count);
+
+  /// Only on the Trial card
+  ///
+  /// In en, this message translates to:
+  /// **'{days}-day free trial'**
+  String planTrialFree(int days);
+
+  /// Trial feature
+  ///
+  /// In en, this message translates to:
+  /// **'No card needed to start'**
+  String get planNoCardNeeded;
+
+  /// Trial feature
+  ///
+  /// In en, this message translates to:
+  /// **'If you save a card, Starter is charged to the default card when the trial ends.'**
+  String get planTrialThenStarter;
+
+  /// On top of the plans, tenant
+  ///
+  /// In en, this message translates to:
+  /// **'For Starter or Pro you first become an owner and the free trial starts. Then you pay. The trial days left are kept.'**
+  String get planTenantPaidHint;
+
+  /// Plans and checkout
+  ///
+  /// In en, this message translates to:
+  /// **'The trial days that are left are kept.'**
+  String get planDaysKept;
+
+  /// On top of the plans
+  ///
+  /// In en, this message translates to:
+  /// **'You have a paid plan. It can\'t be changed now.'**
+  String get planNoChange;
+
+  /// Badge
+  ///
+  /// In en, this message translates to:
+  /// **'Current plan'**
+  String get currentPlan;
+
+  /// Badge of Pro
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended'**
+  String get recommended;
+
+  /// Button of the Trial card
+  ///
+  /// In en, this message translates to:
+  /// **'Start free trial'**
+  String get startTrial;
+
+  /// Button of Starter and Pro
+  ///
+  /// In en, this message translates to:
+  /// **'Choose plan'**
+  String get choosePlan;
+
+  /// Confirm dialog before paying
+  ///
+  /// In en, this message translates to:
+  /// **'Your free trial starts now. Then you pay for {plan}. The trial days left are kept.'**
+  String becomeOwnerPayHint(String plan);
+
+  /// Status badge
+  ///
+  /// In en, this message translates to:
+  /// **'Free trial'**
+  String get planTrialRunning;
+
+  /// Status badge
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get planActive;
+
+  /// Status badge
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get planEnded;
+
+  /// Status card
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day left} other{{count} days left}}'**
+  String daysLeft(int count);
+
+  /// Status card
+  ///
+  /// In en, this message translates to:
+  /// **'Listings used: {used} / {limit}'**
+  String listingsUsed(int used, int limit);
+
+  /// Status card
+  ///
+  /// In en, this message translates to:
+  /// **'Ends {date}'**
+  String planEndsOn(String date);
+
+  /// Button to the plans
+  ///
+  /// In en, this message translates to:
+  /// **'See plans'**
+  String get seePlans;
+
+  /// Status card
+  ///
+  /// In en, this message translates to:
+  /// **'No running plan. Choose a plan to publish listings.'**
+  String get noRunningPlan;
+
+  /// Status card
+  ///
+  /// In en, this message translates to:
+  /// **'You reached your listing limit.'**
+  String get limitReached;
+
+  /// API code PLAN_REQUIRED
+  ///
+  /// In en, this message translates to:
+  /// **'You need a running plan to publish. Choose a plan.'**
+  String get errorPlanRequired;
+
+  /// API code LISTING_LIMIT
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan\'s listing limit is reached.'**
+  String get errorListingLimit;
+
+  /// API code AUTH_SERVICE_UNAVAILABLE
+  ///
+  /// In en, this message translates to:
+  /// **'We can\'t check your plan now. Try again later.'**
+  String get errorTryLater;
+
+  /// Note on payment screens
+  ///
+  /// In en, this message translates to:
+  /// **'Test mode'**
+  String get testMode;
+
+  /// Under Test mode
+  ///
+  /// In en, this message translates to:
+  /// **'Test cards only, no real money.\n4242 4242 4242 4242: works\n4000 0000 0000 0002: declined\n4000 0000 0000 9995: not enough money'**
+  String get testModeHint;
+
+  /// Empty card list
+  ///
+  /// In en, this message translates to:
+  /// **'No saved cards.'**
+  String get noCards;
+
+  /// Under a card
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get defaultCard;
+
+  /// Card menu
+  ///
+  /// In en, this message translates to:
+  /// **'Set as default'**
+  String get setDefault;
+
+  /// Menu tooltip
+  ///
+  /// In en, this message translates to:
+  /// **'Card options'**
+  String get cardOptions;
+
+  /// Confirm title
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this card?'**
+  String get deleteCardTitle;
+
+  /// Form title
+  ///
+  /// In en, this message translates to:
+  /// **'Card details'**
+  String get cardDetail;
+
+  /// Form field
+  ///
+  /// In en, this message translates to:
+  /// **'Card number'**
+  String get cardNumber;
+
+  /// Form field
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry (MM/YY)'**
+  String get cardExpiry;
+
+  /// Form field
+  ///
+  /// In en, this message translates to:
+  /// **'CVV'**
+  String get cardCvv;
+
+  /// Under the card form
+  ///
+  /// In en, this message translates to:
+  /// **'Adding a card charges nothing now. When a free trial ends, the default card is charged for Starter.'**
+  String get cardChargeHint;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Add card'**
+  String get addCard;
+
+  /// After adding
+  ///
+  /// In en, this message translates to:
+  /// **'Card saved'**
+  String get cardSaved;
+
+  /// Wrong card number
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 16 digits of the card'**
+  String get errorCardNumber;
+
+  /// Wrong expiry
+  ///
+  /// In en, this message translates to:
+  /// **'Use MM/YY'**
+  String get errorCardExpiryFormat;
+
+  /// Wrong CVV
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 3 digits'**
+  String get errorCardCvv;
+
+  /// API code TEST_CARD_ONLY
+  ///
+  /// In en, this message translates to:
+  /// **'Only the test cards work here.'**
+  String get errorTestCardOnly;
+
+  /// API code CARD_EXPIRED
+  ///
+  /// In en, this message translates to:
+  /// **'This card is expired.'**
+  String get errorCardExpired;
+
+  /// API code PAYMENT_METHOD_EXISTS
+  ///
+  /// In en, this message translates to:
+  /// **'You already saved this card.'**
+  String get errorCardExists;
+
+  /// API code PAYMENT_METHOD_LIMIT
+  ///
+  /// In en, this message translates to:
+  /// **'You can save 5 cards at most.'**
+  String get errorCardLimit;
+
+  /// API code PAYMENT_METHOD_NOT_FOUND
+  ///
+  /// In en, this message translates to:
+  /// **'This card is gone. Pick another one.'**
+  String get errorCardGone;
+
+  /// Screen title and button
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm & Pay'**
+  String get checkoutTitle;
+
+  /// Invoice line
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get checkoutPeriod;
+
+  /// Link under the cards
+  ///
+  /// In en, this message translates to:
+  /// **'Add or manage cards'**
+  String get addOrChangeCard;
+
+  /// API code CARD_DECLINED
+  ///
+  /// In en, this message translates to:
+  /// **'The card was declined. Try again or use another card.'**
+  String get errorCardDeclined;
+
+  /// API code INSUFFICIENT_FUNDS
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough money on the card. Try again or use another card.'**
+  String get errorInsufficientFunds;
+
+  /// API code INVOICE_NOT_PAYABLE
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice changed. Check it and try again.'**
+  String get errorInvoiceChanged;
+
+  /// API code ALREADY_SUBSCRIBED
+  ///
+  /// In en, this message translates to:
+  /// **'You already have a paid plan. It can\'t be changed now.'**
+  String get errorAlreadySubscribed;
+
+  /// Result title
+  ///
+  /// In en, this message translates to:
+  /// **'Payment successful'**
+  String get paymentDone;
+
+  /// Result text
+  ///
+  /// In en, this message translates to:
+  /// **'{plan} is active until {date}.'**
+  String paymentDoneHint(String plan, String date);
 }
 
 class _AppLocalizationsDelegate

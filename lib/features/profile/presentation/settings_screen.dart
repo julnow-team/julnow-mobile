@@ -8,7 +8,6 @@ import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/theme_provider.dart';
 import '../../../core/widgets/language_button.dart';
 import '../../auth/presentation/session_provider.dart';
-import '../../owner/presentation/become_owner_dialog.dart';
 import '../../owner/presentation/owner_mode_provider.dart';
 import 'delete_account_dialog.dart';
 import 'profile_header.dart';
@@ -24,18 +23,6 @@ class SettingsScreen extends ConsumerWidget {
     final session = ref.watch(sessionProvider).value;
     final isOwner = ref.watch(isOwnerProvider);
     final language = ref.watch(localeProvider).languageCode;
-
-    Future<void> becomeOwner() async {
-      final router = GoRouter.of(context);
-      final mode = ref.read(ownerModeProvider.notifier);
-      final upgraded = await showDialog<bool>(
-        context: context,
-        builder: (context) => const BecomeOwnerDialog(),
-      );
-      if (upgraded != true) return;
-      await mode.set(true);
-      router.go('/my-properties');
-    }
 
     Future<void> logOut() async {
       final router = GoRouter.of(context);
@@ -77,15 +64,22 @@ class SettingsScreen extends ConsumerWidget {
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => context.push('/profile/edit'),
                 ),
+                if (isOwner)
+                  ListTile(
+                    leading: const Icon(Icons.credit_card),
+                    title: Text(t.paymentMethods),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => context.push('/payment-methods'),
+                  ),
               ],
             ),
             if (!isOwner) ...[
               const SizedBox(height: 8),
               Center(
                 child: OutlinedButton.icon(
-                  onPressed: becomeOwner,
+                  onPressed: () => context.push('/plans'),
                   icon: const Icon(Icons.workspace_premium_outlined),
-                  label: Text(t.becomeOwner),
+                  label: Text(t.upgradeToBusiness),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: colors.accent,
                   ),

@@ -16,6 +16,9 @@ import '../../features/owner/presentation/account_drawer.dart';
 import '../../features/owner/presentation/listing_form_screen.dart';
 import '../../features/owner/presentation/my_properties_screen.dart';
 import '../../features/owner/presentation/owner_mode_provider.dart';
+import '../../features/plan/presentation/cards_screen.dart';
+import '../../features/plan/presentation/checkout_screen.dart';
+import '../../features/plan/presentation/plans_screen.dart';
 import '../../features/profile/presentation/edit_profile_screen.dart';
 import '../../features/profile/presentation/settings_screen.dart';
 import '../../features/wishlist/presentation/saved_screen.dart';
@@ -109,6 +112,16 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => ListingFormScreen(
           id: int.tryParse(state.pathParameters['id']!) ?? 0,
         ),
+      ),
+      GoRoute(path: '/plans', builder: (context, state) => const PlansScreen()),
+      GoRoute(
+        path: '/payment-methods',
+        builder: (context, state) => const CardsScreen(),
+      ),
+      GoRoute(
+        path: '/checkout/:plan',
+        builder: (context, state) =>
+            CheckoutScreen(planCode: state.pathParameters['plan']!),
       ),
       GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
       GoRoute(path: '/start', builder: (context, state) => const StartScreen()),

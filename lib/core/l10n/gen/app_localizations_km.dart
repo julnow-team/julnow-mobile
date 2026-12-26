@@ -863,4 +863,211 @@ class AppLocalizationsKm extends AppLocalizations {
 
   @override
   String get wishlistRemove => 'ដកចេញ';
+
+  @override
+  String get upgradeToBusiness => 'Upgrade to Business';
+
+  @override
+  String get paymentMethods => 'វិធីបង់ប្រាក់';
+
+  @override
+  String get plansTitle => 'Plan';
+
+  @override
+  String get signInPlansTitle => 'Login ដើម្បីមើល Plan';
+
+  @override
+  String get signInPlansHint => 'ដាក់ផ្ទះ ឬយានយន្តរបស់អ្នកលើ JulNow។';
+
+  @override
+  String trialLength(int days) {
+    return '$days ថ្ងៃ';
+  }
+
+  @override
+  String planListings(int count) {
+    return 'បង្ហោះ Active បាន $count';
+  }
+
+  @override
+  String planTrialFree(int days) {
+    return 'Free trial $days ថ្ងៃ';
+  }
+
+  @override
+  String get planNoCardNeeded => 'ចាប់ផ្ដើមបានដោយមិនចាំបាច់មាន card';
+
+  @override
+  String get planTrialThenStarter =>
+      'បើមាន card ទុក ពេល Trial ចប់ នឹងកាត់ប្រាក់ Starter ពី card default។';
+
+  @override
+  String get planTenantPaidHint =>
+      'សម្រាប់ Starter ឬ Pro អ្នកត្រូវក្លាយជាម្ចាស់ ហើយ Trial ចាប់ផ្ដើមមុន រួចបង់ប្រាក់។ ថ្ងៃ Trial ដែលនៅសល់មិនបាត់ទេ។';
+
+  @override
+  String get planDaysKept => 'ថ្ងៃ Trial ដែលនៅសល់មិនបាត់ទេ។';
+
+  @override
+  String get planNoChange => 'អ្នកមាន Plan បង់ប្រាក់ហើយ។ ឥឡូវប្ដូរមិនបានទេ។';
+
+  @override
+  String get currentPlan => 'Plan បច្ចុប្បន្ន';
+
+  @override
+  String get recommended => 'ណែនាំ';
+
+  @override
+  String get startTrial => 'ចាប់ផ្ដើម Free trial';
+
+  @override
+  String get choosePlan => 'ជ្រើស Plan';
+
+  @override
+  String becomeOwnerPayHint(String plan) {
+    return 'Free trial ចាប់ផ្ដើមឥឡូវ។ បន្ទាប់មកបង់ប្រាក់ $plan។ ថ្ងៃ Trial ដែលនៅសល់មិនបាត់ទេ។';
+  }
+
+  @override
+  String get planTrialRunning => 'Free trial';
+
+  @override
+  String get planActive => 'Active';
+
+  @override
+  String get planEnded => 'ផុតកំណត់';
+
+  @override
+  String daysLeft(int count) {
+    return 'នៅសល់ $count ថ្ងៃ';
+  }
+
+  @override
+  String listingsUsed(int used, int limit) {
+    return 'បានបង្ហោះ $used / $limit';
+  }
+
+  @override
+  String planEndsOn(String date) {
+    return 'ចប់ថ្ងៃ $date';
+  }
+
+  @override
+  String get seePlans => 'មើល Plan';
+
+  @override
+  String get noRunningPlan => 'គ្មាន Plan ទេ។ សូមជ្រើស Plan ដើម្បីបង្ហោះ។';
+
+  @override
+  String get limitReached => 'បង្ហោះដល់ចំនួនកំណត់ហើយ។';
+
+  @override
+  String get errorPlanRequired => 'ត្រូវមាន Plan ដើម្បីបង្ហោះ។ សូមជ្រើស Plan។';
+
+  @override
+  String get errorListingLimit => 'ដល់ចំនួនកំណត់នៃ Plan ហើយ។';
+
+  @override
+  String get errorTryLater => 'ពិនិត្យ Plan មិនបានទេ។ សូមសាកម្ដងទៀតពេលក្រោយ។';
+
+  @override
+  String get testMode => 'Test mode';
+
+  @override
+  String get testModeHint =>
+      'ប្រើតែ test card គ្មានលុយពិតទេ។\n4242 4242 4242 4242: ជោគជ័យ\n4000 0000 0000 0002: declined\n4000 0000 0000 9995: លុយមិនគ្រប់';
+
+  @override
+  String get noCards => 'មិនទាន់មាន card ទេ។';
+
+  @override
+  String get defaultCard => 'Default';
+
+  @override
+  String get setDefault => 'ប្រើជា default';
+
+  @override
+  String get cardOptions => 'ជម្រើស card';
+
+  @override
+  String get deleteCardTitle => 'លុប card នេះ?';
+
+  @override
+  String get cardDetail => 'ព័ត៌មាន card';
+
+  @override
+  String get cardNumber => 'លេខ card';
+
+  @override
+  String get cardExpiry => 'ផុតកំណត់ (MM/YY)';
+
+  @override
+  String get cardCvv => 'CVV';
+
+  @override
+  String get cardChargeHint =>
+      'ការបន្ថែម card មិនកាត់ប្រាក់ទេ។ ពេល Free trial ចប់ card default នឹងត្រូវកាត់ប្រាក់ Starter។';
+
+  @override
+  String get addCard => 'បន្ថែម card';
+
+  @override
+  String get cardSaved => 'បានរក្សាទុក card';
+
+  @override
+  String get errorCardNumber => 'សូមបញ្ចូលលេខ card ១៦ ខ្ទង់';
+
+  @override
+  String get errorCardExpiryFormat => 'ប្រើ MM/YY';
+
+  @override
+  String get errorCardCvv => 'បញ្ចូល ៣ ខ្ទង់';
+
+  @override
+  String get errorTestCardOnly => 'ប្រើបានតែ test card ប៉ុណ្ណោះ។';
+
+  @override
+  String get errorCardExpired => 'card នេះផុតកំណត់ហើយ។';
+
+  @override
+  String get errorCardExists => 'អ្នកបានរក្សាទុក card នេះហើយ។';
+
+  @override
+  String get errorCardLimit => 'រក្សាទុកបានច្រើនបំផុត ៥ card។';
+
+  @override
+  String get errorCardGone => 'card នេះលែងមានហើយ។ សូមជ្រើស card ផ្សេង។';
+
+  @override
+  String get checkoutTitle => 'បញ្ជាក់ និងបង់ប្រាក់';
+
+  @override
+  String get checkoutPeriod => 'រយៈពេល';
+
+  @override
+  String get addOrChangeCard => 'បន្ថែម ឬកែ card';
+
+  @override
+  String get errorCardDeclined =>
+      'card ត្រូវបានបដិសេធ។ សាកម្ដងទៀត ឬប្រើ card ផ្សេង។';
+
+  @override
+  String get errorInsufficientFunds =>
+      'លុយក្នុង card មិនគ្រប់។ សាកម្ដងទៀត ឬប្រើ card ផ្សេង។';
+
+  @override
+  String get errorInvoiceChanged =>
+      'Invoice បានប្ដូរ។ សូមពិនិត្យ ហើយសាកម្ដងទៀត។';
+
+  @override
+  String get errorAlreadySubscribed =>
+      'អ្នកមាន Plan បង់ប្រាក់ហើយ។ ឥឡូវប្ដូរមិនបានទេ។';
+
+  @override
+  String get paymentDone => 'បង់ប្រាក់ជោគជ័យ';
+
+  @override
+  String paymentDoneHint(String plan, String date) {
+    return '$plan ប្រើបានដល់ថ្ងៃ $date។';
+  }
 }
