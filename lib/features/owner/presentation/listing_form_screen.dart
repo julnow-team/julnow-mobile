@@ -23,6 +23,7 @@ import '../../listing/data/listing_detail.dart';
 import '../../listing/presentation/listings_provider.dart';
 import '../../listing/presentation/price_text.dart';
 import '../../listing/presentation/subcategory_chips.dart';
+import '../../plan/presentation/plan_providers.dart';
 import '../data/listing_request.dart';
 import '../data/owner_listing.dart';
 import '../data/owner_listing_repository.dart';
@@ -449,6 +450,11 @@ class _ListingFormState extends ConsumerState<_ListingForm> {
           code == 'STATUS_INVALID' ||
           code == 'LISTING_NOT_FOUND') {
         _reload();
+      }
+      // The plan card and the plans screen load again
+      if (code == 'PLAN_REQUIRED' || code == 'LISTING_LIMIT') {
+        ref.invalidate(subscriptionProvider);
+        ref.invalidate(activeCountProvider);
       }
       setState(() => _error = error);
     } finally {

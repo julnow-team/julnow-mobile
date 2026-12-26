@@ -1841,12 +1841,6 @@ abstract class AppLocalizations {
   /// Status badge
   ///
   /// In en, this message translates to:
-  /// **'Cancelled'**
-  String get planCancelled;
-
-  /// Status badge
-  ///
-  /// In en, this message translates to:
   /// **'Ended'**
   String get planEnded;
 

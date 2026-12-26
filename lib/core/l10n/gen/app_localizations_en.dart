@@ -985,9 +985,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planActive => 'Active';
 
   @override
-  String get planCancelled => 'Cancelled';
-
-  @override
   String get planEnded => 'Ended';
 
   @override

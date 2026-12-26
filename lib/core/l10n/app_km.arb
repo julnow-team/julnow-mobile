@@ -354,7 +354,6 @@
   "becomeOwnerPayHint": "Free trial ចាប់ផ្ដើមឥឡូវ។ បន្ទាប់មកបង់ប្រាក់ {plan}។ ថ្ងៃ Trial ដែលនៅសល់មិនបាត់ទេ។",
   "planTrialRunning": "Free trial",
   "planActive": "Active",
-  "planCancelled": "បានបោះបង់",
   "planEnded": "ផុតកំណត់",
   "daysLeft": "នៅសល់ {count} ថ្ងៃ",
   "listingsUsed": "បានបង្ហោះ {used} / {limit}",

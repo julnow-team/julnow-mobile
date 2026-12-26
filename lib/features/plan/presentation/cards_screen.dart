@@ -56,6 +56,8 @@ class _CardsState extends ConsumerState<_Cards> {
   final _cvv = TextEditingController();
 
   bool _sending = false;
+  // A new field has no undo history, so a cleared number can't come back
+  int _submits = 0;
   bool _numberWrong = false;
   bool _expiryWrong = false;
   bool _cvvWrong = false;
@@ -80,6 +82,7 @@ class _CardsState extends ConsumerState<_Cards> {
     final expiry = RegExp(r'^(\d{2})/(\d{2})$').firstMatch(_expiry.text);
     final month = int.tryParse(expiry?.group(1) ?? '') ?? 0;
     setState(() {
+      _submits++;
       _numberWrong = number.length != 16;
       _expiryWrong = month < 1 || month > 12;
       _cvvWrong = !cvvOk;
@@ -157,100 +160,108 @@ class _CardsState extends ConsumerState<_Cards> {
     final colors = context.colors;
     final cards = ref.watch(cardsProvider(widget.session));
 
-    return ListView(
-      padding: const EdgeInsets.all(12),
-      children: [
-        const TestModeNote(),
-        cards.when(
-          skipLoadingOnRefresh: !cards.hasError,
-          loading: () => const SizedBox(height: 80, child: LoadingView()),
-          error: (error, stack) => ErrorView(
-            compact: true,
-            error: error,
-            onRetry: () => ref.invalidate(cardsProvider(widget.session)),
+    // Leaving during a call would leave checkout with an old list
+    return PopScope(
+      canPop: !_sending,
+      child: ListView(
+        padding: const EdgeInsets.all(12),
+        children: [
+          const TestModeNote(),
+          cards.when(
+            skipLoadingOnRefresh: !cards.hasError,
+            loading: () => const SizedBox(height: 80, child: LoadingView()),
+            error: (error, stack) => ErrorView(
+              compact: true,
+              error: error,
+              onRetry: () => ref.invalidate(cardsProvider(widget.session)),
+            ),
+            data: (items) => items.isEmpty
+                ? EmptyView(compact: true, message: t.noCards)
+                : Material(
+                    color: colors.card,
+                    borderRadius: BorderRadius.circular(16),
+                    clipBehavior: Clip.antiAlias,
+                    child: Column(
+                      children: [for (final card in items) _row(card)],
+                    ),
+                  ),
           ),
-          data: (items) => items.isEmpty
-              ? EmptyView(compact: true, message: t.noCards)
-              : Material(
-                  color: colors.card,
-                  borderRadius: BorderRadius.circular(16),
-                  clipBehavior: Clip.antiAlias,
-                  child: Column(
-                    children: [for (final card in items) _row(card)],
-                  ),
-                ),
-        ),
-        const SizedBox(height: 12),
-        BookingPanel(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(t.cardDetail, style: boldStyle),
-              const SizedBox(height: 8),
-              AppTextField(
-                label: t.cardNumber,
-                controller: _number,
-                enabled: !_sending,
-                sensitive: true,
-                prefixIcon: Icons.credit_card,
-                keyboardType: TextInputType.number,
-                inputFormatters: [
-                  FilteringTextInputFormatter.allow(RegExp('[0-9 ]')),
-                  LengthLimitingTextInputFormatter(19),
-                ],
-                errorText: _numberWrong ? t.errorCardNumber : null,
-              ),
-              const SizedBox(height: 8),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: AppTextField(
-                      label: t.cardExpiry,
-                      controller: _expiry,
-                      enabled: !_sending,
-                      sensitive: true,
-                      keyboardType: TextInputType.datetime,
-                      inputFormatters: [
-                        FilteringTextInputFormatter.allow(RegExp('[0-9/]')),
-                        LengthLimitingTextInputFormatter(5),
-                      ],
-                      errorText: _expiryWrong ? t.errorCardExpiryFormat : null,
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: AppTextField(
-                      label: t.cardCvv,
-                      controller: _cvv,
-                      enabled: !_sending,
-                      sensitive: true,
-                      isPassword: true,
-                      keyboardType: TextInputType.number,
-                      inputFormatters: [
-                        FilteringTextInputFormatter.digitsOnly,
-                        LengthLimitingTextInputFormatter(3),
-                      ],
-                      errorText: _cvvWrong ? t.errorCardCvv : null,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              Text(t.cardChargeHint, style: mutedStyle(context)),
-              if (_error != null) ...[
+          const SizedBox(height: 12),
+          BookingPanel(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(t.cardDetail, style: boldStyle),
                 const SizedBox(height: 8),
-                Text(
-                  planErrorText(context, _error!),
-                  style: TextStyle(color: colors.danger),
+                AppTextField(
+                  key: ValueKey(('number', _submits)),
+                  label: t.cardNumber,
+                  controller: _number,
+                  enabled: !_sending,
+                  sensitive: true,
+                  prefixIcon: Icons.credit_card,
+                  keyboardType: TextInputType.number,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.allow(RegExp('[0-9 ]')),
+                    LengthLimitingTextInputFormatter(19),
+                  ],
+                  errorText: _numberWrong ? t.errorCardNumber : null,
                 ),
+                const SizedBox(height: 8),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: AppTextField(
+                        label: t.cardExpiry,
+                        controller: _expiry,
+                        enabled: !_sending,
+                        sensitive: true,
+                        keyboardType: TextInputType.datetime,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.allow(RegExp('[0-9/]')),
+                          LengthLimitingTextInputFormatter(5),
+                        ],
+                        errorText: _expiryWrong
+                            ? t.errorCardExpiryFormat
+                            : null,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: AppTextField(
+                        key: ValueKey(('cvv', _submits)),
+                        label: t.cardCvv,
+                        controller: _cvv,
+                        enabled: !_sending,
+                        sensitive: true,
+                        isPassword: true,
+                        keyboardType: TextInputType.number,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                          LengthLimitingTextInputFormatter(3),
+                        ],
+                        errorText: _cvvWrong ? t.errorCardCvv : null,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Text(t.cardChargeHint, style: mutedStyle(context)),
+                if (_error != null) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    planErrorText(context, _error!),
+                    style: TextStyle(color: colors.danger),
+                  ),
+                ],
+                const SizedBox(height: 12),
+                AppButton(label: t.addCard, loading: _sending, onPressed: _add),
               ],
-              const SizedBox(height: 12),
-              AppButton(label: t.addCard, loading: _sending, onPressed: _add),
-            ],
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 

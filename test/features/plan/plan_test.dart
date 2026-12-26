@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:julnow_mobile/app.dart';
@@ -117,6 +117,7 @@ class FakeApi implements HttpClientAdapter {
     } else if (call == 'GET /api/auth/me/payment-methods') {
       body = {'items': cards};
     } else if (path.startsWith('/api/auth/me/payment-methods')) {
+      await wait?.future;
       error = cardError;
       if (error == null && options.method == 'POST') {
         code = 201;
@@ -354,6 +355,101 @@ void main() {
     expectSecretsEmpty(tester);
   });
 
+  testWidgets('undo does not bring the number or CVV back', (tester) async {
+    await open(tester, FakeApi(), '/payment-methods', token: owner);
+
+    // The second one is refused by the form, the fields are new again
+    for (final number in ['4242424242424242', '4242']) {
+      await tester.enterText(field('Card number'), number);
+      await tester.pump(const Duration(seconds: 1));
+      await tester.enterText(field('CVV'), '123');
+      await tester.pump(const Duration(seconds: 1));
+      await tap(tester, button('Add card'));
+
+      for (final label in ['Card number', 'CVV']) {
+        await tap(tester, field(label));
+        await tester.sendKeyDownEvent(LogicalKeyboardKey.control);
+        await tester.sendKeyEvent(LogicalKeyboardKey.keyZ);
+        await tester.sendKeyUpEvent(LogicalKeyboardKey.control);
+        await tester.pump(const Duration(seconds: 1));
+      }
+      expectSecretsEmpty(tester);
+    }
+  });
+
+  testWidgets('back waits for a card that is being added', (tester) async {
+    final api = FakeApi()..wait = Completer<void>();
+    await open(tester, api, '/payment-methods', token: owner);
+    await tester.enterText(field('Card number'), '4242424242424242');
+    await tester.enterText(field('Expiry (MM/YY)'), '12/30');
+    await tester.enterText(field('CVV'), '123');
+    await tester.tap(button('Add card'));
+    await tester.pump();
+
+    await tester.binding.handlePopRoute();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('Card details'), findsOneWidget);
+
+    api.wait!.complete();
+    await tester.pumpAndSettle();
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text('Card details'), findsNothing);
+  });
+
+  testWidgets('back waits for a payment', (tester) async {
+    final api = withCards()..wait = Completer<void>();
+    await open(tester, api, '/checkout/PRO', token: owner);
+    await tester.tap(button('Confirm & Pay'));
+    await tester.pump();
+
+    await tester.binding.handlePopRoute();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('VISA •••• 4242'), findsOneWidget);
+
+    api.wait!.complete();
+    await tester.pumpAndSettle();
+    expect(find.text('Payment successful'), findsOneWidget);
+  });
+
+  for (final (status, code) in [
+    (500, 'INTERNAL_ERROR'),
+    (503, 'SERVICE_UNAVAILABLE'),
+  ]) {
+    testWidgets('pay answers $status but the invoice is paid', (tester) async {
+      final api = withCards()
+        ..payError = (status, code)
+        ..invoiceStatus = 'PAID';
+      await open(tester, api, '/checkout/PRO', token: owner);
+      await tap(tester, button('Confirm & Pay'));
+
+      expect(api.calls, contains('GET /api/subscriptions/invoices/77'));
+      expect(find.text('Payment successful'), findsOneWidget);
+    });
+  }
+
+  testWidgets('trial days are kept only while the trial runs', (tester) async {
+    const kept = 'The trial days that are left are kept.';
+    final api = withCards();
+    await open(tester, api, '/plans', token: owner);
+    expect(find.text(kept), findsOneWidget);
+    unawaited(container.read(routerProvider).push('/checkout/PRO'));
+    await tester.pumpAndSettle();
+    expect(find.text(kept), findsOneWidget);
+  });
+
+  testWidgets('a plan that is over keeps no days', (tester) async {
+    final api = withCards()
+      ..mine = subscription('TRIAL', 'EXPIRED', limit: 0, days: -3);
+    await open(tester, api, '/plans', token: owner);
+    expect(button('Choose plan'), findsNWidgets(2));
+    expect(find.textContaining('are kept'), findsNothing);
+    unawaited(container.read(routerProvider).push('/checkout/PRO'));
+    await tester.pumpAndSettle();
+    expect(button('Confirm & Pay'), findsOneWidget);
+    expect(find.textContaining('are kept'), findsNothing);
+  });
+
   testWidgets('card fields are not autofilled or learned', (tester) async {
     await open(tester, FakeApi(), '/payment-methods', token: owner);
 
@@ -410,7 +506,7 @@ void main() {
     await open(tester, api, '/checkout/PRO', token: owner);
     await tap(tester, button('Confirm & Pay'));
 
-    expect(api.calls.last, 'GET /api/subscriptions/invoices/77');
+    expect(api.calls, contains('GET /api/subscriptions/invoices/77'));
     expect(find.text('Payment successful'), findsOneWidget);
   });
 

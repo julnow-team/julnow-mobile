@@ -51,11 +51,9 @@ class PlanStatusCard extends ConsumerWidget {
       name: planName(plan.planCode),
       badge: !plan.running
           ? t.planEnded
-          : switch (plan.status) {
-              'TRIALING' => t.planTrialRunning,
-              'ACTIVE' => t.planActive,
-              _ => t.planCancelled,
-            },
+          : plan.status == 'TRIALING'
+          ? t.planTrialRunning
+          : t.planActive,
       headline: plan.running
           ? t.daysLeft(plan.daysLeft(DateTime.now()))
           : t.daysLeft(0),

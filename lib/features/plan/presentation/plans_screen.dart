@@ -89,16 +89,19 @@ class _Plans extends ConsumerWidget {
     }
 
     final canChoose = current?.canChoosePlan ?? true;
+    // Nothing to say when the plan is over
     final note = !isOwner
         ? t.planTenantPaidHint
-        : canChoose
+        : !canChoose
+        ? t.planNoChange
+        : current!.trialRunning
         ? t.planDaysKept
-        : t.planNoChange;
+        : null;
 
     return ListView(
       padding: const EdgeInsets.all(12),
       children: [
-        Text(note, style: mutedStyle(context)),
+        if (note != null) Text(note, style: mutedStyle(context)),
         for (final plan in items)
           if (plan.code != 'TRIAL' ||
               !isOwner ||

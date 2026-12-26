@@ -41,6 +41,8 @@ class Subscription {
 
   bool get running => listingLimit > 0;
 
+  bool get trialRunning => status == 'TRIALING' && running;
+
   // A running paid plan can't be changed
   bool get canChoosePlan => !(status == 'ACTIVE' && running);
 

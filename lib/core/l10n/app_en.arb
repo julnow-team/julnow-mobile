@@ -839,9 +839,6 @@
   "planActive": "Active",
   "@planActive": { "description": "Status badge" },
 
-  "planCancelled": "Cancelled",
-  "@planCancelled": { "description": "Status badge" },
-
   "planEnded": "Ended",
   "@planEnded": { "description": "Status badge" },
 

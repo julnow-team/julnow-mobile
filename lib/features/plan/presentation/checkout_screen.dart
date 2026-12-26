@@ -86,10 +86,13 @@ class _CheckoutState extends ConsumerState<_Checkout> {
   }
 
   Future<void> _failed(int invoiceId, Object error) async {
+    if (!mounted) return;
     final code = error is ApiException ? error.code : null;
     // The charge may have worked: already paid, or the answer got lost
     if (code == 'INVOICE_NOT_PAYABLE' ||
         code == ApiException.networkError ||
+        code == 'INTERNAL_ERROR' ||
+        code == 'SERVICE_UNAVAILABLE' ||
         code == ApiException.unknownError) {
       try {
         final invoice = await ref
@@ -172,6 +175,14 @@ class _CheckoutState extends ConsumerState<_Checkout> {
   Widget _body() {
     final t = AppLocalizations.of(context);
     final checkout = ref.watch(checkoutProvider(_key));
+    // The plan we showed before is old
+    ref.listen(checkoutProvider(_key), (previous, next) {
+      final error = next.error;
+      if (error is ApiException && error.code == 'ALREADY_SUBSCRIBED') {
+        ref.invalidate(subscriptionProvider);
+        ref.invalidate(activeCountProvider);
+      }
+    });
 
     return checkout.when(
       skipLoadingOnRefresh: !checkout.hasError,
@@ -194,6 +205,9 @@ class _CheckoutState extends ConsumerState<_Checkout> {
     final items = cards.value ?? const [];
     final card =
         items.where((c) => c.id == _picked).firstOrNull ?? items.firstOrNull;
+    final trialRunning =
+        ref.watch(subscriptionProvider(widget.session)).value?.trialRunning ??
+        false;
     final total = boldStyle.copyWith(fontSize: 24, color: colors.price);
 
     return SafeArea(
@@ -219,7 +233,8 @@ class _CheckoutState extends ConsumerState<_Checkout> {
                     value: moneyText(invoice.amount),
                     style: total,
                   ),
-                  Text(t.planDaysKept, style: mutedStyle(context)),
+                  if (trialRunning)
+                    Text(t.planDaysKept, style: mutedStyle(context)),
                 ],
               ),
             ),

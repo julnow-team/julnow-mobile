@@ -935,9 +935,6 @@ class AppLocalizationsKm extends AppLocalizations {
   String get planActive => 'Active';
 
   @override
-  String get planCancelled => 'បានបោះបង់';
-
-  @override
   String get planEnded => 'ផុតកំណត់';
 
   @override
