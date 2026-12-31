@@ -10,6 +10,7 @@ import 'package:julnow_mobile/core/l10n/locale_provider.dart';
 import 'package:julnow_mobile/core/network/api_client.dart';
 import 'package:julnow_mobile/core/theme/app_colors.dart';
 import 'package:julnow_mobile/core/widgets/app_button.dart';
+import 'package:julnow_mobile/core/widgets/coming_soon.dart';
 import 'package:julnow_mobile/features/auth/data/token_storage.dart';
 import 'package:julnow_mobile/features/auth/presentation/session_provider.dart';
 import 'package:julnow_mobile/features/profile/presentation/settings_screen.dart';
@@ -133,6 +134,18 @@ void main() {
     expect(find.text('USD'), findsOneWidget);
     expect(find.text('Delete account'), findsNothing);
     expect(api.requests, isEmpty);
+  });
+
+  testWidgets('the rows without an API open Coming soon', (tester) async {
+    await pumpSettings(tester, FakeApi(), token: null);
+
+    for (final row in ['Notifications', 'Help Center', 'Terms & Privacy']) {
+      await tap(tester, find.text(row));
+      expect(find.byType(ComingSoonView), findsOneWidget);
+      await tester.tapAt(const Offset(10, 10));
+      await tester.pumpAndSettle();
+    }
+    expect(find.byType(Switch), findsOneWidget); // dark mode only
   });
 
   testWidgets('dark mode off changes the theme and is saved', (tester) async {

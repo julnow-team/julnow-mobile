@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_palette.dart';
+import '../../../core/widgets/coming_soon.dart';
 import '../../listing/data/listing_detail.dart';
 import '../../listing/presentation/listing_cover.dart';
 import '../../listing/presentation/price_text.dart';
@@ -342,6 +343,25 @@ class PriceBreakdown extends StatelessWidget {
           style: total,
         ),
       ],
+    );
+  }
+}
+
+class ReceiptButton extends StatelessWidget {
+  const ReceiptButton({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return FilledButton.icon(
+      onPressed: () =>
+          showComingSoon(context, icon: Icons.receipt_long_outlined),
+      icon: const Icon(Icons.download),
+      label: Text(AppLocalizations.of(context).downloadReceipt),
+      style: FilledButton.styleFrom(
+        backgroundColor: context.colors.card,
+        foregroundColor: context.colors.textPrimary,
+        minimumSize: const Size.fromHeight(48),
+      ),
     );
   }
 }

@@ -996,5 +996,77 @@
   "@paymentDone": { "description": "Result title" },
 
   "paymentDoneHint": "{plan} is active until {date}.",
-  "@paymentDoneHint": { "description": "Result text", "placeholders": { "plan": { "type": "String" }, "date": { "type": "String" } } }
+  "@paymentDoneHint": { "description": "Result text", "placeholders": { "plan": { "type": "String" }, "date": { "type": "String" } } },
+
+  "comingSoonTitle": "Coming soon",
+  "@comingSoonTitle": { "description": "Title of a feature that is not built yet" },
+
+  "comingSoonText": "This feature is still in development. It will be available in the next version.",
+  "@comingSoonText": { "description": "Line under Coming soon" },
+
+  "notifications": "Notifications",
+  "@notifications": { "description": "Bell on Home and row in Settings" },
+
+  "filter": "Filter",
+  "@filter": { "description": "Button next to the search box" },
+
+  "moreOptions": "More options",
+  "@moreOptions": { "description": "Three dots on the listing detail" },
+
+  "share": "Share",
+  "@share": { "description": "Listing menu" },
+
+  "report": "Report",
+  "@report": { "description": "Listing menu" },
+
+  "block": "Block",
+  "@block": { "description": "Listing menu" },
+
+  "tabOverview": "Overview",
+  "@tabOverview": { "description": "Listing detail tab" },
+
+  "tabAmenities": "Amenities",
+  "@tabAmenities": { "description": "Listing detail tab" },
+
+  "tabReviews": "Reviews",
+  "@tabReviews": { "description": "Listing detail tab" },
+
+  "message": "Message",
+  "@message": { "description": "Button next to the owner" },
+
+  "supportSection": "Support",
+  "@supportSection": { "description": "Group in Settings" },
+
+  "helpCenter": "Help Center",
+  "@helpCenter": { "description": "Row in Settings" },
+
+  "termsPrivacy": "Terms & Privacy",
+  "@termsPrivacy": { "description": "Row in Settings" },
+
+  "ownerDashboard": "Dashboard",
+  "@ownerDashboard": { "description": "Owner bottom nav" },
+
+  "tenantRoster": "Tenant Roster",
+  "@tenantRoster": { "description": "Owner bottom nav" },
+
+  "forgotPassword": "Forgot password?",
+  "@forgotPassword": { "description": "Link on Login" },
+
+  "agreeTerms": "By registering you agree to our",
+  "@agreeTerms": { "description": "Above the two links on Register" },
+
+  "termsOfService": "Terms of service",
+  "@termsOfService": { "description": "Link on Register" },
+
+  "privacyPolicy": "Privacy policy",
+  "@privacyPolicy": { "description": "Link on Register" },
+
+  "needHelp": "Need help?",
+  "@needHelp": { "description": "Link on the OTP screen" },
+
+  "cardPayment": "Credit/Debit card",
+  "@cardPayment": { "description": "Payment method of a booking" },
+
+  "downloadReceipt": "Download receipt",
+  "@downloadReceipt": { "description": "Button of a booking" }
 }

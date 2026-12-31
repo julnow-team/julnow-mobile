@@ -9,6 +9,7 @@ import '../../features/auth/presentation/verify_screen.dart';
 import '../../features/booking/presentation/booking_detail_screen.dart';
 import '../../features/booking/presentation/booking_screen.dart';
 import '../../features/booking/presentation/my_bookings_screen.dart';
+import '../../features/chat/presentation/messages_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/listing/presentation/listing_detail_screen.dart';
 import '../../features/onboarding/presentation/start_screen.dart';
@@ -69,6 +70,14 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(
             routes: [
               GoRoute(
+                path: '/messages',
+                builder: (context, state) => const MessagesScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
                 path: '/bookings',
                 builder: (context, state) => const MyBookingsScreen(),
               ),
@@ -88,7 +97,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/profile/edit',
         builder: (context, state) => const EditProfileScreen(),
       ),
-      // The same screen for owner mode, which has no tabs
+      // The same screen for owner mode, which is outside the tabs
       GoRoute(
         path: '/owner-settings',
         builder: (context, state) => const SettingsScreen(),

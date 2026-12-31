@@ -4,7 +4,9 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/theme/app_palette.dart';
+import '../../../core/widgets/app_bottom_nav.dart';
 import '../../../core/widgets/app_button.dart';
+import '../../../core/widgets/coming_soon.dart';
 import '../../../core/widgets/empty_view.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
@@ -43,7 +45,25 @@ class MyPropertiesScreen extends ConsumerWidget {
           : session.isLoading
           ? const LoadingView()
           : NotOwnerView(loggedIn: token != null),
+      bottomNavigationBar: token != null && isOwner
+          ? OwnerBottomNav(onTap: (tab) => _openTab(context, tab))
+          : null,
     );
+  }
+
+  void _openTab(BuildContext context, OwnerTab tab) {
+    switch (tab) {
+      case OwnerTab.dashboard:
+        showComingSoon(context, icon: Icons.insert_chart_outlined);
+      case OwnerTab.properties:
+        break; // already here
+      case OwnerTab.add:
+        context.push('/my-properties/new');
+      case OwnerTab.tenants:
+        showComingSoon(context, icon: Icons.group_outlined);
+      case OwnerTab.settings:
+        context.push('/owner-settings');
+    }
   }
 }
 

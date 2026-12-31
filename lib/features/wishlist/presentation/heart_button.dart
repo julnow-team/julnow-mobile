@@ -9,6 +9,16 @@ import '../../auth/presentation/session_provider.dart';
 import '../../booking/presentation/book_now_bar.dart';
 import 'wishlist_provider.dart';
 
+// Round button on a photo
+ButtonStyle photoButtonStyle(BuildContext context, double size) {
+  return IconButton.styleFrom(
+    fixedSize: Size.square(size),
+    minimumSize: Size.square(size),
+    foregroundColor: context.colors.textPrimary,
+    backgroundColor: context.colors.background.withValues(alpha: 0.7),
+  );
+}
+
 // Round heart on a photo. A guest goes to Login.
 class HeartButton extends ConsumerWidget {
   const HeartButton({super.key, required this.listingId, this.size = 40});
@@ -50,12 +60,7 @@ class HeartButton extends ConsumerWidget {
       padding: EdgeInsets.zero,
       iconSize: size * 0.6,
       icon: Icon(saved ? Icons.favorite : Icons.favorite_border),
-      style: IconButton.styleFrom(
-        fixedSize: Size.square(size),
-        minimumSize: Size.square(size),
-        foregroundColor: context.colors.textPrimary,
-        backgroundColor: context.colors.background.withValues(alpha: 0.7),
-      ),
+      style: photoButtonStyle(context, size),
     );
   }
 }

@@ -1174,4 +1174,77 @@ class AppLocalizationsEn extends AppLocalizations {
   String paymentDoneHint(String plan, String date) {
     return '$plan is active until $date.';
   }
+
+  @override
+  String get comingSoonTitle => 'Coming soon';
+
+  @override
+  String get comingSoonText =>
+      'This feature is still in development. It will be available in the next version.';
+
+  @override
+  String get notifications => 'Notifications';
+
+  @override
+  String get filter => 'Filter';
+
+  @override
+  String get moreOptions => 'More options';
+
+  @override
+  String get share => 'Share';
+
+  @override
+  String get report => 'Report';
+
+  @override
+  String get block => 'Block';
+
+  @override
+  String get tabOverview => 'Overview';
+
+  @override
+  String get tabAmenities => 'Amenities';
+
+  @override
+  String get tabReviews => 'Reviews';
+
+  @override
+  String get message => 'Message';
+
+  @override
+  String get supportSection => 'Support';
+
+  @override
+  String get helpCenter => 'Help Center';
+
+  @override
+  String get termsPrivacy => 'Terms & Privacy';
+
+  @override
+  String get ownerDashboard => 'Dashboard';
+
+  @override
+  String get tenantRoster => 'Tenant Roster';
+
+  @override
+  String get forgotPassword => 'Forgot password?';
+
+  @override
+  String get agreeTerms => 'By registering you agree to our';
+
+  @override
+  String get termsOfService => 'Terms of service';
+
+  @override
+  String get privacyPolicy => 'Privacy policy';
+
+  @override
+  String get needHelp => 'Need help?';
+
+  @override
+  String get cardPayment => 'Credit/Debit card';
+
+  @override
+  String get downloadReceipt => 'Download receipt';
 }

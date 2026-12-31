@@ -6,13 +6,14 @@ import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/l10n/locale_provider.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/theme_provider.dart';
+import '../../../core/widgets/coming_soon.dart';
 import '../../../core/widgets/language_button.dart';
 import '../../auth/presentation/session_provider.dart';
 import '../../owner/presentation/owner_mode_provider.dart';
 import 'delete_account_dialog.dart';
 import 'profile_header.dart';
 
-// Setting screen from Figma, only the rows that work today
+// Setting screen from Figma
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
@@ -100,6 +101,14 @@ class SettingsScreen extends ConsumerWidget {
           _SectionTitle(t.preferenceSection),
           _Group(
             children: [
+              // A row and not a switch, there is nothing to switch yet
+              ListTile(
+                leading: const Icon(Icons.notifications_outlined),
+                title: Text(t.notifications),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () =>
+                    showComingSoon(context, icon: Icons.notifications_outlined),
+              ),
               ListTile(
                 leading: const Icon(Icons.language),
                 title: Text(t.language),
@@ -123,6 +132,24 @@ class SettingsScreen extends ConsumerWidget {
                 value: ref.watch(darkModeProvider),
                 onChanged: (value) =>
                     ref.read(darkModeProvider.notifier).set(value),
+              ),
+            ],
+          ),
+          _SectionTitle(t.supportSection),
+          _Group(
+            children: [
+              ListTile(
+                leading: const Icon(Icons.help_outline),
+                title: Text(t.helpCenter),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => showComingSoon(context, icon: Icons.help_outline),
+              ),
+              ListTile(
+                leading: const Icon(Icons.privacy_tip_outlined),
+                title: Text(t.termsPrivacy),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () =>
+                    showComingSoon(context, icon: Icons.privacy_tip_outlined),
               ),
             ],
           ),

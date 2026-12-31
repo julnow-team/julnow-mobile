@@ -5,6 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:julnow_mobile/app.dart';
 import 'package:julnow_mobile/core/l10n/locale_provider.dart';
 import 'package:julnow_mobile/core/network/api_client.dart';
+import 'package:julnow_mobile/core/router/app_router.dart';
+import 'package:julnow_mobile/core/widgets/coming_soon.dart';
 import 'package:julnow_mobile/features/auth/data/token_storage.dart';
 import 'package:julnow_mobile/features/auth/presentation/login_screen.dart';
 import 'package:julnow_mobile/features/auth/presentation/session_provider.dart';
@@ -104,6 +106,54 @@ void main() {
 
     expect(container.read(loggedInProvider), isTrue);
     expect(find.byType(HomeScreen), findsOneWidget);
+    expect(find.byType(LoginScreen), findsNothing);
+  });
+
+  testWidgets('the links without an API open Coming soon', (tester) async {
+    await pumpApp(tester);
+    await openLogin(tester);
+    Future<void> opensAndCloses(String link) async {
+      await tester.ensureVisible(find.text(link));
+      await tester.tap(find.text(link));
+      await tester.pumpAndSettle();
+      expect(find.byType(ComingSoonView), findsOneWidget);
+      await tester.tapAt(const Offset(10, 10));
+      await tester.pumpAndSettle();
+    }
+
+    await opensAndCloses('Forgot password?');
+    await tester.tap(find.text('Register'));
+    await tester.pumpAndSettle();
+    await opensAndCloses('Terms of service');
+    await opensAndCloses('Privacy policy');
+
+    container.read(routerProvider).push('/verify');
+    await tester.pumpAndSettle();
+    await opensAndCloses('Need help?');
+  });
+
+  testWidgets('Forgot password is off while a login runs', (tester) async {
+    await pumpApp(tester);
+    await openLogin(tester);
+    // Holds the request until the test answers it
+    late void Function() answer;
+    dio.interceptors.add(
+      InterceptorsWrapper(
+        onRequest: (options, handler) => answer = () => handler.resolve(
+          Response(requestOptions: options, data: {'accessToken': 'abc'}),
+        ),
+      ),
+    );
+    await tester.enterText(find.byType(TextField).first, 'dara@example.com');
+    await tester.enterText(find.byType(TextField).last, 'password1');
+    await tester.tap(find.byType(FilledButton));
+    await tester.pump(const Duration(milliseconds: 100));
+
+    final link = find.widgetWithText(TextButton, 'Forgot password?');
+    expect(tester.widget<TextButton>(link).onPressed, isNull);
+
+    answer();
+    await tester.pumpAndSettle();
     expect(find.byType(LoginScreen), findsNothing);
   });
 

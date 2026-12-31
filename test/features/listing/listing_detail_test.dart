@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:julnow_mobile/core/network/api_exception.dart';
 import 'package:julnow_mobile/core/theme/app_colors.dart';
+import 'package:julnow_mobile/core/widgets/coming_soon.dart';
 import 'package:julnow_mobile/core/widgets/loading_view.dart';
 import 'package:julnow_mobile/features/category/data/category.dart';
 import 'package:julnow_mobile/features/category/data/category_repository.dart';
@@ -102,7 +103,7 @@ void main() {
     expect(find.byType(LoadingView), findsOneWidget);
   });
 
-  testWidgets('a property shows its boxes, rows and no owner', (tester) async {
+  testWidgets('a property shows its boxes, rows and owner row', (tester) async {
     final repository = await pumpDetail(tester, (id) async => sampleDetail());
     await tester.pumpAndSettle();
 
@@ -117,7 +118,8 @@ void main() {
     expect(find.text('Fully furnished'), findsOneWidget);
     expect(find.text('5 years'), findsOneWidget);
     expect(find.text('Available'), findsNothing);
-    expect(find.textContaining('Owner'), findsNothing);
+    // Only the word, the API sends no name or photo
+    expect(find.text('Owner'), findsOneWidget);
     // No photo: the placeholder and no counter
     expect(find.byIcon(Icons.image_outlined), findsOneWidget);
     expect(find.byType(PageView), findsNothing);
@@ -170,6 +172,47 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('2/2'), findsOneWidget);
+  });
+
+  testWidgets('tabs, menu and Message open Coming soon', (tester) async {
+    await pumpDetail(tester, (id) async => sampleDetail());
+    await tester.pumpAndSettle();
+    Future<void> tap(Finder finder) async {
+      await tester.tap(finder);
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> opensAndCloses(Finder finder) async {
+      await tap(finder);
+      expect(find.byType(ComingSoonView), findsOneWidget);
+      await tester.tapAt(const Offset(10, 10));
+      await tester.pumpAndSettle();
+      expect(find.byType(ComingSoonView), findsNothing);
+    }
+
+    await tap(find.text('Overview'));
+    expect(find.byType(ComingSoonView), findsNothing);
+    for (final name in ['Amenities', 'Location', 'Reviews', 'Message']) {
+      await opensAndCloses(find.text(name));
+    }
+    for (final item in ['Share', 'Report', 'Block']) {
+      await tap(find.byTooltip('More options'));
+      await opensAndCloses(find.text(item));
+    }
+  });
+
+  testWidgets('a vehicle fits 320px in Khmer', (tester) async {
+    await pumpDetail(
+      tester,
+      (id) async => sampleDetail({'category': 'TRAVEL', 'property': null}),
+      language: 'km',
+    );
+    tester.view.physicalSize = const Size(320, 2000);
+    await tester.pumpAndSettle();
+
+    expect(find.text('បរិក្ខារ'), findsOneWidget);
+    expect(find.text('ផ្ញើសារ'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('404: the listing is gone, no retry', (tester) async {

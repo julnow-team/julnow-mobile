@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/theme/app_palette.dart';
+import '../../../core/widgets/coming_soon.dart';
 import '../../../core/widgets/language_button.dart';
 import '../../auth/presentation/session_provider.dart';
 import '../../category/presentation/categories_provider.dart';
@@ -66,6 +67,12 @@ class HomeScreen extends ConsumerWidget {
               child: Text(t.logIn),
             ),
           const LanguageButton(),
+          IconButton(
+            onPressed: () =>
+                showComingSoon(context, icon: Icons.notifications_outlined),
+            tooltip: t.notifications,
+            icon: const Icon(Icons.notifications_outlined),
+          ),
         ],
       ),
       body: RefreshIndicator(
@@ -77,7 +84,17 @@ class HomeScreen extends ConsumerWidget {
               padding: const EdgeInsets.fromLTRB(6, 4, 6, 12),
               sliver: SliverList.list(
                 children: [
-                  const SearchField(),
+                  // The button gets the height of the search box
+                  const IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(child: SearchField()),
+                        SizedBox(width: 8),
+                        _FilterButton(),
+                      ],
+                    ),
+                  ),
                   const SizedBox(height: 12),
                   Text(
                     t.categoriesTitle,
@@ -101,6 +118,35 @@ class HomeScreen extends ConsumerWidget {
             const SliverPadding(padding: EdgeInsets.only(bottom: 16)),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _FilterButton extends StatelessWidget {
+  const _FilterButton();
+
+  @override
+  Widget build(BuildContext context) {
+    return TextButton.icon(
+      onPressed: () => showComingSoon(context, icon: Icons.tune),
+      icon: const Icon(Icons.tune, size: 18),
+      label: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(AppLocalizations.of(context).filter),
+          const Icon(Icons.keyboard_arrow_down, size: 16),
+        ],
+      ),
+      style: TextButton.styleFrom(
+        minimumSize: const Size(0, 36),
+        padding: const EdgeInsets.symmetric(horizontal: 10),
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        visualDensity: VisualDensity.standard,
+        foregroundColor: context.colors.textMuted,
+        backgroundColor: context.colors.searchField,
+        textStyle: const TextStyle(fontFamily: 'Kantumruy Pro', fontSize: 12),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       ),
     );
   }

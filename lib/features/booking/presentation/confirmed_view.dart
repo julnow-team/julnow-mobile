@@ -70,6 +70,8 @@ class ConfirmedView extends StatelessWidget {
         const SizedBox(height: 16),
         AppButton(label: t.myBookings, onPressed: onMyBookings),
         const SizedBox(height: 8),
+        const ReceiptButton(),
+        const SizedBox(height: 8),
         TextButton(onPressed: () => context.go('/'), child: Text(t.backToHome)),
       ],
     );

@@ -14,6 +14,7 @@ import '../../category/presentation/categories_provider.dart';
 import '../../wishlist/presentation/heart_button.dart';
 import '../data/listing_detail.dart';
 import 'listing_info.dart';
+import 'listing_more.dart';
 import 'listing_photos.dart';
 import 'listings_provider.dart';
 import 'price_text.dart';
@@ -89,7 +90,14 @@ class _Detail extends ConsumerWidget {
     final description = listing.description;
 
     return _TopBar(
-      action: HeartButton(listingId: listing.id),
+      action: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          HeartButton(listingId: listing.id),
+          const SizedBox(width: 8),
+          const ListingMenuButton(),
+        ],
+      ),
       child: ListView(
         padding: EdgeInsets.only(
           bottom: 24 + MediaQuery.paddingOf(context).bottom,
@@ -169,6 +177,7 @@ class _Detail extends ConsumerWidget {
                 ),
                 if (listing.property case final property?)
                   ListingStats(property: property),
+                const ListingTabs(),
                 // Vehicles show it as in Figma, others only when taken
                 if (vehicle != null || occupied)
                   _Availability(occupied: occupied),
@@ -185,6 +194,7 @@ class _Detail extends ConsumerWidget {
                   Text(description, style: const TextStyle(fontSize: 13)),
                 ],
                 ListingKeyInfo(listing: listing, typeName: typeName),
+                const ListingOwnerRow(),
               ],
             ),
           ),
@@ -194,7 +204,7 @@ class _Detail extends ConsumerWidget {
   }
 }
 
-// Back and heart float on the photos, a solid bar comes once they scroll away
+// Back, heart and menu float on the photos, a solid bar comes once they scroll away
 class _TopBar extends StatefulWidget {
   const _TopBar({required this.action, required this.child});
 

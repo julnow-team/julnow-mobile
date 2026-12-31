@@ -8,12 +8,16 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:julnow_mobile/app.dart';
 import 'package:julnow_mobile/core/l10n/locale_provider.dart';
 import 'package:julnow_mobile/core/network/api_client.dart';
+import 'package:julnow_mobile/core/widgets/app_bottom_nav.dart';
+import 'package:julnow_mobile/core/widgets/coming_soon.dart';
 import 'package:julnow_mobile/features/auth/data/token_role.dart';
 import 'package:julnow_mobile/features/auth/data/token_storage.dart';
 import 'package:julnow_mobile/features/auth/presentation/session_provider.dart';
+import 'package:julnow_mobile/features/owner/presentation/listing_form_screen.dart';
 import 'package:julnow_mobile/features/owner/presentation/my_properties_screen.dart';
 import 'package:julnow_mobile/features/owner/presentation/my_property_card.dart';
 import 'package:julnow_mobile/features/owner/presentation/owner_mode_provider.dart';
+import 'package:julnow_mobile/features/profile/presentation/settings_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../helpers/fake_token_storage.dart';
@@ -340,6 +344,32 @@ void main() {
     expect(find.byType(MyPropertiesScreen), findsNothing);
     expect(container.read(loggedInProvider), isFalse);
     expect(container.read(ownerModeProvider), isFalse);
+  });
+
+  testWidgets('the owner bar: markers, Add and Settings', (tester) async {
+    await pumpApp(tester, FakeApi(), token: owner, ownerMode: true);
+
+    for (final name in ['Dashboard', 'Tenant Roster']) {
+      await tap(tester, find.byTooltip(name));
+      expect(find.byType(ComingSoonView), findsOneWidget);
+      await tester.tapAt(const Offset(10, 10));
+      await tester.pumpAndSettle();
+    }
+    await tap(tester, find.byTooltip('My Properties'));
+    expect(find.byType(MyPropertiesScreen), findsOneWidget);
+
+    await tap(tester, find.byTooltip('Add listing'));
+    expect(find.byType(ListingFormScreen), findsOneWidget);
+    await tap(tester, find.byType(BackButton));
+
+    await tap(tester, find.byTooltip('Settings'));
+    expect(find.byType(SettingsScreen), findsOneWidget);
+  });
+
+  testWidgets('a tenant in owner mode has no owner bar', (tester) async {
+    await pumpApp(tester, FakeApi(), token: tenant, ownerMode: true);
+
+    expect(find.byType(OwnerBottomNav), findsNothing);
   });
 
   testWidgets('Khmer texts', (tester) async {
