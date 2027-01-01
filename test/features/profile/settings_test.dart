@@ -9,10 +9,13 @@ import 'package:julnow_mobile/app.dart';
 import 'package:julnow_mobile/core/l10n/locale_provider.dart';
 import 'package:julnow_mobile/core/network/api_client.dart';
 import 'package:julnow_mobile/core/theme/app_colors.dart';
+import 'package:julnow_mobile/core/theme/theme_provider.dart';
 import 'package:julnow_mobile/core/widgets/app_button.dart';
 import 'package:julnow_mobile/core/widgets/coming_soon.dart';
 import 'package:julnow_mobile/features/auth/data/token_storage.dart';
 import 'package:julnow_mobile/features/auth/presentation/session_provider.dart';
+import 'package:julnow_mobile/features/owner/presentation/account_drawer.dart';
+import 'package:julnow_mobile/features/profile/presentation/edit_profile_screen.dart';
 import 'package:julnow_mobile/features/profile/presentation/settings_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -27,7 +30,8 @@ class FakeApi implements HttpClientAdapter {
     'location': 'Phnom Penh',
     'bio': null,
   };
-  // Error answers of PUT and DELETE, null = it works
+  // Error answers of GET, PUT and DELETE, null = it works
+  (int, String)? loadError;
   (int, String)? saveError;
   (int, String)? deleteError;
   final List<RequestOptions> requests = [];
@@ -45,6 +49,7 @@ class FakeApi implements HttpClientAdapter {
     } else if (options.path == '/api/auth/me') {
       requests.add(options);
       final error = switch (options.method) {
+        'GET' => loadError,
         'PUT' => saveError,
         'DELETE' => deleteError,
         _ => null,
@@ -125,6 +130,49 @@ Future<void> deleteWith(WidgetTester tester, String password) async {
 }
 
 void main() {
+  testWidgets('the side menu shows the profile, My Profile and Dark mode', (
+    tester,
+  ) async {
+    final api = FakeApi();
+    await pumpSettings(tester, api);
+    await tap(tester, find.byTooltip('Home'));
+    await tap(tester, find.byTooltip('Menu'));
+
+    final menu = find.byType(AccountDrawer);
+    Finder inMenu(String text) =>
+        find.descendant(of: menu, matching: find.text(text));
+    expect(inMenu(api.profile['fullName'] as String), findsOneWidget);
+    expect(inMenu(api.profile['email'] as String), findsOneWidget);
+
+    final before = container.read(darkModeProvider);
+    await tap(tester, inMenu('Dark mode'));
+    expect(container.read(darkModeProvider), !before);
+
+    await tap(tester, inMenu('My Profile'));
+    expect(find.byType(EditProfileScreen), findsOneWidget);
+    expect(menu, findsNothing);
+  });
+
+  testWidgets('pull to refresh on Home loads a failed profile again', (
+    tester,
+  ) async {
+    final api = FakeApi()..loadError = (500, 'INTERNAL_ERROR');
+    await pumpSettings(tester, api);
+    await tap(tester, find.byTooltip('Home'));
+
+    api.loadError = null;
+    await tester.fling(find.text('Categories'), const Offset(0, 900), 2000);
+    await tester.pumpAndSettle();
+    await tap(tester, find.byTooltip('Menu'));
+    expect(
+      find.descendant(
+        of: find.byType(AccountDrawer),
+        matching: find.text('Sok Dara'),
+      ),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('a guest sees Log in and the preferences only', (tester) async {
     final api = FakeApi();
     await pumpSettings(tester, api, token: null);

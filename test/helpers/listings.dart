@@ -2,7 +2,11 @@ import 'package:julnow_mobile/features/listing/data/listing.dart';
 import 'package:julnow_mobile/features/listing/data/listing_detail.dart';
 import 'package:julnow_mobile/features/listing/data/listing_repository.dart';
 
-Listing sampleListing(int id, {String? title}) {
+Listing sampleListing(
+  int id, {
+  String? title,
+  Map<String, dynamic> changes = const {},
+}) {
   return Listing.fromJson({
     'id': id,
     'title': title ?? 'Listing $id',
@@ -19,6 +23,7 @@ Listing sampleListing(int id, {String? title}) {
     'ratingAvg': null,
     'ratingCount': 0,
     'createdAt': '2026-12-01T08:30:00Z',
+    ...changes,
   });
 }
 

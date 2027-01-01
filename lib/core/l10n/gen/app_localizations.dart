@@ -2299,6 +2299,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Download receipt'**
   String get downloadReceipt;
+
+  /// Home header, above the picked province
+  ///
+  /// In en, this message translates to:
+  /// **'Current Location'**
+  String get currentLocation;
+
+  /// Home header
+  ///
+  /// In en, this message translates to:
+  /// **'{province}, Cambodia'**
+  String provinceCambodia(String province);
+
+  /// Title of the province list
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a province'**
+  String get chooseProvince;
+
+  /// Home title, when the API sends featured listings
+  ///
+  /// In en, this message translates to:
+  /// **'Featured properties'**
+  String get featuredProperties;
+
+  /// Home title, when nothing is featured
+  ///
+  /// In en, this message translates to:
+  /// **'Newest properties'**
+  String get newestProperties;
+
+  /// Home title
+  ///
+  /// In en, this message translates to:
+  /// **'Near You'**
+  String get nearYou;
+
+  /// Under Near You
+  ///
+  /// In en, this message translates to:
+  /// **'No listings in {province} yet.'**
+  String nearYouEmpty(String province);
+
+  /// Row of the side menu
+  ///
+  /// In en, this message translates to:
+  /// **'My Profile'**
+  String get myProfile;
 }
 
 class _AppLocalizationsDelegate

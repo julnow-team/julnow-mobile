@@ -2,7 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:julnow_mobile/core/l10n/locale_provider.dart';
 import 'package:julnow_mobile/core/network/api_exception.dart';
 import 'package:julnow_mobile/core/widgets/coming_soon.dart';
 import 'package:julnow_mobile/core/widgets/loading_view.dart';
@@ -13,6 +15,7 @@ import 'package:julnow_mobile/features/home/presentation/home_screen.dart';
 import 'package:julnow_mobile/features/listing/data/listing.dart';
 import 'package:julnow_mobile/features/listing/data/listing_repository.dart';
 import 'package:julnow_mobile/features/listing/presentation/listing_card.dart';
+import 'package:julnow_mobile/features/listing/presentation/listing_carousel.dart';
 import 'package:julnow_mobile/features/listing/presentation/search_field.dart';
 
 import '../../helpers/fake_token_storage.dart';
@@ -156,6 +159,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(repository.calls.map((c) => (c.category, c.size)), [
+      (null, 50),
       ('RENTAL', 3),
       ('STAY', 3),
     ]);
@@ -163,6 +167,111 @@ void main() {
     // Card and section title; Stay has only its card
     expect(find.text('Rental'), findsNWidgets(2));
     expect(find.text('Stay'), findsOneWidget);
+  });
+
+  testWidgets('newest properties until the API sends a featured one', (
+    tester,
+  ) async {
+    var items = [
+      sampleListing(1, changes: {'category': 'TRAVEL'}),
+      sampleListing(2),
+      sampleListing(3),
+    ];
+    final repository = FakeListingRepository(
+      (call) async => ListingPage(items: items, page: 0, totalPages: 1),
+    );
+    await pumpHome(tester, repository);
+    await tester.pumpAndSettle();
+
+    List<int> shown() => [
+      for (final l
+          in tester.widget<ListingCarousel>(find.byType(ListingCarousel)).items)
+        l.id,
+    ];
+    expect(find.text('Newest properties'), findsOneWidget);
+    expect(shown(), [2, 3]);
+
+    items = [
+      sampleListing(2),
+      sampleListing(3, changes: {'isFeatured': true}),
+    ];
+    await tester.fling(find.text('Categories'), const Offset(0, 2000), 3000);
+    await tester.pumpAndSettle();
+    expect(find.text('Featured properties'), findsOneWidget);
+    expect(find.text('Newest properties'), findsNothing);
+    expect(shown(), [3]);
+  });
+
+  testWidgets('long texts and the carousel fit 320px in Khmer', (tester) async {
+    tester.view.physicalSize = const Size(320, 4000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final items = [
+      for (var id = 1; id <= 20; id++)
+        sampleListing(
+          id,
+          title: 'បន្ទប់ជួលធំទូលាយនៅជិតផ្សារទំនើប $id',
+          changes: {'area': 'Boeung Keng Kang Ti Muoy', 'isFeatured': true},
+        ),
+    ];
+    await pumpTestApp(
+      tester,
+      const HomeScreen(),
+      language: 'km',
+      overrides: [
+        categoryRepositoryProvider.overrideWithValue(FixedCategoryRepository()),
+        listingRepositoryProvider.overrideWithValue(
+          FakeListingRepository(
+            (call) async => ListingPage(items: items, page: 0, totalPages: 1),
+          ),
+        ),
+        tokenStorageProvider.overrideWithValue(FakeTokenStorage()),
+      ],
+    );
+    await tester.pumpAndSettle();
+
+    final carousel = find.byType(ListingCarousel);
+    expect(tester.widget<ListingCarousel>(carousel).items, hasLength(10));
+    expect(
+      find.bySemanticsLabel(RegExp('ផ្សារទំនើប 1, Boeung Keng Kang')),
+      findsWidgets,
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Near You follows the picked province and it is saved', (
+    tester,
+  ) async {
+    final repository = FakeListingRepository(
+      (call) async => call.size == 50
+          ? ListingPage(
+              items: [
+                sampleListing(1, changes: {'province': 'Kampot'}),
+                sampleListing(2, changes: {'province': ' kampot '}),
+                sampleListing(3, changes: {'province': 'Kep'}),
+              ],
+              page: 0,
+              totalPages: 1,
+            )
+          : pageOf(call.category == 'RENTAL' ? [9] : []),
+    );
+    await pumpHome(tester, repository);
+    await tester.pumpAndSettle();
+    expect(find.text('No listings in Phnom Penh yet.'), findsOneWidget);
+    expect(find.byType(ListingCard), findsOneWidget);
+
+    await tester.tap(find.text('Current Location'));
+    await tester.pumpAndSettle();
+    // Kampot is written in two ways but listed once
+    expect(find.byType(ListTile), findsNWidgets(3));
+    await tester.tap(find.widgetWithText(ListTile, 'Kampot'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Kampot, Cambodia'), findsOneWidget);
+    expect(find.byType(ListingCard), findsNWidgets(3));
+    final context = tester.element(find.byType(HomeScreen));
+    final prefs = ProviderScope.containerOf(context).read(prefsProvider);
+    expect(prefs.getString('homeProvince'), 'Kampot');
   });
 
   testWidgets('All: nothing to show', (tester) async {

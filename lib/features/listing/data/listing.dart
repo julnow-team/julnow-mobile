@@ -16,6 +16,7 @@ class Listing {
     required this.ratingAvg,
     required this.ratingCount,
     required this.createdAt,
+    this.isFeatured = false,
   });
 
   final int id;
@@ -33,6 +34,10 @@ class Listing {
   final double? ratingAvg;
   final int ratingCount;
   final DateTime createdAt;
+  final bool isFeatured;
+
+  // "BKK1, Phnom Penh"
+  String get place => area == null ? province : '$area, $province';
 
   factory Listing.fromJson(Map<String, dynamic> json) {
     return Listing(
@@ -51,6 +56,8 @@ class Listing {
       ratingAvg: (json['ratingAvg'] as num?)?.toDouble(),
       ratingCount: json['ratingCount'] as int,
       createdAt: DateTime.parse(json['createdAt'] as String),
+      // The API does not send it yet
+      isFeatured: json['isFeatured'] as bool? ?? false,
     );
   }
 }

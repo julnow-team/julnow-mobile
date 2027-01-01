@@ -1068,5 +1068,35 @@
   "@cardPayment": { "description": "Payment method of a booking" },
 
   "downloadReceipt": "Download receipt",
-  "@downloadReceipt": { "description": "Button of a booking" }
+  "@downloadReceipt": { "description": "Button of a booking" },
+
+  "currentLocation": "Current Location",
+  "@currentLocation": { "description": "Home header, above the picked province" },
+
+  "provinceCambodia": "{province}, Cambodia",
+  "@provinceCambodia": {
+    "description": "Home header",
+    "placeholders": { "province": { "type": "String" } }
+  },
+
+  "chooseProvince": "Choose a province",
+  "@chooseProvince": { "description": "Title of the province list" },
+
+  "featuredProperties": "Featured properties",
+  "@featuredProperties": { "description": "Home title, when the API sends featured listings" },
+
+  "newestProperties": "Newest properties",
+  "@newestProperties": { "description": "Home title, when nothing is featured" },
+
+  "nearYou": "Near You",
+  "@nearYou": { "description": "Home title" },
+
+  "nearYouEmpty": "No listings in {province} yet.",
+  "@nearYouEmpty": {
+    "description": "Under Near You",
+    "placeholders": { "province": { "type": "String" } }
+  },
+
+  "myProfile": "My Profile",
+  "@myProfile": { "description": "Row of the side menu" }
 }

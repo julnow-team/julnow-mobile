@@ -430,5 +430,13 @@
   "privacyPolicy": "គោលការណ៍ឯកជនភាព",
   "needHelp": "ត្រូវការជំនួយ?",
   "cardPayment": "Credit/Debit Card",
-  "downloadReceipt": "ទាញយក Receipt"
+  "downloadReceipt": "ទាញយក Receipt",
+  "currentLocation": "ទីតាំងបច្ចុប្បន្ន",
+  "provinceCambodia": "{province}, កម្ពុជា",
+  "chooseProvince": "ជ្រើសរើសខេត្ត",
+  "featuredProperties": "អចលនទ្រព្យពិសេស",
+  "newestProperties": "អចលនទ្រព្យថ្មីៗ",
+  "nearYou": "នៅជិតអ្នក",
+  "nearYouEmpty": "មិនទាន់មានការបង្ហោះនៅ {province} ទេ។",
+  "myProfile": "Profile របស់ខ្ញុំ"
 }

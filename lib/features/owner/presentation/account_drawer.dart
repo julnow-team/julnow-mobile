@@ -5,19 +5,22 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/theme/app_palette.dart';
+import '../../../core/theme/theme_provider.dart';
 import '../../../core/widgets/language_button.dart';
 import '../../auth/presentation/session_provider.dart';
+import '../../profile/presentation/profile_avatar.dart';
+import '../../profile/presentation/profile_provider.dart';
 import 'become_owner_dialog.dart';
 import 'owner_mode_provider.dart';
 
-// Side menu from Figma, only the rows that work today
+// Side menu from Figma
 class AccountDrawer extends ConsumerWidget {
   const AccountDrawer({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = AppLocalizations.of(context);
-    final loggedIn = ref.watch(loggedInProvider);
+    final session = ref.watch(sessionProvider).value;
     final isOwner = ref.watch(isOwnerProvider);
     final ownerMode = isOwner && ref.watch(ownerModeProvider);
 
@@ -41,7 +44,9 @@ class AccountDrawer extends ConsumerWidget {
         child: ListView(
           padding: const EdgeInsets.all(8),
           children: [
-            if (loggedIn)
+            if (session != null) ...[
+              _ProfileRow(session: session),
+              Divider(color: context.colors.border),
               SegmentedButton<bool>(
                 showSelectedIcon: false,
                 style: SegmentedButton.styleFrom(
@@ -56,13 +61,25 @@ class AccountDrawer extends ConsumerWidget {
                 selected: {ownerMode},
                 onSelectionChanged: (value) => switchMode(value.first),
               ),
+            ],
             Divider(color: context.colors.border),
             ListTile(
               leading: const Icon(CupertinoIcons.globe),
               title: Text(t.language),
               trailing: const LanguageButton(),
             ),
-            if (loggedIn && !ownerMode)
+            Divider(color: context.colors.border),
+            if (session != null)
+              ListTile(
+                leading: const Icon(CupertinoIcons.person),
+                title: Text(t.myProfile),
+                onTap: () {
+                  final router = GoRouter.of(context);
+                  Scaffold.of(context).closeDrawer();
+                  router.push('/profile/edit');
+                },
+              ),
+            if (session != null && !ownerMode)
               ListTile(
                 leading: const Icon(CupertinoIcons.calendar),
                 title: Text(t.myBookings),
@@ -72,7 +89,14 @@ class AccountDrawer extends ConsumerWidget {
                   router.go('/bookings');
                 },
               ),
-            if (loggedIn) ...[
+            SwitchListTile(
+              secondary: const Icon(CupertinoIcons.moon),
+              title: Text(t.darkMode),
+              value: ref.watch(darkModeProvider),
+              onChanged: (value) =>
+                  ref.read(darkModeProvider.notifier).set(value),
+            ),
+            if (session != null) ...[
               ListTile(
                 leading: const Icon(CupertinoIcons.gear_alt),
                 title: Text(t.settings),
@@ -110,6 +134,54 @@ class AccountDrawer extends ConsumerWidget {
             ],
           ],
         ),
+      ),
+    );
+  }
+}
+
+// Photo, name and email. Without the profile only the person icon shows.
+class _ProfileRow extends ConsumerWidget {
+  const _ProfileRow({required this.session});
+
+  final String session;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final profile = ref.watch(profileProvider(session)).value;
+
+    return Padding(
+      padding: const EdgeInsets.all(4),
+      child: Row(
+        children: [
+          ProfileAvatar(url: profile?.avatarUrl, radius: 34),
+          const SizedBox(width: 12),
+          if (profile != null)
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    profile.fullName,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  Text(
+                    profile.email,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: context.colors.textMuted,
+                      fontSize: 12,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+        ],
       ),
     );
   }

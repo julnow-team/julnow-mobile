@@ -34,6 +34,7 @@ class FakeApi implements HttpClientAdapter {
   List<Map<String, dynamic>> saved = [];
   int? putStatus; // PUT fails with it
   bool listFails = false;
+  bool newest = false; // also at the top of Home
   final List<String> calls = [];
 
   @override
@@ -56,7 +57,8 @@ class FakeApi implements HttpClientAdapter {
           },
       ];
     } else if (path == '/api/listings') {
-      final wanted = options.queryParameters['category'] == 'RENTAL';
+      final category = options.queryParameters['category'];
+      final wanted = category == 'RENTAL' || (newest && category == null);
       body = {
         'items': [if (wanted) item(31)],
         'page': 0,
@@ -183,6 +185,19 @@ void main() {
     await tapAndSettle(tester, find.byTooltip('Remove from Favorite'));
     expect(find.byTooltip('Save to Favorite'), findsOneWidget);
     expect(api.calls, ['PUT 31', 'DELETE 31']);
+  });
+
+  testWidgets('a listing shown three times on Home has one heart state', (
+    tester,
+  ) async {
+    final api = FakeApi()..newest = true;
+    await pumpApp(tester, api);
+
+    await tapAndSettle(tester, find.byTooltip('Save to Favorite').first);
+
+    // Carousel, Near You and Rental
+    expect(find.byTooltip('Remove from Favorite'), findsNWidgets(3));
+    expect(api.calls, ['PUT 31']);
   });
 
   testWidgets('a guest sees an empty heart, a tap opens Login', (tester) async {
