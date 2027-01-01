@@ -4,8 +4,10 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/network/api_exception.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_text_field.dart';
+import '../../../core/widgets/coming_soon.dart';
 import '../data/auth_repository.dart';
 import 'auth_error_text.dart';
 import 'auth_validators.dart';
@@ -157,6 +159,39 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 label: t.register,
                 loading: _loading,
                 onPressed: _submit,
+              ),
+              const SizedBox(height: 24),
+              Text(t.agreeTerms, textAlign: TextAlign.center),
+              Wrap(
+                alignment: WrapAlignment.center,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  TextButton(
+                    onPressed: _loading
+                        ? null
+                        : () => showComingSoon(
+                            context,
+                            icon: Icons.description_outlined,
+                          ),
+                    style: TextButton.styleFrom(
+                      foregroundColor: context.colors.accent,
+                    ),
+                    child: Text(t.termsOfService),
+                  ),
+                  const Text('|'),
+                  TextButton(
+                    onPressed: _loading
+                        ? null
+                        : () => showComingSoon(
+                            context,
+                            icon: Icons.privacy_tip_outlined,
+                          ),
+                    style: TextButton.styleFrom(
+                      foregroundColor: context.colors.accent,
+                    ),
+                    child: Text(t.privacyPolicy),
+                  ),
+                ],
               ),
             ],
           ),

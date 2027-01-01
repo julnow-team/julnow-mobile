@@ -1115,4 +1115,77 @@ class AppLocalizationsKm extends AppLocalizations {
   String paymentDoneHint(String plan, String date) {
     return '$plan ប្រើបានដល់ថ្ងៃ $date។';
   }
+
+  @override
+  String get comingSoonTitle => 'ឆាប់ៗនេះ';
+
+  @override
+  String get comingSoonText =>
+      'មុខងារនេះកំពុងអភិវឌ្ឍ ហើយនឹងមានក្នុងកំណែបន្ទាប់។';
+
+  @override
+  String get notifications => 'ការជូនដំណឹង';
+
+  @override
+  String get filter => 'Filter';
+
+  @override
+  String get moreOptions => 'ជម្រើសផ្សេងទៀត';
+
+  @override
+  String get share => 'ចែករំលែក';
+
+  @override
+  String get report => 'រាយការណ៍';
+
+  @override
+  String get block => 'Block';
+
+  @override
+  String get tabOverview => 'ទូទៅ';
+
+  @override
+  String get tabAmenities => 'បរិក្ខារ';
+
+  @override
+  String get tabReviews => 'មតិ';
+
+  @override
+  String get message => 'ផ្ញើសារ';
+
+  @override
+  String get supportSection => 'ជំនួយ';
+
+  @override
+  String get helpCenter => 'មជ្ឈមណ្ឌលជំនួយ';
+
+  @override
+  String get termsPrivacy => 'លក្ខខណ្ឌ និងឯកជនភាព';
+
+  @override
+  String get ownerDashboard => 'Dashboard';
+
+  @override
+  String get tenantRoster => 'បញ្ជីអ្នកជួល';
+
+  @override
+  String get forgotPassword => 'ភ្លេចពាក្យសម្ងាត់?';
+
+  @override
+  String get agreeTerms => 'ការចុះឈ្មោះ មានន័យថាអ្នកយល់ព្រមនឹង';
+
+  @override
+  String get termsOfService => 'លក្ខខណ្ឌប្រើប្រាស់';
+
+  @override
+  String get privacyPolicy => 'គោលការណ៍ឯកជនភាព';
+
+  @override
+  String get needHelp => 'ត្រូវការជំនួយ?';
+
+  @override
+  String get cardPayment => 'Credit/Debit Card';
+
+  @override
+  String get downloadReceipt => 'ទាញយក Receipt';
 }

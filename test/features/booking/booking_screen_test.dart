@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:julnow_mobile/features/auth/data/token_storage.dart';
 import 'package:julnow_mobile/core/network/api_exception.dart';
 import 'package:julnow_mobile/core/widgets/app_button.dart';
+import 'package:julnow_mobile/core/widgets/coming_soon.dart';
 import 'package:julnow_mobile/features/booking/data/booking.dart';
 import 'package:julnow_mobile/features/booking/data/booking_repository.dart';
 import 'package:julnow_mobile/features/booking/presentation/book_now_bar.dart';
@@ -229,6 +230,27 @@ void main() {
     expect(find.text('#KH-230805'), findsOneWidget);
     expect(find.text(r'$189'), findsOneWidget);
     expect(find.text('Back to Home'), findsOneWidget);
+  });
+
+  testWidgets('other payment rows do not change the booking', (tester) async {
+    final bookings = await pumpBooking(tester);
+    await fillToConfirm(tester);
+
+    for (final method in ['Credit/Debit card', 'ABA Pay', 'KHQR']) {
+      await tap(tester, find.text(method));
+      expect(find.byType(ComingSoonView), findsOneWidget);
+      await tester.tapAt(const Offset(10, 10));
+      await tester.pumpAndSettle();
+    }
+    expect(bookings.requests, isEmpty);
+    await tap(tester, button('Confirm booking'));
+
+    expect(
+      bookings.requests.single.toJson()['paymentMethod'],
+      'PAY_AT_PROPERTY',
+    );
+    await tap(tester, find.text('Download receipt'));
+    expect(find.byType(ComingSoonView), findsOneWidget);
   });
 
   testWidgets('a double tap sends one booking', (tester) async {

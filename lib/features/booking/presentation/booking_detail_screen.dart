@@ -125,6 +125,8 @@ class _Detail extends StatelessWidget {
             const SizedBox(height: 12),
             BookingPanel(child: PriceBreakdown(price: booking.price)),
             const SizedBox(height: 16),
+            const ReceiptButton(),
+            const SizedBox(height: 8),
             AppButton(label: t.backToHome, onPressed: () => context.go('/')),
           ],
         ),

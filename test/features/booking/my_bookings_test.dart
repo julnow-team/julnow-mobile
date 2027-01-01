@@ -15,6 +15,11 @@ import 'package:julnow_mobile/features/auth/presentation/login_screen.dart';
 import 'package:julnow_mobile/features/auth/presentation/session_provider.dart';
 import 'package:julnow_mobile/features/booking/presentation/booking_screen.dart';
 import 'package:julnow_mobile/features/booking/presentation/my_booking_card.dart';
+import 'package:julnow_mobile/features/booking/presentation/my_bookings_screen.dart';
+import 'package:julnow_mobile/features/chat/presentation/messages_screen.dart';
+import 'package:julnow_mobile/features/home/presentation/home_screen.dart';
+import 'package:julnow_mobile/features/profile/presentation/settings_screen.dart';
+import 'package:julnow_mobile/features/wishlist/presentation/saved_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../helpers/fake_token_storage.dart';
@@ -317,6 +322,25 @@ void main() {
 
     expect(find.text('Sign in to see your booking'), findsOneWidget);
     expect(find.text('Booking 1'), findsNothing);
+  });
+
+  testWidgets('Chat is the 3rd tab, the others still open', (tester) async {
+    await pumpApp(tester, FakeApi(), token: 'a');
+
+    for (final (tab, shows) in [
+      ('Chat', find.byType(MessagesScreen)),
+      ('Bookings', find.byType(MyBookingsScreen)),
+      ('Saved', find.byType(SavedScreen)),
+      ('Settings', find.byType(SettingsScreen)),
+      ('Home', find.byType(HomeScreen)),
+    ]) {
+      await openTab(tester, tab);
+      expect(shows, findsOneWidget, reason: tab);
+      expect(
+        tester.widget<AppBottomNav>(find.byType(AppBottomNav)).selected.index,
+        ['Home', 'Saved', 'Chat', 'Bookings', 'Settings'].indexOf(tab),
+      );
+    }
   });
 
   testWidgets('each tab keeps its state', (tester) async {

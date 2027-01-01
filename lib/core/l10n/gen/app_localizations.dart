@@ -2155,6 +2155,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{plan} is active until {date}.'**
   String paymentDoneHint(String plan, String date);
+
+  /// Title of a feature that is not built yet
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get comingSoonTitle;
+
+  /// Line under Coming soon
+  ///
+  /// In en, this message translates to:
+  /// **'This feature is still in development. It will be available in the next version.'**
+  String get comingSoonText;
+
+  /// Bell on Home and row in Settings
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notifications;
+
+  /// Button next to the search box
+  ///
+  /// In en, this message translates to:
+  /// **'Filter'**
+  String get filter;
+
+  /// Three dots on the listing detail
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get moreOptions;
+
+  /// Listing menu
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get share;
+
+  /// Listing menu
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get report;
+
+  /// Listing menu
+  ///
+  /// In en, this message translates to:
+  /// **'Block'**
+  String get block;
+
+  /// Listing detail tab
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get tabOverview;
+
+  /// Listing detail tab
+  ///
+  /// In en, this message translates to:
+  /// **'Amenities'**
+  String get tabAmenities;
+
+  /// Listing detail tab
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get tabReviews;
+
+  /// Button next to the owner
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get message;
+
+  /// Group in Settings
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
+  String get supportSection;
+
+  /// Row in Settings
+  ///
+  /// In en, this message translates to:
+  /// **'Help Center'**
+  String get helpCenter;
+
+  /// Row in Settings
+  ///
+  /// In en, this message translates to:
+  /// **'Terms & Privacy'**
+  String get termsPrivacy;
+
+  /// Owner bottom nav
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard'**
+  String get ownerDashboard;
+
+  /// Owner bottom nav
+  ///
+  /// In en, this message translates to:
+  /// **'Tenant Roster'**
+  String get tenantRoster;
+
+  /// Link on Login
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get forgotPassword;
+
+  /// Above the two links on Register
+  ///
+  /// In en, this message translates to:
+  /// **'By registering you agree to our'**
+  String get agreeTerms;
+
+  /// Link on Register
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of service'**
+  String get termsOfService;
+
+  /// Link on Register
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyPolicy;
+
+  /// Link on the OTP screen
+  ///
+  /// In en, this message translates to:
+  /// **'Need help?'**
+  String get needHelp;
+
+  /// Payment method of a booking
+  ///
+  /// In en, this message translates to:
+  /// **'Credit/Debit card'**
+  String get cardPayment;
+
+  /// Button of a booking
+  ///
+  /// In en, this message translates to:
+  /// **'Download receipt'**
+  String get downloadReceipt;
 }
 
 class _AppLocalizationsDelegate

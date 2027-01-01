@@ -11,6 +11,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_text_field.dart';
+import '../../../core/widgets/coming_soon.dart';
 import '../data/auth_repository.dart';
 import 'auth_error_text.dart';
 import 'auth_validators.dart';
@@ -250,6 +251,16 @@ class _VerifyScreenState extends ConsumerState<VerifyScreen> {
                 t.otpValidNote,
                 textAlign: TextAlign.center,
                 style: TextStyle(color: context.colors.textMuted),
+              ),
+              const SizedBox(height: 8),
+              TextButton(
+                onPressed: _loading
+                    ? null
+                    : () => showComingSoon(context, icon: Icons.help_outline),
+                style: TextButton.styleFrom(
+                  foregroundColor: context.colors.accent,
+                ),
+                child: Text(t.needHelp),
               ),
             ],
           ),

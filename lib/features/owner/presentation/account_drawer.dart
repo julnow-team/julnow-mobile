@@ -78,7 +78,7 @@ class AccountDrawer extends ConsumerWidget {
                 onTap: () {
                   final router = GoRouter.of(context);
                   Scaffold.of(context).closeDrawer();
-                  // Owner mode has no tabs, so Settings opens on top
+                  // Owner mode is outside the tabs, so Settings opens on top
                   if (ownerMode) {
                     router.push('/owner-settings');
                   } else {

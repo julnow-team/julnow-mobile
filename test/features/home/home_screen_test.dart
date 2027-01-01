@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:julnow_mobile/core/network/api_exception.dart';
+import 'package:julnow_mobile/core/widgets/coming_soon.dart';
 import 'package:julnow_mobile/core/widgets/loading_view.dart';
 import 'package:julnow_mobile/features/auth/data/token_storage.dart';
 import 'package:julnow_mobile/features/category/data/category.dart';
@@ -11,6 +12,7 @@ import 'package:julnow_mobile/features/home/presentation/home_screen.dart';
 import 'package:julnow_mobile/features/listing/data/listing.dart';
 import 'package:julnow_mobile/features/listing/data/listing_repository.dart';
 import 'package:julnow_mobile/features/listing/presentation/listing_card.dart';
+import 'package:julnow_mobile/features/listing/presentation/search_field.dart';
 
 import '../../helpers/fake_token_storage.dart';
 import '../../helpers/listings.dart';
@@ -87,6 +89,48 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Log in'), findsNothing);
+  });
+
+  testWidgets('bell and Filter open Coming soon for a guest', (tester) async {
+    await pumpHome(tester, FakeListingRepository((call) async => pageOf([])));
+    await tester.pumpAndSettle();
+
+    for (final entry in [
+      find.byTooltip('Notifications'),
+      find.text('Filter'),
+    ]) {
+      await tester.tap(entry);
+      await tester.pumpAndSettle();
+      expect(find.byType(ComingSoonView), findsOneWidget);
+      await tester.tapAt(const Offset(10, 10));
+      await tester.pumpAndSettle();
+    }
+  });
+
+  testWidgets('the app bar and search row fit 320px in Khmer', (tester) async {
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await pumpTestApp(
+      tester,
+      const HomeScreen(),
+      language: 'km',
+      overrides: [
+        categoryRepositoryProvider.overrideWithValue(FixedCategoryRepository()),
+        listingRepositoryProvider.overrideWithValue(
+          FakeListingRepository((call) async => pageOf([])),
+        ),
+        tokenStorageProvider.overrideWithValue(FakeTokenStorage()),
+      ],
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byTooltip('ការជូនដំណឹង'), findsOneWidget);
+    expect(
+      tester.getSize(find.widgetWithIcon(TextButton, Icons.tune)).height,
+      tester.getSize(find.byType(SearchField)).height,
+    );
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('loading', (tester) async {

@@ -4,8 +4,10 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/network/api_exception.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_text_field.dart';
+import '../../../core/widgets/coming_soon.dart';
 import '../data/auth_repository.dart';
 import 'auth_error_text.dart';
 import 'auth_validators.dart';
@@ -116,7 +118,19 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     ? t.errorRequired
                     : null,
               ),
-              const SizedBox(height: 24),
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  onPressed: _loading
+                      ? null
+                      : () => showComingSoon(context, icon: Icons.lock_reset),
+                  style: TextButton.styleFrom(
+                    foregroundColor: context.colors.accent,
+                  ),
+                  child: Text(t.forgotPassword),
+                ),
+              ),
+              const SizedBox(height: 8),
               if (error != null) FormError(authErrorText(context, error)),
               AppButton(label: t.logIn, loading: _loading, onPressed: _submit),
               const SizedBox(height: 24),
