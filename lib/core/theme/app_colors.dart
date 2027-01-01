@@ -24,6 +24,9 @@ class AppColors {
   static const listingCard = Color(0xFF0A1D31);
   static const price = Color(0xFF00FF51);
 
+  // Saved heart, not in Figma
+  static const heart = Color(0xFFEC4899);
+
   // Search box on Home
   static const searchField = Color(0xFF1B2637);
 

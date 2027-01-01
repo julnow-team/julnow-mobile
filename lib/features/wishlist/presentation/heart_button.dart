@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/l10n/error_text.dart';
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/network/api_exception.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../auth/presentation/session_provider.dart';
 import '../../booking/presentation/book_now_bar.dart';
@@ -59,7 +60,9 @@ class HeartButton extends ConsumerWidget {
       tooltip: saved ? t.wishlistRemove : t.wishlistAdd,
       padding: EdgeInsets.zero,
       iconSize: size * 0.6,
-      icon: Icon(saved ? Icons.favorite : Icons.favorite_border),
+      icon: saved
+          ? const Icon(Icons.favorite, color: AppColors.heart)
+          : const Icon(Icons.favorite_border),
       style: photoButtonStyle(context, size),
     );
   }
