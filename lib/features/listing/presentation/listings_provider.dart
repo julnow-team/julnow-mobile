@@ -42,21 +42,27 @@ class SearchText extends Notifier<String?> {
 
 typedef HomeSection = ({ListingCategory category, List<Listing> items});
 
-// Home with All: the newest 3 of each category, empty categories left out
-final homeSectionsProvider = FutureProvider.autoDispose<List<HomeSection>>((
-  ref,
-) async {
+typedef HomeData = ({List<Listing> latest, List<HomeSection> sections});
+
+// Home with All: the newest listings for the top of the page, then the newest
+// 3 of each category, empty categories left out
+final homeSectionsProvider = FutureProvider.autoDispose<HomeData>((ref) async {
   final repository = ref.watch(listingRepositoryProvider);
   final categories = await ref.watch(categoriesProvider.future);
-  final pages = await Future.wait([
+  final [latest, ...pages] = await Future.wait([
+    // 50 is the most the API gives in one page
+    repository.getListings(size: 50),
     for (final category in categories)
       repository.getListings(category: category.code, size: 3),
   ]);
-  return [
-    for (final (index, category) in categories.indexed)
-      if (pages[index].items.isNotEmpty)
-        (category: category, items: pages[index].items),
-  ];
+  return (
+    latest: latest.items,
+    sections: [
+      for (final (index, category) in categories.indexed)
+        if (pages[index].items.isNotEmpty)
+          (category: category, items: pages[index].items),
+    ],
+  );
 });
 
 typedef ListingQuery = ({String? category, String? subcategory, String? q});

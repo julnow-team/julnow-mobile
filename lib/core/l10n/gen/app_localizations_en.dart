@@ -1247,4 +1247,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get downloadReceipt => 'Download receipt';
+
+  @override
+  String get currentLocation => 'Current Location';
+
+  @override
+  String provinceCambodia(String province) {
+    return '$province, Cambodia';
+  }
+
+  @override
+  String get chooseProvince => 'Choose a province';
+
+  @override
+  String get featuredProperties => 'Featured properties';
+
+  @override
+  String get newestProperties => 'Newest properties';
+
+  @override
+  String get nearYou => 'Near You';
+
+  @override
+  String nearYouEmpty(String province) {
+    return 'No listings in $province yet.';
+  }
+
+  @override
+  String get myProfile => 'My Profile';
 }

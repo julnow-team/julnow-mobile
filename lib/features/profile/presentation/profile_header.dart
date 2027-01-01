@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
+import 'profile_avatar.dart';
 import 'profile_provider.dart';
 
 // Name card on top of Settings, opens Edit profile
@@ -29,7 +30,6 @@ class ProfileHeader extends ConsumerWidget {
             onRetry: () => ref.invalidate(profileProvider(session)),
           ),
           data: (profile) {
-            final avatar = profile.avatarUrl;
             // White on the picture in both themes
             return Material(
               borderRadius: BorderRadius.circular(27),
@@ -49,17 +49,7 @@ class ProfileHeader extends ConsumerWidget {
                       padding: const EdgeInsets.all(6),
                       child: Row(
                         children: [
-                          CircleAvatar(
-                            radius: 34,
-                            foregroundImage:
-                                avatar != null && avatar.startsWith('http')
-                                ? NetworkImage(avatar)
-                                : null,
-                            child: const Icon(
-                              CupertinoIcons.person_fill,
-                              size: 34,
-                            ),
-                          ),
+                          ProfileAvatar(url: profile.avatarUrl, radius: 34),
                           const SizedBox(width: 16),
                           Expanded(
                             child: Column(

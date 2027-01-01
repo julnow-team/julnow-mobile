@@ -15,6 +15,9 @@ import '../../listing/presentation/listing_sections.dart';
 import '../../listing/presentation/listings_provider.dart';
 import '../../listing/presentation/search_field.dart';
 import '../../listing/presentation/subcategory_chips.dart';
+import '../../profile/presentation/profile_avatar.dart';
+import '../../profile/presentation/profile_provider.dart';
+import 'location_button.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -22,7 +25,7 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = AppLocalizations.of(context);
-    final loggedIn = ref.watch(loggedInProvider);
+    final session = ref.watch(sessionProvider).value;
     final selected = ref.watch(selectedCategoryProvider);
     final category = ref
         .watch(categoriesProvider)
@@ -40,6 +43,7 @@ class HomeScreen extends ConsumerWidget {
     // A failed load is shown by the view itself, so errors are ignored here
     Future<void> refresh() async {
       ref.invalidate(categoriesProvider);
+      if (session != null) ref.invalidate(profileProvider(session));
       final Future<Object> reload = showSections
           ? ref.refresh(homeSectionsProvider.future)
           : ref.refresh(listingFeedProvider(query).future);
@@ -49,17 +53,22 @@ class HomeScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         // Opens the drawer of the tab shell
-        leading: loggedIn
+        leading: session != null
             ? IconButton(
                 onPressed: () => Scaffold.of(context).openDrawer(),
                 tooltip: t.accountMenu,
-                icon: const Icon(CupertinoIcons.person_crop_circle),
+                icon: ProfileAvatar(
+                  url: ref.watch(profileProvider(session)).value?.avatarUrl,
+                  radius: 17,
+                ),
               )
             : null,
-        title: Text(t.appTitle),
+        titleSpacing: session != null ? 0 : 6,
+        centerTitle: false,
+        title: const LocationButton(),
         actions: [
-          // Log out is in Settings
-          if (!loggedIn)
+          // Logged in: Language is in the side menu, Log out too
+          if (session == null) ...[
             TextButton(
               onPressed: () => context.push('/login'),
               style: TextButton.styleFrom(
@@ -67,7 +76,8 @@ class HomeScreen extends ConsumerWidget {
               ),
               child: Text(t.logIn),
             ),
-          const LanguageButton(),
+            const LanguageButton(),
+          ],
           IconButton(
             onPressed: () => showComingSoon(context, icon: CupertinoIcons.bell),
             tooltip: t.notifications,

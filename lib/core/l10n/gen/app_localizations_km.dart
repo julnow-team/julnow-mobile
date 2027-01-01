@@ -1188,4 +1188,32 @@ class AppLocalizationsKm extends AppLocalizations {
 
   @override
   String get downloadReceipt => 'ទាញយក Receipt';
+
+  @override
+  String get currentLocation => 'ទីតាំងបច្ចុប្បន្ន';
+
+  @override
+  String provinceCambodia(String province) {
+    return '$province, កម្ពុជា';
+  }
+
+  @override
+  String get chooseProvince => 'ជ្រើសរើសខេត្ត';
+
+  @override
+  String get featuredProperties => 'អចលនទ្រព្យពិសេស';
+
+  @override
+  String get newestProperties => 'អចលនទ្រព្យថ្មីៗ';
+
+  @override
+  String get nearYou => 'នៅជិតអ្នក';
+
+  @override
+  String nearYouEmpty(String province) {
+    return 'មិនទាន់មានការបង្ហោះនៅ $province ទេ។';
+  }
+
+  @override
+  String get myProfile => 'Profile របស់ខ្ញុំ';
 }

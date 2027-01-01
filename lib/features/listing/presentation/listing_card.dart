@@ -26,10 +26,6 @@ class ListingCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
-    final area = listing.area;
-    final place = area == null
-        ? listing.province
-        : '$area, ${listing.province}';
     final unit = priceUnitText(t, listing.priceUnit);
     final discount = discountText(
       t,
@@ -105,7 +101,7 @@ class ListingCard extends StatelessWidget {
                             const SizedBox(width: 4),
                             Expanded(
                               child: Text(
-                                place,
+                                listing.place,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(

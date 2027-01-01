@@ -9,6 +9,7 @@ import 'package:julnow_mobile/features/category/data/category_repository.dart';
 import 'package:julnow_mobile/features/category/presentation/category_card.dart';
 import 'package:julnow_mobile/features/listing/data/listing_repository.dart';
 import 'package:julnow_mobile/features/listing/presentation/listing_card.dart';
+import 'package:julnow_mobile/features/listing/presentation/listing_carousel.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'helpers/fake_adapter.dart';
@@ -49,7 +50,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('JulNow'), findsOneWidget);
+    expect(find.text('Phnom Penh, Cambodia'), findsOneWidget);
     expect(find.text('No listings yet.'), findsOneWidget);
     expect(find.text('Categories'), findsOneWidget);
     expect(find.widgetWithText(AllCategoriesCard, 'All'), findsOneWidget);
@@ -127,13 +128,18 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byType(ListingCard));
+    await tester.tap(find.byType(ListingCard).first);
     await tester.pumpAndSettle();
     expect(listings.detailCalls, [31]);
     expect(find.text('Studio near AEON Mall'), findsOneWidget);
 
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
-    expect(find.byType(ListingCard), findsOneWidget);
+    expect(find.byType(ListingCard), findsWidgets);
+
+    await tester.tap(find.byType(ListingCarousel));
+    await tester.pumpAndSettle();
+    expect(listings.detailCalls, hasLength(2));
+    expect(listings.detailCalls.last, 31);
   });
 }
