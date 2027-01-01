@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -38,7 +39,7 @@ class SavedScreen extends ConsumerWidget {
           : session.isLoading
           ? const LoadingView()
           : SignInView(
-              icon: Icons.favorite_border,
+              icon: CupertinoIcons.heart,
               title: t.signInWishlistTitle,
               hint: t.signInWishlistHint,
             ),
@@ -80,8 +81,15 @@ class _SavedListState extends ConsumerState<_SavedList> {
       ]);
     }
 
-    Widget fill(Widget child) =>
-        SliverFillRemaining(hasScrollBody: false, child: child);
+    // The height of the floating bar
+    final bottom = MediaQuery.paddingOf(context).bottom;
+    Widget fill(Widget child) => SliverFillRemaining(
+      hasScrollBody: false,
+      child: Padding(
+        padding: EdgeInsets.only(bottom: bottom),
+        child: child,
+      ),
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -133,7 +141,7 @@ class _SavedListState extends ConsumerState<_SavedList> {
                       return fill(EmptyView(message: t.wishlistEmpty));
                     }
                     return SliverPadding(
-                      padding: const EdgeInsets.fromLTRB(6, 8, 6, 16),
+                      padding: EdgeInsets.fromLTRB(6, 8, 6, 16 + bottom),
                       sliver: SliverList.builder(
                         // One more row for the spinner or the next page error
                         itemCount: items.length + 1,

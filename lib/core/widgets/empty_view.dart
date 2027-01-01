@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 
 import '../l10n/gen/app_localizations.dart';
@@ -24,7 +25,7 @@ class EmptyView extends StatelessWidget {
     if (compact) {
       return Row(
         children: [
-          Icon(Icons.inbox_outlined, color: context.colors.textMuted),
+          Icon(CupertinoIcons.tray, color: context.colors.textMuted),
           const SizedBox(width: 8),
           Expanded(child: text),
         ],
@@ -38,7 +39,7 @@ class EmptyView extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
-              Icons.inbox_outlined,
+              CupertinoIcons.tray,
               size: 48,
               color: context.colors.textMuted,
             ),

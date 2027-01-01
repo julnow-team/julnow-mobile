@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 
 import '../l10n/gen/app_localizations.dart';
@@ -7,7 +8,7 @@ import '../theme/app_palette.dart';
 // showComingSoon line at its entry point with the real route.
 Future<void> showComingSoon(
   BuildContext context, {
-  IconData icon = Icons.construction_outlined,
+  IconData icon = CupertinoIcons.hammer,
 }) {
   return showModalBottomSheet<void>(
     context: context,
@@ -21,7 +22,7 @@ Future<void> showComingSoon(
 }
 
 class ComingSoonView extends StatelessWidget {
-  const ComingSoonView({super.key, this.icon = Icons.construction_outlined});
+  const ComingSoonView({super.key, this.icon = CupertinoIcons.hammer});
 
   final IconData icon;
 

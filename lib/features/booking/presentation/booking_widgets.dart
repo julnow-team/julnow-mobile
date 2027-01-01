@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
@@ -55,7 +56,7 @@ class BookingCode extends StatelessWidget {
           children: [
             Text(code, style: headingStyle),
             IconButton(
-              icon: const Icon(Icons.copy, size: 18),
+              icon: const Icon(CupertinoIcons.square_on_square, size: 18),
               tooltip: t.copy,
               onPressed: () {
                 Clipboard.setData(ClipboardData(text: code));
@@ -120,7 +121,7 @@ class BookingProgress extends StatelessWidget {
                                 : context.colors.textSecondary,
                             child: index < current
                                 ? const Icon(
-                                    Icons.check,
+                                    CupertinoIcons.checkmark,
                                     size: 16,
                                     color: Colors.white,
                                   )
@@ -200,7 +201,11 @@ class BookingListingCard extends StatelessWidget {
                 if (rating != null && listing.ratingCount > 0)
                   Row(
                     children: [
-                      Icon(Icons.star, size: 14, color: context.colors.warning),
+                      Icon(
+                        CupertinoIcons.star_fill,
+                        size: 14,
+                        color: context.colors.warning,
+                      ),
                       const SizedBox(width: 4),
                       Text(
                         '${NumberFormat('0.0', 'en_US').format(rating)} (${listing.ratingCount})',
@@ -258,7 +263,7 @@ class BookingCounter extends StatelessWidget {
           child: Row(
             children: [
               IconButton(
-                icon: const Icon(Icons.remove),
+                icon: const Icon(CupertinoIcons.minus),
                 tooltip: t.decrease(label),
                 onPressed: value > min ? () => onChanged(value - 1) : null,
               ),
@@ -270,7 +275,7 @@ class BookingCounter extends StatelessWidget {
                 ),
               ),
               IconButton(
-                icon: const Icon(Icons.add),
+                icon: const Icon(CupertinoIcons.plus),
                 tooltip: t.increase(label),
                 onPressed: value < max ? () => onChanged(value + 1) : null,
               ),
@@ -353,9 +358,8 @@ class ReceiptButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return FilledButton.icon(
-      onPressed: () =>
-          showComingSoon(context, icon: Icons.receipt_long_outlined),
-      icon: const Icon(Icons.download),
+      onPressed: () => showComingSoon(context, icon: CupertinoIcons.doc_text),
+      icon: const Icon(CupertinoIcons.arrow_down_to_line),
       label: Text(AppLocalizations.of(context).downloadReceipt),
       style: FilledButton.styleFrom(
         backgroundColor: context.colors.card,

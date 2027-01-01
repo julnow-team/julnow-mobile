@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 
 import '../../../core/l10n/gen/app_localizations.dart';
@@ -110,7 +111,11 @@ class AllCategoriesCard extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Icon(Icons.grid_view_rounded, size: 34, color: Colors.white),
+          const Icon(
+            CupertinoIcons.square_grid_2x2,
+            size: 34,
+            color: Colors.white,
+          ),
           const SizedBox(height: 6),
           Flexible(
             child: Text(

@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 
 import '../../../core/l10n/gen/app_localizations.dart';
@@ -22,13 +23,13 @@ class ListingMenuButton extends StatelessWidget {
       padding: EdgeInsets.zero,
       iconSize: 24,
       style: photoButtonStyle(context, 40),
-      icon: const Icon(Icons.more_vert),
+      icon: const Icon(CupertinoIcons.ellipsis_vertical),
       onSelected: (icon) => showComingSoon(context, icon: icon),
       itemBuilder: (context) => [
         for (final (icon, label) in [
-          (Icons.share_outlined, t.share),
-          (Icons.flag_outlined, t.report),
-          (Icons.block, t.block),
+          (CupertinoIcons.share, t.share),
+          (CupertinoIcons.flag, t.report),
+          (CupertinoIcons.nosign, t.block),
         ])
           PopupMenuItem(
             value: icon,
@@ -51,8 +52,8 @@ class ListingTabs extends StatelessWidget {
     final tabs = [
       (t.tabOverview, null),
       (t.tabAmenities, Icons.chair_outlined),
-      (t.location, Icons.map_outlined),
-      (t.tabReviews, Icons.star_outline),
+      (t.location, CupertinoIcons.map),
+      (t.tabReviews, CupertinoIcons.star),
     ];
 
     return Padding(
@@ -134,7 +135,7 @@ class ListingOwnerRow extends StatelessWidget {
             radius: 22,
             backgroundColor: context.colors.card,
             child: Icon(
-              Icons.person_outline,
+              CupertinoIcons.person,
               color: context.colors.textPrimary,
             ),
           ),
@@ -147,7 +148,7 @@ class ListingOwnerRow extends StatelessWidget {
           ),
           FilledButton(
             onPressed: () =>
-                showComingSoon(context, icon: Icons.chat_bubble_outline),
+                showComingSoon(context, icon: CupertinoIcons.chat_bubble),
             style: FilledButton.styleFrom(minimumSize: const Size(0, 40)),
             child: Text(t.message),
           ),

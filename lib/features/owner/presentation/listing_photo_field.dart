@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -158,7 +159,7 @@ class _AddBox extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 8),
           child: Column(
             children: [
-              const Icon(Icons.photo_camera_outlined, size: 42),
+              const Icon(CupertinoIcons.camera, size: 42),
               Text(t.addPhoto, style: boldStyle),
               const SizedBox(height: 4),
               Text(t.photoLimitHint, style: mutedStyle(context)),
@@ -237,7 +238,10 @@ class _PhotoTile extends StatelessWidget {
               const Center(child: CircularProgressIndicator(strokeWidth: 2))
             else if (notUploaded)
               Center(
-                child: Icon(Icons.cloud_off, color: context.colors.warning),
+                child: Icon(
+                  CupertinoIcons.exclamationmark_circle,
+                  color: context.colors.warning,
+                ),
               ),
             Positioned(
               top: 2,
@@ -246,7 +250,7 @@ class _PhotoTile extends StatelessWidget {
                 onPressed: onDelete,
                 tooltip: t.photoDelete,
                 style: buttonStyle,
-                icon: const Icon(Icons.close, size: 18),
+                icon: const Icon(CupertinoIcons.xmark, size: 18),
               ),
             ),
             if (cover)
@@ -274,7 +278,7 @@ class _PhotoTile extends StatelessWidget {
                   onPressed: onCover,
                   tooltip: t.photoSetCover,
                   style: buttonStyle,
-                  icon: const Icon(Icons.star_border, size: 18),
+                  icon: const Icon(CupertinoIcons.star, size: 18),
                 ),
               ),
           ],

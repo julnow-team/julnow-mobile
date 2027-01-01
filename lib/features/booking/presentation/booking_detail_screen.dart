@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -96,23 +97,23 @@ class _Detail extends StatelessWidget {
                   ),
                   Divider(color: context.colors.border),
                   _Info(
-                    icon: Icons.bed_outlined,
+                    icon: CupertinoIcons.bed_double,
                     label: t.listing,
                     value: booking.listingTitle,
                   ),
                   _Info(
-                    icon: Icons.calendar_today_outlined,
+                    icon: CupertinoIcons.calendar_today,
                     label: t.dates,
                     value:
                         '${showDate(booking.startDate)} - ${showDate(booking.endDate)} ($quantity)',
                   ),
                   _Info(
-                    icon: Icons.group_outlined,
+                    icon: CupertinoIcons.person_2,
                     label: t.guests,
                     value: guest,
                   ),
                   _Info(
-                    icon: Icons.payments_outlined,
+                    icon: CupertinoIcons.money_dollar,
                     label: t.paymentMethod,
                     value: [
                       t.payAtProperty,

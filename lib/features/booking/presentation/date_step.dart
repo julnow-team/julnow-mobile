@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 
 import '../../../core/l10n/gen/app_localizations.dart';
@@ -205,7 +206,7 @@ class _DateBox extends StatelessWidget {
           padding: const EdgeInsets.all(10),
           child: Row(
             children: [
-              const Icon(Icons.calendar_month_outlined, size: 22),
+              const Icon(CupertinoIcons.calendar, size: 22),
               const SizedBox(width: 8),
               Expanded(
                 child: Column(

@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -10,7 +11,7 @@ import '../../auth/presentation/auth_widgets.dart';
 class SignInView extends StatelessWidget {
   const SignInView({
     super.key,
-    this.icon = Icons.calendar_month_outlined,
+    this.icon = CupertinoIcons.calendar,
     this.title,
     this.hint,
   });
@@ -25,7 +26,12 @@ class SignInView extends StatelessWidget {
 
     return Center(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(32),
+        padding: EdgeInsets.fromLTRB(
+          32,
+          32,
+          32,
+          32 + MediaQuery.paddingOf(context).bottom,
+        ),
         child: Container(
           decoration: BoxDecoration(
             gradient: RadialGradient(

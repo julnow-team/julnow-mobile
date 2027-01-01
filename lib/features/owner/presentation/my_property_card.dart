@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 
 import '../../../core/l10n/gen/app_localizations.dart';
@@ -112,7 +113,7 @@ class NoteBanner extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.info_outline, size: 18, color: color),
+          Icon(CupertinoIcons.info_circle, size: 18, color: color),
           const SizedBox(width: 8),
           Expanded(
             child: Column(

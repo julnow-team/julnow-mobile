@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -61,8 +62,8 @@ class HeartButton extends ConsumerWidget {
       padding: EdgeInsets.zero,
       iconSize: size * 0.6,
       icon: saved
-          ? const Icon(Icons.favorite, color: AppColors.heart)
-          : const Icon(Icons.favorite_border),
+          ? const Icon(CupertinoIcons.heart_fill, color: AppColors.heart)
+          : const Icon(CupertinoIcons.heart),
       style: photoButtonStyle(context, size),
     );
   }

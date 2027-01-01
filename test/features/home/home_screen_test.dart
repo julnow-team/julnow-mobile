@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:julnow_mobile/core/network/api_exception.dart';
@@ -127,7 +128,11 @@ void main() {
 
     expect(find.byTooltip('ការជូនដំណឹង'), findsOneWidget);
     expect(
-      tester.getSize(find.widgetWithIcon(TextButton, Icons.tune)).height,
+      tester
+          .getSize(
+            find.widgetWithIcon(TextButton, CupertinoIcons.slider_horizontal_3),
+          )
+          .height,
       tester.getSize(find.byType(SearchField)).height,
     );
     expect(tester.takeException(), isNull);

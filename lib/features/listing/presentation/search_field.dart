@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -73,14 +74,14 @@ class _SearchFieldState extends ConsumerState<SearchField> {
         border: border,
         enabledBorder: border,
         prefixIcon: Icon(
-          Icons.search,
+          CupertinoIcons.search,
           size: 18,
           color: context.colors.textMuted,
         ),
         suffixIcon: _controller.text.isEmpty
             ? null
             : IconButton(
-                icon: const Icon(Icons.close, size: 18),
+                icon: const Icon(CupertinoIcons.xmark, size: 18),
                 padding: EdgeInsets.zero,
                 constraints: const BoxConstraints.tightFor(
                   width: 36,

@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 
 import '../../../core/network/api_client.dart';
@@ -15,7 +16,7 @@ class ListingCover extends StatelessWidget {
       color: context.colors.surface,
       child: Center(
         child: Icon(
-          Icons.image_outlined,
+          CupertinoIcons.photo,
           size: 40,
           color: context.colors.textMuted,
         ),

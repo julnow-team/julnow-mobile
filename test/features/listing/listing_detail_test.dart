@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:julnow_mobile/core/network/api_exception.dart';
@@ -121,7 +122,7 @@ void main() {
     // Only the word, the API sends no name or photo
     expect(find.text('Owner'), findsOneWidget);
     // No photo: the placeholder and no counter
-    expect(find.byIcon(Icons.image_outlined), findsOneWidget);
+    expect(find.byIcon(CupertinoIcons.photo), findsOneWidget);
     expect(find.byType(PageView), findsNothing);
   });
 

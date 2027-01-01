@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:julnow_mobile/features/auth/data/token_storage.dart';
@@ -345,7 +346,7 @@ void main() {
 
     expect(find.text('2'), findsWidgets);
     final children = tester.widget<IconButton>(
-      find.widgetWithIcon(IconButton, Icons.add).last,
+      find.widgetWithIcon(IconButton, CupertinoIcons.plus).last,
     );
     expect(children.onPressed, isNull);
   });

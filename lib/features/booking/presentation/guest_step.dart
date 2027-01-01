@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 
 import '../../../core/l10n/gen/app_localizations.dart';
@@ -60,7 +61,7 @@ class GuestStep extends StatelessWidget {
           AppTextField(
             label: t.fullName,
             controller: name,
-            prefixIcon: Icons.person_outline,
+            prefixIcon: CupertinoIcons.person,
             textInputAction: TextInputAction.next,
             onChanged: (_) => onChanged(),
             errorText: showErrors ? guestNameError(t, name.text) : null,
@@ -69,7 +70,7 @@ class GuestStep extends StatelessWidget {
           AppTextField(
             label: t.guestEmail,
             controller: email,
-            prefixIcon: Icons.mail_outline,
+            prefixIcon: CupertinoIcons.mail,
             keyboardType: TextInputType.emailAddress,
             textInputAction: TextInputAction.next,
             onChanged: (_) => onChanged(),
@@ -79,7 +80,7 @@ class GuestStep extends StatelessWidget {
           AppTextField(
             label: t.guestPhone,
             controller: phone,
-            prefixIcon: Icons.phone_outlined,
+            prefixIcon: CupertinoIcons.phone,
             keyboardType: TextInputType.phone,
             onChanged: (_) => onChanged(),
             errorText: showErrors ? guestPhoneError(t, phone.text) : null,

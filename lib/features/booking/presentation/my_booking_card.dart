@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 
 import '../../../core/l10n/gen/app_localizations.dart';
@@ -63,7 +64,7 @@ class MyBookingCard extends StatelessWidget {
               const SizedBox(height: 8),
               Row(
                 children: [
-                  const Icon(Icons.event_available_outlined, size: 20),
+                  const Icon(CupertinoIcons.calendar, size: 20),
                   const SizedBox(width: 6),
                   Expanded(
                     child: Text(

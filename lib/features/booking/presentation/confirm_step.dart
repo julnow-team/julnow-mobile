@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 
 import '../../../core/l10n/gen/app_localizations.dart';
@@ -40,14 +41,14 @@ class ConfirmStep extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               _Row(
-                icon: Icons.calendar_today_outlined,
+                icon: CupertinoIcons.calendar_today,
                 title: t.dates,
                 text:
                     '${showDate(request.startDate)} → ${showDate(request.endDate)}',
                 onTap: onEditDates,
               ),
               _Row(
-                icon: Icons.group_outlined,
+                icon: CupertinoIcons.person_2,
                 title: t.guests,
                 text: guestsText(t, request.adults, request.children),
                 onTap: onEditDates,
@@ -60,7 +61,7 @@ class ConfirmStep extends StatelessWidget {
         const SizedBox(height: 12),
         BookingPanel(
           child: _Row(
-            icon: Icons.account_circle_outlined,
+            icon: CupertinoIcons.person_crop_circle,
             title: request.guestName,
             text: contact,
             onTap: onEditGuest,
@@ -73,16 +74,16 @@ class ConfirmStep extends StatelessWidget {
           child: Column(
             children: [
               _Row(
-                icon: Icons.payments_outlined,
+                icon: CupertinoIcons.money_dollar,
                 title: t.payAtProperty,
                 text: t.payAtPropertyHint,
                 selected: true,
               ),
               // No API for these, they never change the booking
               for (final (icon, title) in [
-                (Icons.credit_card, t.cardPayment),
+                (CupertinoIcons.creditcard, t.cardPayment),
                 (Icons.account_balance_outlined, 'ABA Pay'),
-                (Icons.qr_code_2, 'KHQR'),
+                (CupertinoIcons.qrcode, 'KHQR'),
               ])
                 _Row(
                   icon: icon,
@@ -132,9 +133,12 @@ class _Row extends StatelessWidget {
                 ],
               ),
             ),
-            if (onTap != null) const Icon(Icons.chevron_right),
+            if (onTap != null) const Icon(CupertinoIcons.chevron_right),
             if (selected)
-              Icon(Icons.check_circle, color: context.colors.accent),
+              Icon(
+                CupertinoIcons.checkmark_circle_fill,
+                color: context.colors.accent,
+              ),
           ],
         ),
       ),

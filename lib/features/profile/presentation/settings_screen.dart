@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -52,7 +53,12 @@ class SettingsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(t.settings)),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+        padding: EdgeInsets.fromLTRB(
+          16,
+          8,
+          16,
+          24 + MediaQuery.paddingOf(context).bottom,
+        ),
         children: [
           if (session != null) ...[
             ProfileHeader(session: session),
@@ -60,16 +66,16 @@ class SettingsScreen extends ConsumerWidget {
             _Group(
               children: [
                 ListTile(
-                  leading: const Icon(Icons.person_outline),
+                  leading: const Icon(CupertinoIcons.person),
                   title: Text(t.personalInfo),
-                  trailing: const Icon(Icons.chevron_right),
+                  trailing: const Icon(CupertinoIcons.chevron_right),
                   onTap: () => context.push('/profile/edit'),
                 ),
                 if (isOwner)
                   ListTile(
-                    leading: const Icon(Icons.credit_card),
+                    leading: const Icon(CupertinoIcons.creditcard),
                     title: Text(t.paymentMethods),
-                    trailing: const Icon(Icons.chevron_right),
+                    trailing: const Icon(CupertinoIcons.chevron_right),
                     onTap: () => context.push('/payment-methods'),
                   ),
               ],
@@ -79,7 +85,7 @@ class SettingsScreen extends ConsumerWidget {
               Center(
                 child: OutlinedButton.icon(
                   onPressed: () => context.push('/plans'),
-                  icon: const Icon(Icons.workspace_premium_outlined),
+                  icon: const Icon(CupertinoIcons.rosette),
                   label: Text(t.upgradeToBusiness),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: colors.accent,
@@ -91,9 +97,9 @@ class SettingsScreen extends ConsumerWidget {
             _Group(
               children: [
                 ListTile(
-                  leading: const Icon(Icons.login),
+                  leading: const Icon(CupertinoIcons.arrow_right_circle),
                   title: Text(t.logIn),
-                  trailing: const Icon(Icons.chevron_right),
+                  trailing: const Icon(CupertinoIcons.chevron_right),
                   onTap: () => context.push('/login'),
                 ),
               ],
@@ -103,14 +109,13 @@ class SettingsScreen extends ConsumerWidget {
             children: [
               // A row and not a switch, there is nothing to switch yet
               ListTile(
-                leading: const Icon(Icons.notifications_outlined),
+                leading: const Icon(CupertinoIcons.bell),
                 title: Text(t.notifications),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () =>
-                    showComingSoon(context, icon: Icons.notifications_outlined),
+                trailing: const Icon(CupertinoIcons.chevron_right),
+                onTap: () => showComingSoon(context, icon: CupertinoIcons.bell),
               ),
               ListTile(
-                leading: const Icon(Icons.language),
+                leading: const Icon(CupertinoIcons.globe),
                 title: Text(t.language),
                 trailing: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -122,12 +127,12 @@ class SettingsScreen extends ConsumerWidget {
               ),
               // Prices are USD in every API, there is no rate to convert with
               ListTile(
-                leading: const Icon(Icons.currency_exchange),
+                leading: const Icon(CupertinoIcons.money_dollar_circle),
                 title: Text(t.currency),
                 trailing: const Text('USD'),
               ),
               SwitchListTile(
-                secondary: const Icon(Icons.dark_mode_outlined),
+                secondary: const Icon(CupertinoIcons.moon),
                 title: Text(t.darkMode),
                 value: ref.watch(darkModeProvider),
                 onChanged: (value) =>
@@ -139,17 +144,20 @@ class SettingsScreen extends ConsumerWidget {
           _Group(
             children: [
               ListTile(
-                leading: const Icon(Icons.help_outline),
+                leading: const Icon(CupertinoIcons.question_circle),
                 title: Text(t.helpCenter),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => showComingSoon(context, icon: Icons.help_outline),
+                trailing: const Icon(CupertinoIcons.chevron_right),
+                onTap: () => showComingSoon(
+                  context,
+                  icon: CupertinoIcons.question_circle,
+                ),
               ),
               ListTile(
-                leading: const Icon(Icons.privacy_tip_outlined),
+                leading: const Icon(CupertinoIcons.lock_shield),
                 title: Text(t.termsPrivacy),
-                trailing: const Icon(Icons.chevron_right),
+                trailing: const Icon(CupertinoIcons.chevron_right),
                 onTap: () =>
-                    showComingSoon(context, icon: Icons.privacy_tip_outlined),
+                    showComingSoon(context, icon: CupertinoIcons.lock_shield),
               ),
             ],
           ),
@@ -158,12 +166,12 @@ class SettingsScreen extends ConsumerWidget {
             _Group(
               children: [
                 ListTile(
-                  leading: const Icon(Icons.logout),
+                  leading: const Icon(CupertinoIcons.square_arrow_right),
                   title: Text(t.logOut),
                   onTap: logOut,
                 ),
                 ListTile(
-                  leading: Icon(Icons.delete_outline, color: colors.danger),
+                  leading: Icon(CupertinoIcons.trash, color: colors.danger),
                   title: Text(
                     t.deleteAccount,
                     style: TextStyle(color: colors.danger),

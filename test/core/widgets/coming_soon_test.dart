@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:julnow_mobile/core/widgets/coming_soon.dart';
@@ -21,7 +22,10 @@ void main() {
         tester,
         Builder(
           builder: (context) => TextButton(
-            onPressed: () => showComingSoon(context, icon: Icons.tune),
+            onPressed: () => showComingSoon(
+              context,
+              icon: CupertinoIcons.slider_horizontal_3,
+            ),
             child: const Text('open'),
           ),
         ),
@@ -32,7 +36,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text(title), findsOneWidget);
       expect(find.text(text), findsOneWidget);
-      expect(find.byIcon(Icons.tune), findsOneWidget);
+      expect(find.byIcon(CupertinoIcons.slider_horizontal_3), findsOneWidget);
       expect(tester.takeException(), isNull);
 
       // A tap above the sheet

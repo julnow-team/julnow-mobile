@@ -210,6 +210,31 @@ void main() {
     expect(container.read(ownerModeProvider), isFalse);
   });
 
+  testWidgets('the bottom bar does not cover the last property', (
+    tester,
+  ) async {
+    final api = FakeApi()
+      ..listings = [for (var id = 1; id <= 5; id++) mine(id, 'ACTIVE')];
+    await pumpApp(tester, api, token: owner, ownerMode: true, height: 700);
+
+    await tester.fling(
+      find.byType(MyPropertyCard).first,
+      const Offset(0, -3000),
+      3000,
+    );
+    await tester.pumpAndSettle();
+
+    final bar = find.descendant(
+      of: find.byType(OwnerBottomNav),
+      matching: find.byType(Material),
+    );
+    expect(find.text('Property 5'), findsOneWidget);
+    expect(
+      tester.getBottomLeft(find.byType(MyPropertyCard).last).dy,
+      lessThanOrEqualTo(tester.getTopLeft(bar.first).dy),
+    );
+  });
+
   testWidgets('owner mode is kept for the next start', (tester) async {
     final api = FakeApi()..listings = [mine(1, 'ACTIVE')];
     await pumpApp(tester, api, token: owner, ownerMode: true);

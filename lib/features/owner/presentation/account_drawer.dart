@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -57,13 +58,13 @@ class AccountDrawer extends ConsumerWidget {
               ),
             Divider(color: context.colors.border),
             ListTile(
-              leading: const Icon(Icons.language),
+              leading: const Icon(CupertinoIcons.globe),
               title: Text(t.language),
               trailing: const LanguageButton(),
             ),
             if (loggedIn && !ownerMode)
               ListTile(
-                leading: const Icon(Icons.calendar_month_outlined),
+                leading: const Icon(CupertinoIcons.calendar),
                 title: Text(t.myBookings),
                 onTap: () {
                   final router = GoRouter.of(context);
@@ -73,7 +74,7 @@ class AccountDrawer extends ConsumerWidget {
               ),
             if (loggedIn) ...[
               ListTile(
-                leading: const Icon(Icons.manage_accounts_outlined),
+                leading: const Icon(CupertinoIcons.gear_alt),
                 title: Text(t.settings),
                 onTap: () {
                   final router = GoRouter.of(context);
@@ -88,7 +89,10 @@ class AccountDrawer extends ConsumerWidget {
               ),
               Divider(color: context.colors.border),
               ListTile(
-                leading: Icon(Icons.logout, color: context.colors.danger),
+                leading: Icon(
+                  CupertinoIcons.square_arrow_right,
+                  color: context.colors.danger,
+                ),
                 title: Text(
                   t.logOut,
                   style: TextStyle(color: context.colors.danger),

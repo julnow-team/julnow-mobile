@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -77,9 +78,7 @@ class _AppTextFieldState extends State<AppTextField> {
         suffixIcon: widget.isPassword
             ? IconButton(
                 icon: Icon(
-                  _hidden
-                      ? Icons.visibility_outlined
-                      : Icons.visibility_off_outlined,
+                  _hidden ? CupertinoIcons.eye : CupertinoIcons.eye_slash,
                 ),
                 tooltip: _hidden ? t.showPassword : t.hidePassword,
                 onPressed: () => setState(() => _hidden = !_hidden),
