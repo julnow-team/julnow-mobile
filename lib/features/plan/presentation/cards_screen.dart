@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -199,7 +200,7 @@ class _CardsState extends ConsumerState<_Cards> {
                   controller: _number,
                   enabled: !_sending,
                   sensitive: true,
-                  prefixIcon: Icons.credit_card,
+                  prefixIcon: CupertinoIcons.creditcard,
                   keyboardType: TextInputType.number,
                   inputFormatters: [
                     FilteringTextInputFormatter.allow(RegExp('[0-9 ]')),
@@ -269,10 +270,11 @@ class _CardsState extends ConsumerState<_Cards> {
     final t = AppLocalizations.of(context);
 
     return ListTile(
-      leading: const Icon(Icons.credit_card),
+      leading: const Icon(CupertinoIcons.creditcard),
       title: Text(card.label),
       subtitle: card.isDefault ? Text(t.defaultCard) : null,
       trailing: PopupMenuButton<String>(
+        icon: const Icon(CupertinoIcons.ellipsis_vertical),
         tooltip: t.cardOptions,
         enabled: !_sending,
         onSelected: (value) => value == 'delete'

@@ -1,6 +1,8 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:julnow_mobile/core/widgets/app_bottom_nav.dart';
+import 'package:julnow_mobile/core/widgets/home_icon.dart';
 
 import '../../helpers/test_app.dart';
 
@@ -12,9 +14,14 @@ void main() {
       AppBottomNav(selected: NavTab.home, onTap: (tab) => tapped = tab),
     );
 
-    expect(find.byIcon(Icons.home_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.calendar_month_outlined), findsOneWidget);
+    expect(tester.widget<HomeIcon>(find.byType(HomeIcon)).filled, isTrue);
+    expect(find.byIcon(CupertinoIcons.calendar), findsOneWidget);
     expect(find.byType(IconButton), findsNWidgets(5));
+    final bar = find.descendant(
+      of: find.byType(AppBottomNav),
+      matching: find.byType(Material),
+    );
+    expect(tester.getSize(bar.first), const Size(327, 67));
 
     await tester.tap(find.byTooltip('Saved'));
     expect(tapped, NavTab.saved);

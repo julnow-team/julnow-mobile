@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 
 import '../../../core/l10n/gen/app_localizations.dart';
@@ -97,7 +98,7 @@ class ListingCard extends StatelessWidget {
                         Row(
                           children: [
                             Icon(
-                              Icons.location_on_outlined,
+                              CupertinoIcons.placemark,
                               size: 14,
                               color: context.colors.textPrimary,
                             ),

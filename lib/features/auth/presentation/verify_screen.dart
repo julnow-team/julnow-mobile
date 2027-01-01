@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -194,7 +195,7 @@ class _VerifyScreenState extends ConsumerState<VerifyScreen> {
                 AppTextField(
                   label: t.email,
                   controller: _email,
-                  prefixIcon: Icons.mail_outline,
+                  prefixIcon: CupertinoIcons.mail,
                   keyboardType: TextInputType.emailAddress,
                   errorText: _submitted ? emailError(t, _email.text) : null,
                 ),
@@ -203,7 +204,7 @@ class _VerifyScreenState extends ConsumerState<VerifyScreen> {
                 AppTextField(
                   label: t.password,
                   controller: _password,
-                  prefixIcon: Icons.lock_outline,
+                  prefixIcon: CupertinoIcons.lock,
                   isPassword: true,
                   errorText: _submitted && _password.text.isEmpty
                       ? t.errorRequired
@@ -256,7 +257,10 @@ class _VerifyScreenState extends ConsumerState<VerifyScreen> {
               TextButton(
                 onPressed: _loading
                     ? null
-                    : () => showComingSoon(context, icon: Icons.help_outline),
+                    : () => showComingSoon(
+                        context,
+                        icon: CupertinoIcons.question_circle,
+                      ),
                 style: TextButton.styleFrom(
                   foregroundColor: context.colors.accent,
                 ),

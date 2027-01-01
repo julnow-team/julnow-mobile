@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -151,7 +152,7 @@ class _CheckoutState extends ConsumerState<_Checkout> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Icon(
-            Icons.check_circle_outline,
+            CupertinoIcons.checkmark_circle,
             size: 96,
             color: context.colors.success,
           ),
@@ -263,12 +264,12 @@ class _CheckoutState extends ConsumerState<_Checkout> {
                   children: [
                     for (final item in items)
                       ListTile(
-                        leading: const Icon(Icons.credit_card),
+                        leading: const Icon(CupertinoIcons.creditcard),
                         title: Text(item.label),
                         trailing: Icon(
                           item.id == card?.id
-                              ? Icons.radio_button_checked
-                              : Icons.radio_button_off,
+                              ? CupertinoIcons.largecircle_fill_circle
+                              : CupertinoIcons.circle,
                         ),
                         selected: item.id == card?.id,
                         selectedColor: colors.accent,

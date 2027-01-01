@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -135,7 +136,7 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
             AppTextField(
               label: t.fullName,
               controller: _name,
-              prefixIcon: Icons.person_outline,
+              prefixIcon: CupertinoIcons.person,
               textInputAction: TextInputAction.next,
               enabled: !_sending,
               errorText: _submitted ? nameError(t, _name.text) : null,
@@ -145,14 +146,14 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
             AppTextField(
               label: t.email,
               controller: _email,
-              prefixIcon: Icons.mail_outline,
+              prefixIcon: CupertinoIcons.mail,
               enabled: false,
             ),
             const SizedBox(height: 12),
             AppTextField(
               label: t.phoneOptional,
               controller: _phone,
-              prefixIcon: Icons.phone_outlined,
+              prefixIcon: CupertinoIcons.phone,
               keyboardType: TextInputType.phone,
               textInputAction: TextInputAction.next,
               enabled: !_sending,
@@ -162,7 +163,7 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
             AppTextField(
               label: t.location,
               controller: _location,
-              prefixIcon: Icons.location_on_outlined,
+              prefixIcon: CupertinoIcons.placemark,
               textInputAction: TextInputAction.next,
               enabled: !_sending,
               errorText: _submitted ? _locationError(t) : null,

@@ -43,6 +43,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state, shell) => Consumer(
           builder: (context, ref, _) => Scaffold(
             drawer: ref.watch(loggedInProvider) ? const AccountDrawer() : null,
+            extendBody: true,
             body: shell,
             bottomNavigationBar: AppBottomNav(
               selected: NavTab.values[shell.currentIndex],

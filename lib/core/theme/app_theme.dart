@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
@@ -30,6 +31,12 @@ class AppTheme {
       colorScheme: scheme,
       extensions: [colors],
       scaffoldBackgroundColor: colors.background,
+      // The back and menu buttons look like the other icons
+      actionIconTheme: ActionIconThemeData(
+        backButtonIconBuilder: (_) => const Icon(CupertinoIcons.back),
+        drawerButtonIconBuilder: (_) =>
+            const Icon(CupertinoIcons.line_horizontal_3),
+      ),
       appBarTheme: AppBarTheme(
         backgroundColor: colors.background,
         foregroundColor: colors.textPrimary,

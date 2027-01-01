@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -31,6 +32,7 @@ class MyPropertiesScreen extends ConsumerWidget {
     final isOwner = ref.watch(isOwnerProvider);
 
     return Scaffold(
+      extendBody: true,
       drawer: const AccountDrawer(),
       appBar: AppBar(
         title: Text(
@@ -54,13 +56,13 @@ class MyPropertiesScreen extends ConsumerWidget {
   void _openTab(BuildContext context, OwnerTab tab) {
     switch (tab) {
       case OwnerTab.dashboard:
-        showComingSoon(context, icon: Icons.insert_chart_outlined);
+        showComingSoon(context, icon: CupertinoIcons.chart_bar_square);
       case OwnerTab.properties:
         break; // already here
       case OwnerTab.add:
         context.push('/my-properties/new');
       case OwnerTab.tenants:
-        showComingSoon(context, icon: Icons.group_outlined);
+        showComingSoon(context, icon: CupertinoIcons.person_2);
       case OwnerTab.settings:
         context.push('/owner-settings');
     }
@@ -134,8 +136,15 @@ class _PropertyListState extends ConsumerState<_PropertyList> {
       await ref.refresh(provider.future).then((_) {}, onError: (_) {});
     }
 
-    Widget fill(Widget child) =>
-        SliverFillRemaining(hasScrollBody: false, child: child);
+    // The height of the floating bar
+    final bottom = MediaQuery.paddingOf(context).bottom;
+    Widget fill(Widget child) => SliverFillRemaining(
+      hasScrollBody: false,
+      child: Padding(
+        padding: EdgeInsets.only(bottom: bottom),
+        child: child,
+      ),
+    );
 
     return Column(
       children: [
@@ -149,7 +158,7 @@ class _PropertyListState extends ConsumerState<_PropertyList> {
                 FilledButton.icon(
                   onPressed: () => context.push('/my-properties/new'),
                   style: FilledButton.styleFrom(minimumSize: const Size(0, 40)),
-                  icon: const Icon(Icons.add),
+                  icon: const Icon(CupertinoIcons.plus),
                   label: Text(t.addListing),
                 ),
                 const SizedBox(height: 8),
@@ -195,7 +204,7 @@ class _PropertyListState extends ConsumerState<_PropertyList> {
                       );
                     }
                     return SliverPadding(
-                      padding: const EdgeInsets.fromLTRB(6, 8, 6, 16),
+                      padding: EdgeInsets.fromLTRB(6, 8, 6, 16 + bottom),
                       sliver: SliverList.builder(
                         // One more row for the spinner or the next page error
                         itemCount: data.items.length + 1,
@@ -282,7 +291,7 @@ class _StatusFilter extends StatelessWidget {
               label(selected ?? ''),
               style: const TextStyle(fontWeight: FontWeight.w700),
             ),
-            const Icon(Icons.keyboard_arrow_down),
+            const Icon(CupertinoIcons.chevron_down),
           ],
         ),
       ),

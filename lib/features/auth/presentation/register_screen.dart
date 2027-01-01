@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -106,7 +107,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
               AppTextField(
                 label: t.fullName,
                 controller: _name,
-                prefixIcon: Icons.person_outline,
+                prefixIcon: CupertinoIcons.person,
                 textInputAction: TextInputAction.next,
                 enabled: !_loading,
                 errorText: _submitted ? nameError(t, _name.text) : null,
@@ -115,7 +116,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
               AppTextField(
                 label: t.email,
                 controller: _email,
-                prefixIcon: Icons.mail_outline,
+                prefixIcon: CupertinoIcons.mail,
                 keyboardType: TextInputType.emailAddress,
                 textInputAction: TextInputAction.next,
                 enabled: !_loading,
@@ -125,7 +126,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
               AppTextField(
                 label: t.phoneOptional,
                 controller: _phone,
-                prefixIcon: Icons.phone_outlined,
+                prefixIcon: CupertinoIcons.phone,
                 keyboardType: TextInputType.phone,
                 textInputAction: TextInputAction.next,
                 enabled: !_loading,
@@ -135,7 +136,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
               AppTextField(
                 label: t.password,
                 controller: _password,
-                prefixIcon: Icons.lock_outline,
+                prefixIcon: CupertinoIcons.lock,
                 isPassword: true,
                 textInputAction: TextInputAction.next,
                 enabled: !_loading,
@@ -147,7 +148,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
               AppTextField(
                 label: t.confirmPassword,
                 controller: _confirm,
-                prefixIcon: Icons.lock_outline,
+                prefixIcon: CupertinoIcons.lock,
                 isPassword: true,
                 enabled: !_loading,
                 onSubmitted: (_) => _submit(),
@@ -171,7 +172,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                         ? null
                         : () => showComingSoon(
                             context,
-                            icon: Icons.description_outlined,
+                            icon: CupertinoIcons.doc_text,
                           ),
                     style: TextButton.styleFrom(
                       foregroundColor: context.colors.accent,
@@ -184,7 +185,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                         ? null
                         : () => showComingSoon(
                             context,
-                            icon: Icons.privacy_tip_outlined,
+                            icon: CupertinoIcons.lock_shield,
                           ),
                     style: TextButton.styleFrom(
                       foregroundColor: context.colors.accent,

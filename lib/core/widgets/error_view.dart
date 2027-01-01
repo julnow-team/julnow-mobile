@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 
 import '../l10n/error_text.dart';
@@ -25,7 +26,10 @@ class ErrorView extends StatelessWidget {
     if (compact) {
       return Row(
         children: [
-          Icon(Icons.error_outline, color: context.colors.danger),
+          Icon(
+            CupertinoIcons.exclamationmark_circle,
+            color: context.colors.danger,
+          ),
           const SizedBox(width: 8),
           Expanded(
             child: Text(message, maxLines: 2, overflow: TextOverflow.ellipsis),
@@ -41,7 +45,11 @@ class ErrorView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.error_outline, size: 48, color: context.colors.danger),
+            Icon(
+              CupertinoIcons.exclamationmark_circle,
+              size: 48,
+              color: context.colors.danger,
+            ),
             const SizedBox(height: 12),
             Text(message, textAlign: TextAlign.center),
             const SizedBox(height: 16),

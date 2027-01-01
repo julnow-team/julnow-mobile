@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -9,6 +10,7 @@ import 'package:julnow_mobile/app.dart';
 import 'package:julnow_mobile/core/l10n/locale_provider.dart';
 import 'package:julnow_mobile/core/network/api_client.dart';
 import 'package:julnow_mobile/core/theme/app_colors.dart';
+import 'package:julnow_mobile/core/widgets/app_bottom_nav.dart';
 import 'package:julnow_mobile/features/auth/data/token_storage.dart';
 import 'package:julnow_mobile/features/auth/presentation/login_screen.dart';
 import 'package:julnow_mobile/features/listing/presentation/listing_card.dart';
@@ -146,12 +148,36 @@ Future<void> tapAndSettle(WidgetTester tester, Finder finder) async {
 }
 
 void main() {
+  testWidgets('the bottom bar does not cover the last card', (tester) async {
+    final api = FakeApi()..saved = [for (var id = 1; id <= 4; id++) item(id)];
+    await pumpApp(tester, api);
+    tester.view.physicalSize = const Size(440, 700);
+    await openSaved(tester);
+
+    await tester.fling(
+      find.byType(ListingCard).first,
+      const Offset(0, -2000),
+      3000,
+    );
+    await tester.pumpAndSettle();
+
+    final bar = find.descendant(
+      of: find.byType(AppBottomNav),
+      matching: find.byType(Material),
+    );
+    expect(find.text('Listing 4'), findsOneWidget);
+    expect(
+      tester.getBottomLeft(find.byType(ListingCard).last).dy,
+      lessThanOrEqualTo(tester.getTopLeft(bar.first).dy),
+    );
+  });
+
   testWidgets('card heart saves and removes', (tester) async {
     final api = FakeApi();
     await pumpApp(tester, api);
 
     await tapAndSettle(tester, find.byTooltip('Save to Favorite'));
-    final heart = tester.widget<Icon>(find.byIcon(Icons.favorite));
+    final heart = tester.widget<Icon>(find.byIcon(CupertinoIcons.heart_fill));
     expect(heart.color, AppColors.heart);
 
     await tapAndSettle(tester, find.byTooltip('Remove from Favorite'));

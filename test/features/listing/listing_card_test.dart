@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:julnow_mobile/features/listing/data/listing.dart';
@@ -63,7 +64,7 @@ void main() {
     expect(find.text('BKK1, Phnom Penh'), findsOneWidget);
     expect(find.text(r'$250'), findsOneWidget);
     expect(find.text('/month'), findsOneWidget);
-    expect(find.byIcon(Icons.image_outlined), findsOneWidget);
+    expect(find.byIcon(CupertinoIcons.photo), findsOneWidget);
 
     await tester.tap(find.byType(ListingCard));
     expect(taps, 1);

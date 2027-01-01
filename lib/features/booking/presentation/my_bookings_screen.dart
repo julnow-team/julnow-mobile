@@ -58,8 +58,15 @@ class _BookingList extends ConsumerWidget {
       await ref.refresh(provider.future).then((_) {}, onError: (_) {});
     }
 
-    Widget fill(Widget child) =>
-        SliverFillRemaining(hasScrollBody: false, child: child);
+    // The height of the floating bar
+    final bottom = MediaQuery.paddingOf(context).bottom;
+    Widget fill(Widget child) => SliverFillRemaining(
+      hasScrollBody: false,
+      child: Padding(
+        padding: EdgeInsets.only(bottom: bottom),
+        child: child,
+      ),
+    );
 
     return RefreshIndicator(
       onRefresh: refresh,
@@ -77,7 +84,7 @@ class _BookingList extends ConsumerWidget {
                 return fill(EmptyView(message: t.bookingsEmpty));
               }
               return SliverPadding(
-                padding: const EdgeInsets.fromLTRB(6, 8, 6, 16),
+                padding: EdgeInsets.fromLTRB(6, 8, 6, 16 + bottom),
                 sliver: SliverList.builder(
                   // One more row for the spinner or the next page error
                   itemCount: data.items.length + 1,

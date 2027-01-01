@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -126,7 +127,7 @@ class _Detail extends ConsumerWidget {
                 const SizedBox(height: 8),
                 Row(
                   children: [
-                    const Icon(Icons.location_on_outlined, size: 16),
+                    const Icon(CupertinoIcons.placemark, size: 16),
                     const SizedBox(width: 4),
                     Expanded(
                       child: Text(place, style: const TextStyle(fontSize: 12)),
@@ -137,7 +138,11 @@ class _Detail extends ConsumerWidget {
                   const SizedBox(height: 4),
                   Row(
                     children: [
-                      Icon(Icons.star, size: 16, color: context.colors.warning),
+                      Icon(
+                        CupertinoIcons.star_fill,
+                        size: 16,
+                        color: context.colors.warning,
+                      ),
                       const SizedBox(width: 4),
                       Text(
                         '${NumberFormat('0.0', 'en_US').format(rating)} (${listing.ratingCount})',
@@ -292,10 +297,7 @@ class _Availability extends StatelessWidget {
       child: Row(
         children: [
           // White on purple in both themes
-          Icon(
-            Icons.calendar_month_outlined,
-            color: occupied ? null : Colors.white,
-          ),
+          Icon(CupertinoIcons.calendar, color: occupied ? null : Colors.white),
           const SizedBox(width: 12),
           Text(
             occupied ? t.statusOccupied : t.statusAvailable,

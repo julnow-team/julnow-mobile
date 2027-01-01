@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -19,7 +20,7 @@ class ListingStats extends StatelessWidget {
     final t = AppLocalizations.of(context);
     final stats = [
       if (property.bedrooms case final count?)
-        (Icons.bed_outlined, t.bedCount(count)),
+        (CupertinoIcons.bed_double, t.bedCount(count)),
       if (property.bathrooms case final count?)
         (Icons.bathtub_outlined, t.bathCount(count)),
       if (property.sizeM2 case final size?)
@@ -83,8 +84,12 @@ class ListingKeyInfo extends StatelessWidget {
     final pets = property?.petFriendly;
 
     final rows = [
-      (Icons.home_work_outlined, t.infoType, typeName),
-      (Icons.bed_outlined, t.infoBedrooms, property?.bedrooms?.toString()),
+      (CupertinoIcons.house_alt, t.infoType, typeName),
+      (
+        CupertinoIcons.bed_double,
+        t.infoBedrooms,
+        property?.bedrooms?.toString(),
+      ),
       (
         Icons.bathtub_outlined,
         t.infoBathrooms,
@@ -96,21 +101,21 @@ class ListingKeyInfo extends StatelessWidget {
         property?.sizeM2 == null ? null : _sizeText(property!.sizeM2!),
       ),
       (Icons.stairs_outlined, t.infoFloor, property?.floor),
-      (Icons.explore_outlined, t.infoFacing, property?.facing),
-      (Icons.king_bed_outlined, t.infoBedType, property?.bedType),
+      (CupertinoIcons.compass, t.infoFacing, property?.facing),
+      (CupertinoIcons.bed_double_fill, t.infoBedType, property?.bedType),
       (Icons.chair_outlined, t.infoFurnished, furnished),
       (
-        Icons.apartment_outlined,
+        CupertinoIcons.building_2_fill,
         t.infoBuildingAge,
         age == null ? null : t.yearCount(age),
       ),
       (
-        Icons.pets_outlined,
+        CupertinoIcons.paw,
         t.infoPets,
         pets == null ? null : (pets ? t.answerYes : t.answerNo),
       ),
-      (Icons.group_outlined, t.infoGuests, listing.maxGuests?.toString()),
-      (Icons.settings_outlined, t.infoSpec, listing.vehicle?.spec),
+      (CupertinoIcons.person_2, t.infoGuests, listing.maxGuests?.toString()),
+      (CupertinoIcons.gear_alt, t.infoSpec, listing.vehicle?.spec),
     ].where((row) => row.$3 != null && row.$3!.isNotEmpty).toList();
     if (rows.isEmpty) return const SizedBox.shrink();
 

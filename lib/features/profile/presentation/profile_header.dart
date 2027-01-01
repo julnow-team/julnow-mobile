@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -54,7 +55,10 @@ class ProfileHeader extends ConsumerWidget {
                                 avatar != null && avatar.startsWith('http')
                                 ? NetworkImage(avatar)
                                 : null,
-                            child: const Icon(Icons.person, size: 34),
+                            child: const Icon(
+                              CupertinoIcons.person_fill,
+                              size: 34,
+                            ),
                           ),
                           const SizedBox(width: 16),
                           Expanded(
@@ -81,7 +85,10 @@ class ProfileHeader extends ConsumerWidget {
                               ],
                             ),
                           ),
-                          const Icon(Icons.chevron_right, color: Colors.white),
+                          const Icon(
+                            CupertinoIcons.chevron_right,
+                            color: Colors.white,
+                          ),
                           const SizedBox(width: 8),
                         ],
                       ),

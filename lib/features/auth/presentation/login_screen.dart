@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -98,7 +99,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               AppTextField(
                 label: t.emailOrPhone,
                 controller: _loginController,
-                prefixIcon: Icons.mail_outline,
+                prefixIcon: CupertinoIcons.mail,
                 keyboardType: TextInputType.emailAddress,
                 textInputAction: TextInputAction.next,
                 enabled: !_loading,
@@ -110,7 +111,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               AppTextField(
                 label: t.password,
                 controller: _passwordController,
-                prefixIcon: Icons.lock_outline,
+                prefixIcon: CupertinoIcons.lock,
                 isPassword: true,
                 enabled: !_loading,
                 onSubmitted: (_) => _submit(),
@@ -123,7 +124,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 child: TextButton(
                   onPressed: _loading
                       ? null
-                      : () => showComingSoon(context, icon: Icons.lock_reset),
+                      : () => showComingSoon(
+                          context,
+                          icon: CupertinoIcons.lock_rotation,
+                        ),
                   style: TextButton.styleFrom(
                     foregroundColor: context.colors.accent,
                   ),

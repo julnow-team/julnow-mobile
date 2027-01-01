@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 
 import '../../../core/l10n/gen/app_localizations.dart';
@@ -17,7 +18,7 @@ class MessagesScreen extends StatelessWidget {
         ),
         centerTitle: false,
       ),
-      body: const ComingSoonView(icon: Icons.chat_bubble_outline),
+      body: const ComingSoonView(icon: CupertinoIcons.chat_bubble),
     );
   }
 }

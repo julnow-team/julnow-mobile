@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -33,7 +34,7 @@ class PlansScreen extends ConsumerWidget {
           : session.isLoading
           ? const LoadingView()
           : SignInView(
-              icon: Icons.workspace_premium_outlined,
+              icon: CupertinoIcons.rosette,
               title: t.signInPlansTitle,
               hint: t.signInPlansHint,
             ),

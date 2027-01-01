@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -52,7 +53,7 @@ class HomeScreen extends ConsumerWidget {
             ? IconButton(
                 onPressed: () => Scaffold.of(context).openDrawer(),
                 tooltip: t.accountMenu,
-                icon: const Icon(Icons.account_circle_outlined),
+                icon: const Icon(CupertinoIcons.person_crop_circle),
               )
             : null,
         title: Text(t.appTitle),
@@ -68,10 +69,9 @@ class HomeScreen extends ConsumerWidget {
             ),
           const LanguageButton(),
           IconButton(
-            onPressed: () =>
-                showComingSoon(context, icon: Icons.notifications_outlined),
+            onPressed: () => showComingSoon(context, icon: CupertinoIcons.bell),
             tooltip: t.notifications,
-            icon: const Icon(Icons.notifications_outlined),
+            icon: const Icon(CupertinoIcons.bell),
           ),
         ],
       ),
@@ -115,7 +115,11 @@ class HomeScreen extends ConsumerWidget {
               const ListingSections()
             else
               ListingList(query: query),
-            const SliverPadding(padding: EdgeInsets.only(bottom: 16)),
+            SliverPadding(
+              padding: EdgeInsets.only(
+                bottom: 16 + MediaQuery.paddingOf(context).bottom,
+              ),
+            ),
           ],
         ),
       ),
@@ -129,13 +133,14 @@ class _FilterButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextButton.icon(
-      onPressed: () => showComingSoon(context, icon: Icons.tune),
-      icon: const Icon(Icons.tune, size: 18),
+      onPressed: () =>
+          showComingSoon(context, icon: CupertinoIcons.slider_horizontal_3),
+      icon: const Icon(CupertinoIcons.slider_horizontal_3, size: 18),
       label: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(AppLocalizations.of(context).filter),
-          const Icon(Icons.keyboard_arrow_down, size: 16),
+          const Icon(CupertinoIcons.chevron_down, size: 16),
         ],
       ),
       style: TextButton.styleFrom(
