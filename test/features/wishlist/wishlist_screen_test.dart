@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:julnow_mobile/app.dart';
 import 'package:julnow_mobile/core/l10n/locale_provider.dart';
 import 'package:julnow_mobile/core/network/api_client.dart';
+import 'package:julnow_mobile/core/theme/app_colors.dart';
 import 'package:julnow_mobile/features/auth/data/token_storage.dart';
 import 'package:julnow_mobile/features/auth/presentation/login_screen.dart';
 import 'package:julnow_mobile/features/listing/presentation/listing_card.dart';
@@ -150,7 +151,8 @@ void main() {
     await pumpApp(tester, api);
 
     await tapAndSettle(tester, find.byTooltip('Save to Favorite'));
-    expect(find.byIcon(Icons.favorite), findsOneWidget);
+    final heart = tester.widget<Icon>(find.byIcon(Icons.favorite));
+    expect(heart.color, AppColors.heart);
 
     await tapAndSettle(tester, find.byTooltip('Remove from Favorite'));
     expect(find.byTooltip('Save to Favorite'), findsOneWidget);
