@@ -10,24 +10,24 @@ flutter pub get
 flutter run -d emulator-5554
 ```
 
-The emulator reaches the gateway at `http://10.0.2.2:8090`. On a real phone use your laptop IP:
-`flutter run --dart-define=API_URL=http://<your-ip>:8090`
+The emulator reaches the gateway at `http://10.0.2.2:8090`. On a real phone, with a cable or on the Wi-Fi, follow
+[PHONE.md](https://github.com/julnow-team/julnow-infra/blob/main/docs/PHONE.md) in julnow-infra.
 
 Before a PR: `flutter analyze` and `flutter test`.
 
 ## Build an APK
 
-Use the Wi-Fi IP of the laptop that runs the gateway. The files are in `build/app/outputs/flutter-apk/`.
+The address of the gateway is put into the APK when it is built. The files are in `build/app/outputs/flutter-apk/`.
 
 ```powershell
-# debug, for the phone test
-flutter build apk --debug --dart-define=API_URL=http://<laptop-ip>:8090
+# phone with a USB cable, also for the demo. Needs: adb reverse tcp:8090 tcp:8090
+flutter build apk --debug --dart-define=API_URL=http://127.0.0.1:8090
 
-# release, for the demo
-flutter build apk --release --dart-define=API_URL=http://<laptop-ip>:8090
+# phone on the Wi-Fi, with the IP of the laptop that runs the gateway
+flutter build apk --release --dart-define=API_URL=http://192.168.1.10:8090
 ```
 
-Use http for the demo on a trusted Wi-Fi only, because the login goes over it unencrypted.
+Use http on a trusted Wi-Fi only, because the login goes over it unencrypted.
 
 A release build has a network security config that allows http only to the `API_URL` host, and only when it is a
 `192.168.x.x` or `10.x.x.x` address. Android applies it to native code and plugins. The app's own requests are sent
