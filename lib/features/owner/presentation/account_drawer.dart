@@ -113,10 +113,7 @@ class AccountDrawer extends ConsumerWidget {
               ),
               Divider(color: context.colors.border),
               ListTile(
-                leading: Icon(
-                  CupertinoIcons.square_arrow_right,
-                  color: context.colors.danger,
-                ),
+                leading: Icon(Icons.logout, color: context.colors.danger),
                 title: Text(
                   t.logOut,
                   style: TextStyle(color: context.colors.danger),

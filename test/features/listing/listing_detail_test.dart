@@ -14,6 +14,7 @@ import 'package:julnow_mobile/features/category/data/category_repository.dart';
 import 'package:julnow_mobile/features/listing/data/listing_detail.dart';
 import 'package:julnow_mobile/features/listing/data/listing_repository.dart';
 import 'package:julnow_mobile/features/listing/presentation/listing_detail_screen.dart';
+import 'package:julnow_mobile/features/wishlist/presentation/heart_button.dart';
 
 import '../../helpers/fake_adapter.dart';
 import '../../helpers/listings.dart';
@@ -28,6 +29,15 @@ class FixedCategoryRepository implements CategoryRepository {
       imageUrl: null,
       subcategories: [
         Subcategory(code: 'ROOM', name: 'Room', defaultPriceUnit: 'MONTH'),
+      ],
+    ),
+    ListingCategory(
+      code: 'TRAVEL',
+      name: 'Travel',
+      imageUrl: null,
+      subcategories: [
+        Subcategory(code: 'MOTO', name: 'Motorbike', defaultPriceUnit: 'DAY'),
+        Subcategory(code: 'BIKE', name: 'Bicycle', defaultPriceUnit: 'DAY'),
       ],
     ),
   ];
@@ -148,9 +158,27 @@ void main() {
 
     expect(find.text('Model: Honda PCX - 2022'), findsOneWidget);
     expect(find.text('157cc'), findsOneWidget);
+    expect(find.byIcon(Icons.two_wheeler), findsOneWidget);
+    expect(find.byIcon(CupertinoIcons.house_alt), findsNothing);
     expect(find.text('Available'), findsOneWidget);
     expect(find.text('-10%'), findsOneWidget);
     expect(find.text('Bedrooms'), findsNothing);
+  });
+
+  testWidgets('a bicycle has a bicycle as type icon', (tester) async {
+    await pumpDetail(
+      tester,
+      (id) async => sampleDetail({
+        'category': 'TRAVEL',
+        'subcategory': 'BIKE',
+        'property': null,
+      }),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Bicycle'), findsOneWidget);
+    expect(find.byIcon(Icons.pedal_bike), findsOneWidget);
+    expect(find.byIcon(CupertinoIcons.house_alt), findsNothing);
   });
 
   testWidgets('swipe moves to the next photo, Khmer texts', (tester) async {
@@ -173,6 +201,36 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('2/2'), findsOneWidget);
+  });
+
+  testWidgets('the photo counter is never under the top buttons', (
+    tester,
+  ) async {
+    await pumpDetail(
+      tester,
+      (id) async => sampleDetail({
+        'photos': [
+          {'url': 'http://test/0.jpg', 'sortOrder': 0},
+          {'url': 'http://test/1.jpg', 'sortOrder': 1},
+        ],
+      }),
+    );
+    tester.view.physicalSize = const Size(320, 600);
+    await tester.pumpAndSettle();
+
+    // Just before the solid bar comes, the counter is next to the buttons
+    await tester.drag(find.byType(ListView), const Offset(0, -170));
+    await tester.pumpAndSettle();
+
+    final counter = tester.getRect(find.text('1/2'));
+    final menu = tester.getRect(find.byTooltip('More options'));
+    final heart = tester.getRect(find.byType(HeartButton));
+    final back = tester.getRect(find.byType(BackButton));
+    expect(counter.top, lessThan(menu.bottom));
+    for (final button in [menu, heart, back]) {
+      expect(counter.overlaps(button), isFalse);
+    }
+    expect(heart.center.dy, back.center.dy);
   });
 
   testWidgets('tabs, menu and Message open Coming soon', (tester) async {
@@ -198,6 +256,7 @@ void main() {
     }
     for (final item in ['Share', 'Report', 'Block']) {
       await tap(find.byTooltip('More options'));
+      expect(find.byIcon(Icons.share_outlined), findsOneWidget);
       await opensAndCloses(find.text(item));
     }
   });

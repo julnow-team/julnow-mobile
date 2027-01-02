@@ -85,7 +85,7 @@ class SettingsScreen extends ConsumerWidget {
               Center(
                 child: OutlinedButton.icon(
                   onPressed: () => context.push('/plans'),
-                  icon: const Icon(CupertinoIcons.rosette),
+                  icon: const Icon(CupertinoIcons.briefcase),
                   label: Text(t.upgradeToBusiness),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: colors.accent,
@@ -97,7 +97,7 @@ class SettingsScreen extends ConsumerWidget {
             _Group(
               children: [
                 ListTile(
-                  leading: const Icon(CupertinoIcons.arrow_right_circle),
+                  leading: const Icon(Icons.login),
                   title: Text(t.logIn),
                   trailing: const Icon(CupertinoIcons.chevron_right),
                   onTap: () => context.push('/login'),
@@ -153,11 +153,11 @@ class SettingsScreen extends ConsumerWidget {
                 ),
               ),
               ListTile(
-                leading: const Icon(CupertinoIcons.lock_shield),
+                leading: const Icon(CupertinoIcons.doc_text),
                 title: Text(t.termsPrivacy),
                 trailing: const Icon(CupertinoIcons.chevron_right),
                 onTap: () =>
-                    showComingSoon(context, icon: CupertinoIcons.lock_shield),
+                    showComingSoon(context, icon: CupertinoIcons.doc_text),
               ),
             ],
           ),
@@ -166,7 +166,7 @@ class SettingsScreen extends ConsumerWidget {
             _Group(
               children: [
                 ListTile(
-                  leading: const Icon(CupertinoIcons.square_arrow_right),
+                  leading: const Icon(Icons.logout),
                   title: Text(t.logOut),
                   onTap: logOut,
                 ),

@@ -34,7 +34,7 @@ class PlansScreen extends ConsumerWidget {
           : session.isLoading
           ? const LoadingView()
           : SignInView(
-              icon: CupertinoIcons.rosette,
+              icon: CupertinoIcons.briefcase,
               title: t.signInPlansTitle,
               hint: t.signInPlansHint,
             ),

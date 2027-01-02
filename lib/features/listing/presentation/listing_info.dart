@@ -9,6 +9,14 @@ import '../data/listing_detail.dart';
 String _sizeText(double sizeM2) =>
     '${NumberFormat('0.##', 'en_US').format(sizeM2)} m²';
 
+IconData _typeIcon(String subcategory) => switch (subcategory) {
+  'MOTO' => Icons.two_wheeler,
+  'CAR' => CupertinoIcons.car_detailed,
+  'BIKE' => Icons.pedal_bike,
+  'CONDO' || 'APARTMENT' || 'HOTEL' => Icons.apartment,
+  _ => CupertinoIcons.house_alt,
+};
+
 // Bed, bath and size boxes of a property. Empty values are left out.
 class ListingStats extends StatelessWidget {
   const ListingStats({super.key, required this.property});
@@ -84,7 +92,7 @@ class ListingKeyInfo extends StatelessWidget {
     final pets = property?.petFriendly;
 
     final rows = [
-      (CupertinoIcons.house_alt, t.infoType, typeName),
+      (_typeIcon(listing.subcategory), t.infoType, typeName),
       (
         CupertinoIcons.bed_double,
         t.infoBedrooms,
@@ -102,10 +110,10 @@ class ListingKeyInfo extends StatelessWidget {
       ),
       (Icons.stairs_outlined, t.infoFloor, property?.floor),
       (CupertinoIcons.compass, t.infoFacing, property?.facing),
-      (CupertinoIcons.bed_double_fill, t.infoBedType, property?.bedType),
+      (Icons.king_bed_outlined, t.infoBedType, property?.bedType),
       (Icons.chair_outlined, t.infoFurnished, furnished),
       (
-        CupertinoIcons.building_2_fill,
+        CupertinoIcons.hourglass,
         t.infoBuildingAge,
         age == null ? null : t.yearCount(age),
       ),
@@ -115,7 +123,7 @@ class ListingKeyInfo extends StatelessWidget {
         pets == null ? null : (pets ? t.answerYes : t.answerNo),
       ),
       (CupertinoIcons.person_2, t.infoGuests, listing.maxGuests?.toString()),
-      (CupertinoIcons.gear_alt, t.infoSpec, listing.vehicle?.spec),
+      (CupertinoIcons.wrench, t.infoSpec, listing.vehicle?.spec),
     ].where((row) => row.$3 != null && row.$3!.isNotEmpty).toList();
     if (rows.isEmpty) return const SizedBox.shrink();
 

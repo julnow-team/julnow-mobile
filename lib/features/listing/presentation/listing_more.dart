@@ -17,7 +17,7 @@ class ListingMenuButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
 
-    // The value of an item is the icon of its sheet
+    // The value of an item is the icon of its sheet. CupertinoIcons.share looks like export
     return PopupMenuButton<IconData>(
       tooltip: t.moreOptions,
       padding: EdgeInsets.zero,
@@ -27,7 +27,7 @@ class ListingMenuButton extends StatelessWidget {
       onSelected: (icon) => showComingSoon(context, icon: icon),
       itemBuilder: (context) => [
         for (final (icon, label) in [
-          (CupertinoIcons.share, t.share),
+          (Icons.share_outlined, t.share),
           (CupertinoIcons.flag, t.report),
           (CupertinoIcons.nosign, t.block),
         ])
@@ -51,7 +51,7 @@ class ListingTabs extends StatelessWidget {
     final t = AppLocalizations.of(context);
     final tabs = [
       (t.tabOverview, null),
-      (t.tabAmenities, Icons.chair_outlined),
+      (t.tabAmenities, CupertinoIcons.list_bullet),
       (t.location, CupertinoIcons.map),
       (t.tabReviews, CupertinoIcons.star),
     ];
