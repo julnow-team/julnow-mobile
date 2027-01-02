@@ -159,7 +159,7 @@ void main() {
     expect(find.text('Model: Honda PCX - 2022'), findsOneWidget);
     expect(find.text('157cc'), findsOneWidget);
     expect(find.byIcon(Icons.two_wheeler), findsOneWidget);
-    expect(find.byIcon(CupertinoIcons.house_alt), findsNothing);
+    expect(find.byIcon(Icons.home_outlined), findsNothing);
     expect(find.text('Available'), findsOneWidget);
     expect(find.text('-10%'), findsOneWidget);
     expect(find.text('Bedrooms'), findsNothing);
@@ -178,7 +178,7 @@ void main() {
 
     expect(find.text('Bicycle'), findsOneWidget);
     expect(find.byIcon(Icons.pedal_bike), findsOneWidget);
-    expect(find.byIcon(CupertinoIcons.house_alt), findsNothing);
+    expect(find.byIcon(Icons.home_outlined), findsNothing);
   });
 
   testWidgets('swipe moves to the next photo, Khmer texts', (tester) async {

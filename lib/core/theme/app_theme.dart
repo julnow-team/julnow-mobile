@@ -31,6 +31,9 @@ class AppTheme {
       colorScheme: scheme,
       extensions: [colors],
       scaffoldBackgroundColor: colors.background,
+      // Icons have the same color as the text next to them
+      iconTheme: IconThemeData(color: colors.textPrimary),
+      listTileTheme: ListTileThemeData(iconColor: colors.textPrimary),
       // The back and menu buttons look like the other icons
       actionIconTheme: ActionIconThemeData(
         backButtonIconBuilder: (_) => const Icon(CupertinoIcons.back),
