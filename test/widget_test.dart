@@ -75,9 +75,11 @@ void main() {
       isFalse,
     );
 
-    await tester.tap(find.byTooltip('Language'));
+    await tester.tap(find.byTooltip('Settings'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(ListTile, 'ខ្មែរ'));
+    await tester.tap(find.text('ខ្មែរ'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('ទំព័រដើម'));
     await tester.pumpAndSettle();
 
     expect(find.text('ប្រភេទ'), findsOneWidget);

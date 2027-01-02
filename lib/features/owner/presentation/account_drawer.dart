@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/theme/app_palette.dart';
-import '../../../core/widgets/language_button.dart';
+import '../../../core/widgets/language_switch.dart';
 import '../../../core/widgets/line_icon.dart';
 import '../../../core/widgets/theme_tile.dart';
 import '../../auth/presentation/session_provider.dart';

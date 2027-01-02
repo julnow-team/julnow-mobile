@@ -242,21 +242,6 @@ void main() {
     expect(container.read(darkModeProvider), isTrue);
   });
 
-  testWidgets('language sheet in landscape with large Khmer text', (
-    tester,
-  ) async {
-    await pumpSettings(tester, FakeApi(), token: null, language: 'km');
-    tester.view.physicalSize = const Size(800, 360);
-    tester.platformDispatcher.textScaleFactorTestValue = 2;
-    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-    await tester.pumpAndSettle();
-    await tap(tester, find.byTooltip('ទំព័រដើម'));
-    await tap(tester, find.byTooltip('ភាសា'));
-
-    expect(find.text('English'), findsOneWidget);
-    expect(tester.takeException(), isNull);
-  });
-
   testWidgets('edit profile sends the four fields', (tester) async {
     final api = FakeApi();
     await pumpSettings(tester, api);
