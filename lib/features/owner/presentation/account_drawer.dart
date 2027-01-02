@@ -5,9 +5,9 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/theme/app_palette.dart';
-import '../../../core/theme/theme_provider.dart';
 import '../../../core/widgets/language_button.dart';
 import '../../../core/widgets/line_icon.dart';
+import '../../../core/widgets/theme_tile.dart';
 import '../../auth/presentation/session_provider.dart';
 import '../../profile/presentation/profile_avatar.dart';
 import '../../profile/presentation/profile_provider.dart';
@@ -67,7 +67,7 @@ class AccountDrawer extends ConsumerWidget {
             ListTile(
               leading: const Icon(CupertinoIcons.globe),
               title: Text(t.language),
-              trailing: const LanguageButton(),
+              trailing: const LanguageSwitch(),
             ),
             Divider(color: context.colors.border),
             if (session != null)
@@ -90,13 +90,7 @@ class AccountDrawer extends ConsumerWidget {
                   router.go('/bookings');
                 },
               ),
-            SwitchListTile(
-              secondary: const Icon(CupertinoIcons.moon),
-              title: Text(t.darkMode),
-              value: ref.watch(darkModeProvider),
-              onChanged: (value) =>
-                  ref.read(darkModeProvider.notifier).set(value),
-            ),
+            const ThemeTile(),
             if (session != null) ...[
               ListTile(
                 leading: const Icon(CupertinoIcons.gear_alt),

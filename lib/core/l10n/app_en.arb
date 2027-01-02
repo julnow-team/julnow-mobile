@@ -723,7 +723,9 @@
   "@currency": { "description": "Settings row" },
 
   "darkMode": "Dark mode",
-  "@darkMode": { "description": "Settings switch" },
+  "@darkMode": { "description": "Name of the mode in use, Settings and side menu" },
+  "lightMode": "Light mode",
+  "@lightMode": { "description": "Same place as darkMode" },
 
   "editProfile": "Edit profile",
   "@editProfile": { "description": "Screen title" },

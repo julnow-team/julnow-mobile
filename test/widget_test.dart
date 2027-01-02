@@ -75,11 +75,9 @@ void main() {
       isFalse,
     );
 
-    await tester.tap(find.byIcon(Icons.translate));
+    await tester.tap(find.byTooltip('Language'));
     await tester.pumpAndSettle();
-    await tester.tap(
-      find.widgetWithText(CheckedPopupMenuItem<String>, 'ខ្មែរ'),
-    );
+    await tester.tap(find.widgetWithText(ListTile, 'ខ្មែរ'));
     await tester.pumpAndSettle();
 
     expect(find.text('ប្រភេទ'), findsOneWidget);

@@ -1604,11 +1604,17 @@ abstract class AppLocalizations {
   /// **'Currency'**
   String get currency;
 
-  /// Settings switch
+  /// Name of the mode in use, Settings and side menu
   ///
   /// In en, this message translates to:
   /// **'Dark mode'**
   String get darkMode;
+
+  /// Same place as darkMode
+  ///
+  /// In en, this message translates to:
+  /// **'Light mode'**
+  String get lightMode;
 
   /// Screen title
   ///
