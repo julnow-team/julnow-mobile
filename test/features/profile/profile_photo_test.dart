@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -10,8 +11,10 @@ import 'package:image_picker/image_picker.dart';
 import 'package:julnow_mobile/core/network/api_client.dart';
 import 'package:julnow_mobile/core/widgets/app_button.dart';
 import 'package:julnow_mobile/features/auth/presentation/auth_widgets.dart';
+import 'package:julnow_mobile/features/owner/presentation/account_drawer.dart';
 import 'package:julnow_mobile/features/owner/presentation/photo_picker_provider.dart';
 import 'package:julnow_mobile/features/profile/presentation/profile_avatar.dart';
+import 'package:julnow_mobile/features/profile/presentation/profile_photos.dart';
 
 import 'settings_test.dart';
 
@@ -29,6 +32,9 @@ class PhotoApi extends FakeApi {
   DioExceptionType? lostAnswer; // saved, but the answer never comes
   bool dropped = false; // sent, but not saved and no answer
   bool offline = false;
+  bool profileFails = false; // GET /api/auth/me only
+  Completer<void>? holdProfile; // GET /api/auth/me waits for it
+  Completer<void>? holdSave; // the Save button waits for it
   Completer<void>? hold; // the upload waits for it
   final List<String> calls = [];
   RequestOptions? last;
@@ -45,6 +51,12 @@ class PhotoApi extends FakeApi {
         requestOptions: options,
         reason: 'no network (test)',
       );
+    }
+    if (options.path == '/api/auth/me') {
+      if (profileFails && options.method == 'GET') {
+        throw DioException(requestOptions: options);
+      }
+      await (options.method == 'PUT' ? holdSave : holdProfile)?.future;
     }
     if (options.path != avatarPath && options.path != coverPath) {
       return super.fetch(options, requestStream, cancelFuture);
@@ -107,6 +119,20 @@ Future<void> openEdit(
 final avatarButton = find.byTooltip('Change profile photo');
 final coverButton = find.byTooltip('Change cover photo');
 
+// A picked file that is gone when the app reads it
+class GoneFile extends XFile {
+  GoneFile() : super('gone.jpg');
+
+  @override
+  Future<Uint8List> readAsBytes() => throw const FileSystemException('gone');
+}
+
+VoidCallback? onPressed(WidgetTester tester, Finder button) => tester
+    .widget<IconButton>(
+      find.ancestor(of: button, matching: find.byType(IconButton)),
+    )
+    .onPressed;
+
 // The links of the round photos on screen
 Set<String?> avatars(WidgetTester tester) => tester
     .widgetList<ProfileAvatar>(find.byType(ProfileAvatar))
@@ -141,6 +167,12 @@ void main() {
     expect(avatars(tester), {'/api/auth/photos/1.jpg'});
     await tap(tester, find.byTooltip('Home'));
     expect(avatars(tester), {'/api/auth/photos/1.jpg'});
+    await tap(tester, find.byTooltip('Menu'));
+    final inMenu = find.descendant(
+      of: find.byType(AccountDrawer),
+      matching: find.byType(ProfileAvatar),
+    );
+    expect(tester.widget<ProfileAvatar>(inMenu).url, '/api/auth/photos/1.jpg');
   });
 
   testWidgets('the cover is its own photo and shows on Settings', (
@@ -237,6 +269,23 @@ void main() {
     expect(find.text("Can't open your photos."), findsOneWidget);
   });
 
+  testWidgets('the picked file can not be read', (tester) async {
+    final api = PhotoApi();
+    await openEdit(
+      tester,
+      api,
+      overrides: [
+        photoPickerProvider.overrideWithValue((limit) async => [GoneFile()]),
+      ],
+    );
+
+    await tap(tester, avatarButton);
+
+    expect(find.text("This photo can't be read."), findsOneWidget);
+    expect(api.calls, isEmpty);
+    expect(onPressed(tester, avatarButton), isNotNull);
+  });
+
   testWidgets('a second tap does not open the gallery again', (tester) async {
     final gallery = Completer<List<XFile>>();
     var opened = 0;
@@ -295,6 +344,65 @@ void main() {
     expect(avatars(tester), {null});
   });
 
+  testWidgets('the check fails too: the next try loads the profile first', (
+    tester,
+  ) async {
+    final api = PhotoApi()..lostAnswer = DioExceptionType.unknown;
+    await openEdit(tester, api);
+    api.profileFails = true;
+
+    // Saved, but the app can't know it
+    await tap(tester, avatarButton);
+    expect(find.textContaining("Can't connect"), findsOneWidget);
+
+    // Still no profile: nothing is sent
+    await tap(tester, avatarButton);
+    expect(find.byType(FormError), findsOneWidget);
+    expect(api.calls, ['PUT avatar']);
+
+    // The second photo is not saved, the link of the first one is no proof
+    api
+      ..profileFails = false
+      ..lostAnswer = null
+      ..dropped = true;
+    await tap(tester, avatarButton);
+    expect(api.calls, ['PUT avatar', 'PUT avatar']);
+    expect(find.textContaining("Can't connect"), findsOneWidget);
+    expect(avatars(tester), {'/api/auth/photos/1.jpg'});
+
+    api.dropped = false;
+    await tap(tester, avatarButton);
+    await tap(tester, find.text('Choose a photo'));
+    expect(find.byType(FormError), findsNothing);
+  });
+
+  testWidgets('leaving while the profile loads first still sends the photo', (
+    tester,
+  ) async {
+    final api = PhotoApi()..lostAnswer = DioExceptionType.unknown;
+    await openEdit(tester, api);
+    api.profileFails = true;
+    await tap(tester, avatarButton);
+
+    api
+      ..profileFails = false
+      ..lostAnswer = null
+      ..holdProfile = Completer();
+    await tester.tap(avatarButton);
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.pageBack();
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.byType(ProfilePhotos), findsNothing);
+    expect(api.calls, ['PUT avatar']);
+
+    api.holdProfile!.complete();
+    await tester.pumpAndSettle();
+
+    expect(api.calls, ['PUT avatar', 'PUT avatar']);
+    expect(avatars(tester), {'/api/auth/photos/2.jpg'});
+  });
+
   testWidgets('no network keeps the form', (tester) async {
     final api = PhotoApi();
     await openEdit(tester, api);
@@ -327,6 +435,43 @@ void main() {
       tester.widget<AppButton>(find.byType(AppButton)).onPressed,
       isNotNull,
     );
+  });
+
+  testWidgets('no photo change while Save is sending', (tester) async {
+    final api = PhotoApi()..holdSave = Completer();
+    await openEdit(tester, api);
+
+    await tester.ensureVisible(find.byType(AppButton));
+    await tester.tap(find.byType(AppButton));
+    await tester.pump();
+
+    expect(onPressed(tester, avatarButton), isNull);
+    expect(onPressed(tester, coverButton), isNull);
+    api.holdSave!.complete();
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('an upload that fails after leaving changes nothing', (
+    tester,
+  ) async {
+    final api = PhotoApi()
+      ..profile['avatarUrl'] = '/api/auth/photos/old.jpg'
+      ..photoError = (413, 'PHOTO_TOO_LARGE')
+      ..hold = Completer();
+    await openEdit(tester, api);
+    await tap(tester, avatarButton);
+    await tester.tap(find.text('Choose a photo'));
+    await pumpUntilSent(tester, api);
+    await tester.pageBack();
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+
+    api.hold!.complete();
+    await tester.pumpAndSettle();
+
+    expect(api.calls, ['PUT avatar']);
+    expect(avatars(tester), {'/api/auth/photos/old.jpg'});
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('the upload goes on after leaving the screen', (tester) async {

@@ -37,12 +37,13 @@ class ProfilePhotos extends ConsumerStatefulWidget {
 
 class _ProfilePhotosState extends ConsumerState<ProfilePhotos> {
   static const _coverHeight = 168.0;
-  static const _radius = 56.0;
+  static const _radius = 66.0;
 
   // Shown while it uploads and after, so the photo does not blink
   final Map<ProfilePhoto, Uint8List> _picked = {};
   ProfilePhoto? _busy;
   bool _picking = false; // the gallery opens only once
+  bool _unsure = false; // no answer, and the check failed too
   Object? _error;
 
   Future<void> _change(ProfilePhoto photo) async {
@@ -77,10 +78,7 @@ class _ProfilePhotosState extends ConsumerState<ProfilePhotos> {
     );
     if (remove == null || !mounted) return;
     if (!remove) return _pick(photo);
-    await _send(
-      photo,
-      () => ref.read(profileRepositoryProvider).removePhoto(photo),
-    );
+    await _send(photo, (repository) => repository.removePhoto(photo));
   }
 
   Future<void> _pick(ProfilePhoto photo) async {
@@ -91,9 +89,13 @@ class _ProfilePhotosState extends ConsumerState<ProfilePhotos> {
       final files = await ref.read(photoPickerProvider)(1);
       if (files.isEmpty) return;
       bytes = await files.first.readAsBytes();
-    } on PlatformException {
+    } catch (e) {
       if (!mounted) return;
-      setState(() => _error = const ApiException(code: 'PHOTO_PICK_FAILED'));
+      // The gallery did not open, or the picked file can't be read
+      final code = e is PlatformException
+          ? 'PHOTO_PICK_FAILED'
+          : 'VALIDATION_FAILED';
+      setState(() => _error = ApiException(code: code));
       return;
     } finally {
       _picking = false;
@@ -101,21 +103,21 @@ class _ProfilePhotosState extends ConsumerState<ProfilePhotos> {
     if (!mounted) return;
     await _send(
       photo,
-      () => ref.read(profileRepositoryProvider).savePhoto(photo, bytes),
+      (repository) => repository.savePhoto(photo, bytes),
       picked: bytes,
     );
   }
 
   Future<void> _send(
     ProfilePhoto photo,
-    Future<Profile> Function() call, {
+    Future<Profile> Function(ProfileRepository repository) call, {
     Uint8List? picked,
   }) async {
     // Still there when the user leaves during the upload
     final container = ProviderScope.containerOf(context, listen: false);
     final repository = ref.read(profileRepositoryProvider);
     final provider = profileProvider(widget.session);
-    final before = widget.profile.photo(photo);
+    var before = widget.profile.photo(photo);
     setState(() {
       _busy = photo;
       _error = null;
@@ -126,16 +128,20 @@ class _ProfilePhotosState extends ConsumerState<ProfilePhotos> {
     Profile? profile;
     Object? error;
     try {
-      profile = await call();
+      if (_unsure) {
+        profile = await repository.getProfile();
+        before = profile.photo(photo);
+        _unsure = false;
+      }
+      profile = await call(repository);
     } catch (e) {
       error = e;
       if (e is ApiException && e.code == ProfileRepository.noAnswer) {
+        _unsure = true;
         try {
-          final now = await repository.getProfile();
-          if (now.photo(photo) != before) {
-            profile = now;
-            error = null;
-          }
+          profile = await repository.getProfile();
+          _unsure = false;
+          if (profile.photo(photo) != before) error = null;
         } catch (_) {
           // The first error is on screen
         }

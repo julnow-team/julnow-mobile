@@ -33,7 +33,8 @@ class ProfileHeader extends ConsumerWidget {
           ),
           data: (profile) {
             final cover = profile.coverUrl;
-            const darken = ColorFilter.mode(Colors.black38, BlendMode.darken);
+            // Dark enough for white text on a light cover
+            const darken = ColorFilter.mode(Colors.black54, BlendMode.darken);
             final row = _row(context, t, profile);
 
             // White on the picture in both themes
