@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -8,6 +7,15 @@ import '../data/listing_detail.dart';
 
 String _sizeText(double sizeM2) =>
     '${NumberFormat('0.##', 'en_US').format(sizeM2)} m²';
+
+// Material icons in this file, CupertinoIcons has no bath, stairs or chair
+IconData _typeIcon(String subcategory) => switch (subcategory) {
+  'MOTO' => Icons.two_wheeler,
+  'CAR' => Icons.directions_car_outlined,
+  'BIKE' => Icons.pedal_bike,
+  'CONDO' || 'APARTMENT' || 'HOTEL' => Icons.apartment,
+  _ => Icons.home_outlined,
+};
 
 // Bed, bath and size boxes of a property. Empty values are left out.
 class ListingStats extends StatelessWidget {
@@ -20,7 +28,7 @@ class ListingStats extends StatelessWidget {
     final t = AppLocalizations.of(context);
     final stats = [
       if (property.bedrooms case final count?)
-        (CupertinoIcons.bed_double, t.bedCount(count)),
+        (Icons.bed_outlined, t.bedCount(count)),
       if (property.bathrooms case final count?)
         (Icons.bathtub_outlined, t.bathCount(count)),
       if (property.sizeM2 case final size?)
@@ -84,12 +92,8 @@ class ListingKeyInfo extends StatelessWidget {
     final pets = property?.petFriendly;
 
     final rows = [
-      (CupertinoIcons.house_alt, t.infoType, typeName),
-      (
-        CupertinoIcons.bed_double,
-        t.infoBedrooms,
-        property?.bedrooms?.toString(),
-      ),
+      (_typeIcon(listing.subcategory), t.infoType, typeName),
+      (Icons.bed_outlined, t.infoBedrooms, property?.bedrooms?.toString()),
       (
         Icons.bathtub_outlined,
         t.infoBathrooms,
@@ -101,21 +105,21 @@ class ListingKeyInfo extends StatelessWidget {
         property?.sizeM2 == null ? null : _sizeText(property!.sizeM2!),
       ),
       (Icons.stairs_outlined, t.infoFloor, property?.floor),
-      (CupertinoIcons.compass, t.infoFacing, property?.facing),
-      (CupertinoIcons.bed_double_fill, t.infoBedType, property?.bedType),
+      (Icons.explore_outlined, t.infoFacing, property?.facing),
+      (Icons.king_bed_outlined, t.infoBedType, property?.bedType),
       (Icons.chair_outlined, t.infoFurnished, furnished),
       (
-        CupertinoIcons.building_2_fill,
+        Icons.hourglass_empty,
         t.infoBuildingAge,
         age == null ? null : t.yearCount(age),
       ),
       (
-        CupertinoIcons.paw,
+        Icons.pets,
         t.infoPets,
         pets == null ? null : (pets ? t.answerYes : t.answerNo),
       ),
-      (CupertinoIcons.person_2, t.infoGuests, listing.maxGuests?.toString()),
-      (CupertinoIcons.gear_alt, t.infoSpec, listing.vehicle?.spec),
+      (Icons.people_outline, t.infoGuests, listing.maxGuests?.toString()),
+      (Icons.build_outlined, t.infoSpec, listing.vehicle?.spec),
     ].where((row) => row.$3 != null && row.$3!.isNotEmpty).toList();
     if (rows.isEmpty) return const SizedBox.shrink();
 

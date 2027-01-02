@@ -268,7 +268,7 @@ class _TopBarState extends State<_TopBar> {
           right: 0,
           child: SafeArea(
             child: Padding(
-              padding: const EdgeInsets.all(12),
+              padding: const EdgeInsets.all(8),
               child: widget.action,
             ),
           ),

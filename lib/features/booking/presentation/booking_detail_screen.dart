@@ -97,7 +97,7 @@ class _Detail extends StatelessWidget {
                   ),
                   Divider(color: context.colors.border),
                   _Info(
-                    icon: CupertinoIcons.bed_double,
+                    icon: CupertinoIcons.doc_text,
                     label: t.listing,
                     value: booking.listingTitle,
                   ),

@@ -83,7 +83,7 @@ class OwnerBottomNav extends StatelessWidget {
   Widget _item(AppLocalizations t, OwnerTab tab) {
     final (icon, label) = switch (tab) {
       OwnerTab.dashboard => (CupertinoIcons.chart_bar_square, t.ownerDashboard),
-      OwnerTab.properties => (CupertinoIcons.doc_on_doc_fill, t.myProperties),
+      OwnerTab.properties => (CupertinoIcons.building_2_fill, t.myProperties),
       OwnerTab.add => (CupertinoIcons.plus, t.addListing),
       OwnerTab.tenants => (CupertinoIcons.person_2, t.tenantRoster),
       OwnerTab.settings => (CupertinoIcons.gear_alt, t.settings),

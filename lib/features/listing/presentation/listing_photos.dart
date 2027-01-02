@@ -37,25 +37,31 @@ class _ListingPhotosState extends State<ListingPhotos> {
                     itemBuilder: (context, index) =>
                         ListingCover(url: urls[index]),
                   ),
+                  // In the middle, so the buttons at the top never cover it
                   Positioned(
-                    right: 16,
+                    left: 0,
+                    right: 0,
                     bottom: 12,
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: context.colors.background.withValues(alpha: 0.7),
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 4,
+                    child: Center(
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: context.colors.background.withValues(
+                            alpha: 0.7,
+                          ),
+                          borderRadius: BorderRadius.circular(12),
                         ),
-                        child: Text(
-                          // The list can get shorter after a refresh
-                          '${_index.clamp(0, urls.length - 1) + 1}/${urls.length}',
-                          style: TextStyle(
-                            color: context.colors.textPrimary,
-                            fontSize: 13,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 4,
+                          ),
+                          child: Text(
+                            // The list can get shorter after a refresh
+                            '${_index.clamp(0, urls.length - 1) + 1}/${urls.length}',
+                            style: TextStyle(
+                              color: context.colors.textPrimary,
+                              fontSize: 13,
+                            ),
                           ),
                         ),
                       ),
