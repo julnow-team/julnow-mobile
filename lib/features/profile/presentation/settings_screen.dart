@@ -9,6 +9,7 @@ import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/theme_provider.dart';
 import '../../../core/widgets/coming_soon.dart';
 import '../../../core/widgets/language_button.dart';
+import '../../../core/widgets/line_icon.dart';
 import '../../auth/presentation/session_provider.dart';
 import '../../owner/presentation/owner_mode_provider.dart';
 import 'delete_account_dialog.dart';
@@ -97,7 +98,7 @@ class SettingsScreen extends ConsumerWidget {
             _Group(
               children: [
                 ListTile(
-                  leading: const Icon(Icons.login),
+                  leading: const Icon(CupertinoIcons.square_arrow_right),
                   title: Text(t.logIn),
                   trailing: const Icon(CupertinoIcons.chevron_right),
                   onTap: () => context.push('/login'),
@@ -166,7 +167,7 @@ class SettingsScreen extends ConsumerWidget {
             _Group(
               children: [
                 ListTile(
-                  leading: const Icon(Icons.logout),
+                  leading: const LineIcon(LineIconShape.logout),
                   title: Text(t.logOut),
                   onTap: logOut,
                 ),

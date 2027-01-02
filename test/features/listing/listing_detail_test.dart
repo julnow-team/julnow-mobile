@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:julnow_mobile/core/network/api_exception.dart';
 import 'package:julnow_mobile/core/theme/app_colors.dart';
 import 'package:julnow_mobile/core/widgets/coming_soon.dart';
+import 'package:julnow_mobile/core/widgets/line_icon.dart';
 import 'package:julnow_mobile/core/widgets/loading_view.dart';
 import 'package:julnow_mobile/features/category/data/category.dart';
 import 'package:julnow_mobile/features/category/data/category_repository.dart';
@@ -42,6 +43,9 @@ class FixedCategoryRepository implements CategoryRepository {
     ),
   ];
 }
+
+Finder lineIcon(LineIconShape shape) =>
+    find.byWidgetPredicate((w) => w is LineIcon && w.shape == shape);
 
 // Tall screen, so the whole detail is built
 Future<FakeListingRepository> pumpDetail(
@@ -158,8 +162,8 @@ void main() {
 
     expect(find.text('Model: Honda PCX - 2022'), findsOneWidget);
     expect(find.text('157cc'), findsOneWidget);
-    expect(find.byIcon(Icons.two_wheeler), findsOneWidget);
-    expect(find.byIcon(Icons.home_outlined), findsNothing);
+    expect(lineIcon(LineIconShape.moto), findsOneWidget);
+    expect(find.byIcon(CupertinoIcons.house_alt), findsNothing);
     expect(find.text('Available'), findsOneWidget);
     expect(find.text('-10%'), findsOneWidget);
     expect(find.text('Bedrooms'), findsNothing);
@@ -177,8 +181,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Bicycle'), findsOneWidget);
-    expect(find.byIcon(Icons.pedal_bike), findsOneWidget);
-    expect(find.byIcon(Icons.home_outlined), findsNothing);
+    expect(lineIcon(LineIconShape.bike), findsOneWidget);
+    expect(find.byIcon(CupertinoIcons.house_alt), findsNothing);
   });
 
   testWidgets('swipe moves to the next photo, Khmer texts', (tester) async {

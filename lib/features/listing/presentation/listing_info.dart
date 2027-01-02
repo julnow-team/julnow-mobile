@@ -1,20 +1,21 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/theme/app_palette.dart';
+import '../../../core/widgets/line_icon.dart';
 import '../data/listing_detail.dart';
 
 String _sizeText(double sizeM2) =>
     '${NumberFormat('0.##', 'en_US').format(sizeM2)} m²';
 
-// Material icons in this file, CupertinoIcons has no bath, stairs or chair
-IconData _typeIcon(String subcategory) => switch (subcategory) {
-  'MOTO' => Icons.two_wheeler,
-  'CAR' => Icons.directions_car_outlined,
-  'BIKE' => Icons.pedal_bike,
-  'CONDO' || 'APARTMENT' || 'HOTEL' => Icons.apartment,
-  _ => Icons.home_outlined,
+Widget _typeIcon(String subcategory) => switch (subcategory) {
+  'MOTO' => const LineIcon(LineIconShape.moto),
+  'CAR' => const LineIcon(LineIconShape.car),
+  'BIKE' => const LineIcon(LineIconShape.bike),
+  'CONDO' || 'APARTMENT' || 'HOTEL' => const LineIcon(LineIconShape.building),
+  _ => const Icon(CupertinoIcons.house_alt),
 };
 
 // Bed, bath and size boxes of a property. Empty values are left out.
@@ -28,11 +29,14 @@ class ListingStats extends StatelessWidget {
     final t = AppLocalizations.of(context);
     final stats = [
       if (property.bedrooms case final count?)
-        (Icons.bed_outlined, t.bedCount(count)),
+        (const LineIcon(LineIconShape.bed), t.bedCount(count)),
       if (property.bathrooms case final count?)
-        (Icons.bathtub_outlined, t.bathCount(count)),
+        (const LineIcon(LineIconShape.bath), t.bathCount(count)),
       if (property.sizeM2 case final size?)
-        (Icons.square_foot, _sizeText(size)),
+        (
+          const Icon(CupertinoIcons.arrow_up_left_arrow_down_right),
+          _sizeText(size),
+        ),
     ];
     if (stats.isEmpty) return const SizedBox.shrink();
 
@@ -53,7 +57,7 @@ class ListingStats extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(icon, size: 24),
+                    icon,
                     const SizedBox(width: 8),
                     Flexible(child: Text(text)),
                   ],
@@ -93,33 +97,41 @@ class ListingKeyInfo extends StatelessWidget {
 
     final rows = [
       (_typeIcon(listing.subcategory), t.infoType, typeName),
-      (Icons.bed_outlined, t.infoBedrooms, property?.bedrooms?.toString()),
       (
-        Icons.bathtub_outlined,
+        const LineIcon(LineIconShape.bed),
+        t.infoBedrooms,
+        property?.bedrooms?.toString(),
+      ),
+      (
+        const LineIcon(LineIconShape.bath),
         t.infoBathrooms,
         property?.bathrooms?.toString(),
       ),
       (
-        Icons.square_foot,
+        const Icon(CupertinoIcons.arrow_up_left_arrow_down_right),
         t.infoSize,
         property?.sizeM2 == null ? null : _sizeText(property!.sizeM2!),
       ),
-      (Icons.stairs_outlined, t.infoFloor, property?.floor),
-      (Icons.explore_outlined, t.infoFacing, property?.facing),
-      (Icons.king_bed_outlined, t.infoBedType, property?.bedType),
-      (Icons.chair_outlined, t.infoFurnished, furnished),
+      (const LineIcon(LineIconShape.stairs), t.infoFloor, property?.floor),
+      (const Icon(CupertinoIcons.compass), t.infoFacing, property?.facing),
+      (const LineIcon(LineIconShape.bed), t.infoBedType, property?.bedType),
+      (const LineIcon(LineIconShape.sofa), t.infoFurnished, furnished),
       (
-        Icons.hourglass_empty,
+        const Icon(CupertinoIcons.clock),
         t.infoBuildingAge,
         age == null ? null : t.yearCount(age),
       ),
       (
-        Icons.pets,
+        const LineIcon(LineIconShape.paw),
         t.infoPets,
         pets == null ? null : (pets ? t.answerYes : t.answerNo),
       ),
-      (Icons.people_outline, t.infoGuests, listing.maxGuests?.toString()),
-      (Icons.build_outlined, t.infoSpec, listing.vehicle?.spec),
+      (
+        const Icon(CupertinoIcons.person_2),
+        t.infoGuests,
+        listing.maxGuests?.toString(),
+      ),
+      (const Icon(CupertinoIcons.wrench), t.infoSpec, listing.vehicle?.spec),
     ].where((row) => row.$3 != null && row.$3!.isNotEmpty).toList();
     if (rows.isEmpty) return const SizedBox.shrink();
 
@@ -143,7 +155,10 @@ class ListingKeyInfo extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 8),
               child: Row(
                 children: [
-                  Icon(icon, size: 18),
+                  IconTheme.merge(
+                    data: const IconThemeData(size: 18),
+                    child: icon,
+                  ),
                   const SizedBox(width: 8),
                   Text(label, style: const TextStyle(fontSize: 12)),
                   const SizedBox(width: 12),
