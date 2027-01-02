@@ -6,7 +6,6 @@ import 'package:go_router/go_router.dart';
 import '../../../core/l10n/gen/app_localizations.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/widgets/coming_soon.dart';
-import '../../../core/widgets/language_button.dart';
 import '../../auth/presentation/session_provider.dart';
 import '../../category/presentation/categories_provider.dart';
 import '../../category/presentation/category_list.dart';
@@ -67,8 +66,7 @@ class HomeScreen extends ConsumerWidget {
         centerTitle: false,
         title: const LocationButton(),
         actions: [
-          // Logged in: Language is in the side menu, Log out too
-          if (session == null) ...[
+          if (session == null)
             TextButton(
               onPressed: () => context.push('/login'),
               style: TextButton.styleFrom(
@@ -76,8 +74,6 @@ class HomeScreen extends ConsumerWidget {
               ),
               child: Text(t.logIn),
             ),
-            const LanguageButton(),
-          ],
           IconButton(
             onPressed: () => showComingSoon(context, icon: CupertinoIcons.bell),
             tooltip: t.notifications,

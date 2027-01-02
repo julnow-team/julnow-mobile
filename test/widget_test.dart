@@ -75,11 +75,11 @@ void main() {
       isFalse,
     );
 
-    await tester.tap(find.byIcon(Icons.translate));
+    await tester.tap(find.byTooltip('Settings'));
     await tester.pumpAndSettle();
-    await tester.tap(
-      find.widgetWithText(CheckedPopupMenuItem<String>, 'ខ្មែរ'),
-    );
+    await tester.tap(find.text('ខ្មែរ'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('ទំព័រដើម'));
     await tester.pumpAndSettle();
 
     expect(find.text('ប្រភេទ'), findsOneWidget);

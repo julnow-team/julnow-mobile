@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -12,6 +13,7 @@ import 'package:julnow_mobile/core/theme/app_colors.dart';
 import 'package:julnow_mobile/core/theme/theme_provider.dart';
 import 'package:julnow_mobile/core/widgets/app_button.dart';
 import 'package:julnow_mobile/core/widgets/coming_soon.dart';
+import 'package:julnow_mobile/core/widgets/pill_switch.dart';
 import 'package:julnow_mobile/features/auth/data/token_storage.dart';
 import 'package:julnow_mobile/features/auth/presentation/session_provider.dart';
 import 'package:julnow_mobile/features/owner/presentation/account_drawer.dart';
@@ -193,7 +195,7 @@ void main() {
       await tester.tapAt(const Offset(10, 10));
       await tester.pumpAndSettle();
     }
-    expect(find.byType(Switch), findsOneWidget); // dark mode only
+    expect(find.byType(Switch), findsNothing); // nothing to switch yet
   });
 
   testWidgets('dark mode off changes the theme and is saved', (tester) async {
@@ -207,6 +209,37 @@ void main() {
 
     expect(background(), AppColors.lightBackground);
     expect(container.read(prefsProvider).getBool('darkMode'), isFalse);
+    // The row names the mode in use
+    expect(find.text('Dark mode'), findsNothing);
+    expect(find.text('Light mode'), findsOneWidget);
+
+    await tap(tester, find.byIcon(CupertinoIcons.moon));
+    expect(background(), AppColors.background);
+    expect(find.text('Dark mode'), findsOneWidget);
+  });
+
+  testWidgets('the language switch changes the texts at once', (tester) async {
+    await pumpSettings(tester, FakeApi());
+
+    await tap(tester, find.text('ខ្មែរ'));
+    expect(find.text('ភាសា'), findsOneWidget);
+    expect(container.read(prefsProvider).getString('language'), 'km');
+
+    await tap(tester, find.text('EN'));
+    expect(find.text('Language'), findsOneWidget);
+  });
+
+  testWidgets('a tap at the edge of the picked half changes nothing', (
+    tester,
+  ) async {
+    await pumpSettings(tester, FakeApi());
+    final pill = tester.getRect(find.byType(PillSwitch<bool>));
+    expect(pill.height, 48);
+
+    await tester.tapAt(pill.centerRight - const Offset(1, 0));
+    await tester.pumpAndSettle();
+
+    expect(container.read(darkModeProvider), isTrue);
   });
 
   testWidgets('edit profile sends the four fields', (tester) async {

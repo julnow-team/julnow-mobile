@@ -809,6 +809,9 @@ class AppLocalizationsKm extends AppLocalizations {
   String get darkMode => 'ផ្ទៃងងឹត';
 
   @override
+  String get lightMode => 'ផ្ទៃភ្លឺ';
+
+  @override
   String get editProfile => 'កែ Profile';
 
   @override

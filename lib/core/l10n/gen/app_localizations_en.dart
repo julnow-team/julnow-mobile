@@ -859,6 +859,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get darkMode => 'Dark mode';
 
   @override
+  String get lightMode => 'Light mode';
+
+  @override
   String get editProfile => 'Edit profile';
 
   @override

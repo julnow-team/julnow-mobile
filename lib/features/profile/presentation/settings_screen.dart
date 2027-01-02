@@ -4,11 +4,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/gen/app_localizations.dart';
-import '../../../core/l10n/locale_provider.dart';
 import '../../../core/theme/app_palette.dart';
-import '../../../core/theme/theme_provider.dart';
 import '../../../core/widgets/coming_soon.dart';
-import '../../../core/widgets/language_button.dart';
+import '../../../core/widgets/language_switch.dart';
+import '../../../core/widgets/line_icon.dart';
+import '../../../core/widgets/theme_tile.dart';
 import '../../auth/presentation/session_provider.dart';
 import '../../owner/presentation/owner_mode_provider.dart';
 import 'delete_account_dialog.dart';
@@ -24,7 +24,6 @@ class SettingsScreen extends ConsumerWidget {
     final colors = context.colors;
     final session = ref.watch(sessionProvider).value;
     final isOwner = ref.watch(isOwnerProvider);
-    final language = ref.watch(localeProvider).languageCode;
 
     Future<void> logOut() async {
       final router = GoRouter.of(context);
@@ -97,7 +96,7 @@ class SettingsScreen extends ConsumerWidget {
             _Group(
               children: [
                 ListTile(
-                  leading: const Icon(Icons.login),
+                  leading: const Icon(CupertinoIcons.square_arrow_right),
                   title: Text(t.logIn),
                   trailing: const Icon(CupertinoIcons.chevron_right),
                   onTap: () => context.push('/login'),
@@ -117,13 +116,7 @@ class SettingsScreen extends ConsumerWidget {
               ListTile(
                 leading: const Icon(CupertinoIcons.globe),
                 title: Text(t.language),
-                trailing: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(languageNames[language]!),
-                    const LanguageButton(),
-                  ],
-                ),
+                trailing: const LanguageSwitch(),
               ),
               // Prices are USD in every API, there is no rate to convert with
               ListTile(
@@ -131,13 +124,7 @@ class SettingsScreen extends ConsumerWidget {
                 title: Text(t.currency),
                 trailing: const Text('USD'),
               ),
-              SwitchListTile(
-                secondary: const Icon(CupertinoIcons.moon),
-                title: Text(t.darkMode),
-                value: ref.watch(darkModeProvider),
-                onChanged: (value) =>
-                    ref.read(darkModeProvider.notifier).set(value),
-              ),
+              const ThemeTile(),
             ],
           ),
           _SectionTitle(t.supportSection),
@@ -166,7 +153,7 @@ class SettingsScreen extends ConsumerWidget {
             _Group(
               children: [
                 ListTile(
-                  leading: const Icon(Icons.logout),
+                  leading: const LineIcon(LineIconShape.logout),
                   title: Text(t.logOut),
                   onTap: logOut,
                 ),
