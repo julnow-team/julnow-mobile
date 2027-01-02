@@ -14,6 +14,7 @@ import '../../auth/presentation/session_provider.dart';
 import '../data/profile.dart';
 import '../data/profile_repository.dart';
 import 'profile_error_text.dart';
+import 'profile_photos.dart';
 import 'profile_provider.dart';
 
 class EditProfileScreen extends ConsumerWidget {
@@ -62,6 +63,7 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
   late final _bio = TextEditingController(text: widget.profile.bio);
 
   bool _sending = false;
+  bool _photoBusy = false;
   bool _submitted = false;
   Object? _error;
 
@@ -129,57 +131,75 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
 
     return SafeArea(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            AppTextField(
-              label: t.fullName,
-              controller: _name,
-              prefixIcon: CupertinoIcons.person,
-              textInputAction: TextInputAction.next,
+            ProfilePhotos(
+              profile: widget.profile,
+              session: widget.session,
               enabled: !_sending,
-              errorText: _submitted ? nameError(t, _name.text) : null,
+              onBusy: (busy) => setState(() => _photoBusy = busy),
             ),
-            const SizedBox(height: 12),
-            // The email is the login, it can't be changed
-            AppTextField(
-              label: t.email,
-              controller: _email,
-              prefixIcon: CupertinoIcons.mail,
-              enabled: false,
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  AppTextField(
+                    label: t.fullName,
+                    controller: _name,
+                    prefixIcon: CupertinoIcons.person,
+                    textInputAction: TextInputAction.next,
+                    enabled: !_sending,
+                    errorText: _submitted ? nameError(t, _name.text) : null,
+                  ),
+                  const SizedBox(height: 12),
+                  // The email is the login, it can't be changed
+                  AppTextField(
+                    label: t.email,
+                    controller: _email,
+                    prefixIcon: CupertinoIcons.mail,
+                    enabled: false,
+                  ),
+                  const SizedBox(height: 12),
+                  AppTextField(
+                    label: t.phoneOptional,
+                    controller: _phone,
+                    prefixIcon: CupertinoIcons.phone,
+                    keyboardType: TextInputType.phone,
+                    textInputAction: TextInputAction.next,
+                    enabled: !_sending,
+                    errorText: _submitted ? phoneError(t, _phone.text) : null,
+                  ),
+                  const SizedBox(height: 12),
+                  AppTextField(
+                    label: t.location,
+                    controller: _location,
+                    prefixIcon: CupertinoIcons.placemark,
+                    textInputAction: TextInputAction.next,
+                    enabled: !_sending,
+                    errorText: _submitted ? _locationError(t) : null,
+                  ),
+                  const SizedBox(height: 12),
+                  AppTextField(
+                    label: t.fieldDescription,
+                    controller: _bio,
+                    maxLines: 5,
+                    keyboardType: TextInputType.multiline,
+                    enabled: !_sending,
+                    errorText: _submitted ? _bioError(t) : null,
+                  ),
+                  const SizedBox(height: 24),
+                  if (error != null)
+                    FormError(profileErrorText(context, error)),
+                  AppButton(
+                    label: t.save,
+                    loading: _sending,
+                    onPressed: _photoBusy ? null : _save,
+                  ),
+                ],
+              ),
             ),
-            const SizedBox(height: 12),
-            AppTextField(
-              label: t.phoneOptional,
-              controller: _phone,
-              prefixIcon: CupertinoIcons.phone,
-              keyboardType: TextInputType.phone,
-              textInputAction: TextInputAction.next,
-              enabled: !_sending,
-              errorText: _submitted ? phoneError(t, _phone.text) : null,
-            ),
-            const SizedBox(height: 12),
-            AppTextField(
-              label: t.location,
-              controller: _location,
-              prefixIcon: CupertinoIcons.placemark,
-              textInputAction: TextInputAction.next,
-              enabled: !_sending,
-              errorText: _submitted ? _locationError(t) : null,
-            ),
-            const SizedBox(height: 12),
-            AppTextField(
-              label: t.fieldDescription,
-              controller: _bio,
-              maxLines: 5,
-              keyboardType: TextInputType.multiline,
-              enabled: !_sending,
-              errorText: _submitted ? _bioError(t) : null,
-            ),
-            const SizedBox(height: 24),
-            if (error != null) FormError(profileErrorText(context, error)),
-            AppButton(label: t.save, loading: _sending, onPressed: _save),
           ],
         ),
       ),

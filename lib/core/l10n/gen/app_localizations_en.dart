@@ -776,6 +776,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get photoPickFailed => 'Can\'t open your photos.';
 
   @override
+  String get changeProfilePhoto => 'Change profile photo';
+
+  @override
+  String get changeCoverPhoto => 'Change cover photo';
+
+  @override
+  String get choosePhoto => 'Choose a photo';
+
+  @override
+  String get removePhoto => 'Remove photo';
+
+  @override
   String get photosNotUploaded =>
       'Listing sent, but some photos did not upload. Try them again now.';
 

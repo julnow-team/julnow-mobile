@@ -5,6 +5,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:julnow_mobile/app.dart';
 import 'package:julnow_mobile/core/l10n/locale_provider.dart';
@@ -90,6 +91,7 @@ Future<void> pumpSettings(
   FakeApi api, {
   String? token = 'abc',
   String language = 'en',
+  List<Override> overrides = const [],
 }) async {
   tester.view.physicalSize = const Size(440, 1600);
   tester.view.devicePixelRatio = 1;
@@ -106,6 +108,7 @@ Future<void> pumpSettings(
       prefsProvider.overrideWithValue(prefs),
       dioProvider.overrideWithValue(Dio()..httpClientAdapter = api),
       tokenStorageProvider.overrideWithValue(storage),
+      ...overrides,
     ],
     retry: (retryCount, error) => null,
   );
