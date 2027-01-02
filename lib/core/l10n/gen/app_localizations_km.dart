@@ -726,6 +726,18 @@ class AppLocalizationsKm extends AppLocalizations {
   String get photoPickFailed => 'មិនអាចបើករូបភាពបានទេ។';
 
   @override
+  String get changeProfilePhoto => 'ប្ដូររូប Profile';
+
+  @override
+  String get changeCoverPhoto => 'ប្ដូររូបគម្រប';
+
+  @override
+  String get choosePhoto => 'ជ្រើសរូប';
+
+  @override
+  String get removePhoto => 'ដករូបចេញ';
+
+  @override
   String get photosNotUploaded =>
       'បានផ្ញើ តែរូបខ្លះមិនទាន់ upload។ សូមសាកម្ដងទៀត។';
 

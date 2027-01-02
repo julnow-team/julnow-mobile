@@ -270,6 +270,14 @@
 
   "photoPickFailed": "មិនអាចបើករូបភាពបានទេ។",
 
+  "changeProfilePhoto": "ប្ដូររូប Profile",
+
+  "changeCoverPhoto": "ប្ដូររូបគម្រប",
+
+  "choosePhoto": "ជ្រើសរូប",
+
+  "removePhoto": "ដករូបចេញ",
+
   "photosNotUploaded": "បានផ្ញើ តែរូបខ្លះមិនទាន់ upload។ សូមសាកម្ដងទៀត។",
 
   "done": "រួចរាល់",

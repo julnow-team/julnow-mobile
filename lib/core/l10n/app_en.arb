@@ -644,6 +644,18 @@
   "photoPickFailed": "Can't open your photos.",
   "@photoPickFailed": { "description": "The gallery did not open" },
 
+  "changeProfilePhoto": "Change profile photo",
+  "@changeProfilePhoto": { "description": "Camera button on the profile photo" },
+
+  "changeCoverPhoto": "Change cover photo",
+  "@changeCoverPhoto": { "description": "Camera button on the cover" },
+
+  "choosePhoto": "Choose a photo",
+  "@choosePhoto": { "description": "Opens the gallery" },
+
+  "removePhoto": "Remove photo",
+  "@removePhoto": { "description": "Profile photo or cover" },
+
   "photosNotUploaded": "Listing sent, but some photos did not upload. Try them again now.",
   "@photosNotUploaded": { "description": "After create, a photo failed" },
 

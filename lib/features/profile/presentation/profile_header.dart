@@ -4,8 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/gen/app_localizations.dart';
+import '../../../core/network/api_client.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/loading_view.dart';
+import '../data/profile.dart';
 import 'profile_avatar.dart';
 import 'profile_provider.dart';
 
@@ -30,6 +32,10 @@ class ProfileHeader extends ConsumerWidget {
             onRetry: () => ref.invalidate(profileProvider(session)),
           ),
           data: (profile) {
+            final cover = profile.coverUrl;
+            const darken = ColorFilter.mode(Colors.black38, BlendMode.darken);
+            final row = _row(context, t, profile);
+
             // White on the picture in both themes
             return Material(
               borderRadius: BorderRadius.circular(27),
@@ -37,57 +43,61 @@ class ProfileHeader extends ConsumerWidget {
               child: Ink.image(
                 image: const AssetImage('assets/images/settings_banner.png'),
                 fit: BoxFit.cover,
-                colorFilter: const ColorFilter.mode(
-                  Colors.black38,
-                  BlendMode.darken,
-                ),
-                child: InkWell(
-                  onTap: () => context.push('/profile/edit'),
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(minHeight: 80),
-                    child: Padding(
-                      padding: const EdgeInsets.all(6),
-                      child: Row(
-                        children: [
-                          ProfileAvatar(url: profile.avatarUrl, radius: 34),
-                          const SizedBox(width: 16),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  profile.fullName,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                                Text(
-                                  t.viewAccount,
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 12,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          const Icon(
-                            CupertinoIcons.chevron_right,
-                            color: Colors.white,
-                          ),
-                          const SizedBox(width: 8),
-                        ],
+                colorFilter: darken,
+                // The banner stays when there is no cover or it does not load
+                child: cover == null
+                    ? row
+                    : Ink.image(
+                        image: NetworkImage(photoUrl(cover)),
+                        fit: BoxFit.cover,
+                        colorFilter: darken,
+                        onImageError: (error, stack) {},
+                        child: row,
                       ),
-                    ),
-                  ),
-                ),
               ),
             );
           },
         );
+  }
+
+  Widget _row(BuildContext context, AppLocalizations t, Profile profile) {
+    return InkWell(
+      onTap: () => context.push('/profile/edit'),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 80),
+        child: Padding(
+          padding: const EdgeInsets.all(6),
+          child: Row(
+            children: [
+              ProfileAvatar(url: profile.avatarUrl, radius: 34),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      profile.fullName,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 20,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    Text(
+                      t.viewAccount,
+                      style: const TextStyle(color: Colors.white, fontSize: 12),
+                    ),
+                  ],
+                ),
+              ),
+              const Icon(CupertinoIcons.chevron_right, color: Colors.white),
+              const SizedBox(width: 8),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }

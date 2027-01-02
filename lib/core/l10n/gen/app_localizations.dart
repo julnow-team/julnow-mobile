@@ -1454,6 +1454,30 @@ abstract class AppLocalizations {
   /// **'Can\'t open your photos.'**
   String get photoPickFailed;
 
+  /// Camera button on the profile photo
+  ///
+  /// In en, this message translates to:
+  /// **'Change profile photo'**
+  String get changeProfilePhoto;
+
+  /// Camera button on the cover
+  ///
+  /// In en, this message translates to:
+  /// **'Change cover photo'**
+  String get changeCoverPhoto;
+
+  /// Opens the gallery
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a photo'**
+  String get choosePhoto;
+
+  /// Profile photo or cover
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get removePhoto;
+
   /// After create, a photo failed
   ///
   /// In en, this message translates to:
